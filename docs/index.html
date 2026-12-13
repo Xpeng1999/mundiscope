@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>MundiSense — Mundiscope</title>
-<meta name="description" content="MundiSense by Mundiscope: it hears a voice, watches a face, and knows when it isn't sure.">
-<meta property="og:title" content="MundiSense — Mundiscope">
-<meta property="og:image" content="https://xpeng1999.github.io/MundiSense_v1/assets/brand/mundisense-v1-banner.png">
+<title>MundiLoop — Mundiscope</title>
+<meta name="description" content="MundiLoop by Mundiscope: the MundiSense perception core on a real robot arm. It hears how you speak, sees your face, and answers with seven distinct body languages.">
+<meta property="og:title" content="MundiLoop — machines that read the room, and answer with a body">
+<meta property="og:description" content="MundiSense perception + GPT-6.3-Astra choreography + a 100 Hz safety layer, live on a WidowX-250S. Seven emotions, six body dials.">
+<meta property="og:image" content="https://xpeng1999.github.io/MundiSense_v1/loop/og.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xpeng1999.github.io/MundiSense_v1/">
-<meta property="og:description" content="It hears a voice, watches a face, and knows when it isn't sure.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://xpeng1999.github.io/MundiSense_v1/">
 <link rel="icon" type="image/png" href="assets/brand/mundiscope-logo.png">
@@ -18,356 +17,470 @@
 <style>
 :root{
   --sans:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-  --ink:#0e0e10;--cream:#f8f5ee;--white:#fff;--mute:#5d5d66;
-  --lav:#dcd5ff;--mint:#c8f1dc;--peach:#ffd8c4;--butter:#ffe680;--sky:#cfe5ff;--pink:#ffd2e1;
-  --e0:#b9bdc8;--e1:#ffc93c;--e2:#5b8cff;--e3:#ff5a4f;--e4:#a78bfa;--e5:#9bd44c;--e6:#ff9a3d;
-  --r:32px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ink:#121116;--ink2:#1c1b23;--cream:#f6f3ec;--paper:#fbfaf6;--mute:#6b6a73;--line:rgba(18,17,22,.09);
+  --sky:#e3ecff;--lav:#ece7ff;--peach:#ffe7db;--butter:#fff2cc;--mint:#e1f5e8;--stone:#ecebe6;--pink:#ffe1ea;
+  --accent:#ffb48a;
+  --e0:#b9bdc8;--e1:#ffc93c;--e2:#5b8cff;--e3:#ff5a4f;--e4:#ff9a3d;--e5:#a78bfa;--e6:#9bd44c;
+  --r:28px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px;background:var(--ink)}
-body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--ink)}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-img,video,canvas,svg{display:block;max-width:100%}
+img,video,svg{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--e2);outline-offset:3px;border-radius:10px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-h1,h2,h3{font-weight:760;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
-html[lang=zh] h1,html[lang=zh] h2,html[lang=zh] h3{letter-spacing:-.01em;line-height:1.12;font-weight:700}
-h2{font-size:clamp(44px,7.4vw,112px)}
-html[lang=zh] h2{font-size:clamp(40px,6.6vw,98px)}
-.lead{font-size:clamp(17px,1.6vw,22px);color:var(--mute);margin-top:18px;max-width:30ch;font-weight:480}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-weight:760;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+html[lang=zh] h1,html[lang=zh] h2,html[lang=zh] h3{letter-spacing:-.005em;line-height:1.16;font-weight:700}
+h2{font-size:clamp(38px,5.4vw,72px)}
+.lab{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:650;color:var(--mute);margin-bottom:18px;letter-spacing:.01em}
+.lab i{width:9px;height:9px;border-radius:50%;background:var(--d,var(--e2))}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);margin-top:18px;max-width:46ch;font-weight:460}
 .num{font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:620;padding:15px 26px;border-radius:99px;background:var(--ink);color:#fff;transition:transform .25s var(--spring),background .2s;white-space:nowrap}
-.btn:hover{transform:scale(1.05)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:15.5px;font-weight:640;padding:14px 24px;border-radius:99px;background:var(--ink);color:#fff;transition:transform .25s var(--spring),background .2s;white-space:nowrap}
+.btn:hover{transform:scale(1.04)}
 .btn.w{background:#fff;color:var(--ink)}
-.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.btn svg{width:15px;height:15px}
-.js [data-rv]{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn svg{width:14px;height:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:620;padding:8px 15px;border-radius:99px;background:#fff;white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.js [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:var(--dl,0s)}
 .js [data-rv].in{opacity:1;transform:none}
 
-/* floating nav */
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:99px;background:rgba(20,20,24,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);color:#fff;box-shadow:0 10px 40px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1);max-width:calc(100vw - 24px)}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-.02em;margin-right:10px}
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;border-radius:99px;background:rgba(18,17,22,.74);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);color:#fff;box-shadow:0 10px 40px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1);max-width:calc(100vw - 24px)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:720;font-size:15px;letter-spacing:-.02em;margin-right:16px;white-space:nowrap}
 .brand img{width:22px;height:22px;border-radius:6px;background:#fff}
+.brand em{font-style:normal;font-weight:520;color:rgba(255,255,255,.55)}
 .nav>a.l{font-size:14px;font-weight:520;padding:8px 12px;border-radius:99px;color:rgba(255,255,255,.72);transition:color .2s,background .2s;white-space:nowrap}
 .nav>a.l:hover{color:#fff;background:rgba(255,255,255,.1)}
 .lang{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px;margin-left:6px}
-.lang button{font-size:12.5px;font-weight:620;padding:6px 11px;border-radius:99px;color:rgba(255,255,255,.65);white-space:nowrap}
+.lang button{font-size:12.5px;font-weight:640;padding:6px 11px;border-radius:99px;color:rgba(255,255,255,.65);white-space:nowrap}
 .lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
 
-/* 1 · hero */
-.hero{position:relative;background:var(--ink);color:#fff;min-height:100svh;padding:96px 0 26px;overflow:hidden;text-align:center;display:flex;flex-direction:column}
-.aura{position:absolute;left:50%;top:58%;width:min(1100px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--c,#5b8cff);filter:blur(140px);opacity:.42;transition:background 1s ease;pointer-events:none}
-.hero .wrap{position:relative;width:100%}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--c);transition:background .6s}
-.hero h1{font-size:clamp(40px,5.8vw,84px);margin:18px auto 0;max-width:12ch}
-html[lang=zh] .hero h1{max-width:10em;font-size:clamp(38px,5.6vw,84px)}
-.hero .sub{font-size:clamp(16px,1.5vw,20px);color:rgba(255,255,255,.7);margin-top:16px;font-weight:480}
-.hero .cta{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
-.stage{position:relative;flex:1;min-height:350px;margin-top:26px;display:grid;place-items:center}
-.hc{position:absolute;height:min(100%,470px);aspect-ratio:340/604;border-radius:30px;overflow:hidden;background:#000;transition:transform 1s var(--ease),opacity 1s var(--ease),filter 1s;will-change:transform;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
-.hc video{width:100%;height:100%;object-fit:cover}
-.hc[data-p="0"]{z-index:3;box-shadow:0 0 0 4px var(--c),0 50px 120px -30px var(--c)}
-.hc[data-p="1"]{transform:translateX(112%) scale(.8);opacity:.5;filter:saturate(.5);z-index:2}
-.hc[data-p="-1"]{transform:translateX(-112%) scale(.8);opacity:.5;filter:saturate(.5);z-index:2}
-.hc[data-p="2"]{transform:translateX(208%) scale(.64);opacity:.22;filter:saturate(.3);z-index:1}
-.hc[data-p="-2"]{transform:translateX(-208%) scale(.64);opacity:.22;filter:saturate(.3);z-index:1}
-.hc[data-p="3"]{transform:translateX(0) scale(.5);opacity:0;z-index:0}
-.word{position:absolute;left:0;right:0;bottom:-2%;z-index:4;font-size:clamp(96px,17vw,270px);font-weight:820;letter-spacing:-.06em;line-height:.8;color:var(--c);pointer-events:none;text-shadow:0 10px 60px rgba(0,0,0,.45);white-space:nowrap}
-html[lang=zh] .word{letter-spacing:-.02em;font-weight:800;line-height:.95;bottom:-1%;font-size:clamp(72px,12vw,190px)}
+/* 0 · hero (BP cover) */
+.hero{position:relative;background:#0f0e14;color:#fff;min-height:100svh;padding:118px 0 34px;overflow:hidden;display:flex;flex-direction:column}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;opacity:.55;transition:background 1.2s ease}
+.blob.a{width:640px;height:640px;right:-120px;top:-160px;background:var(--c,#ff8a4c)}
+.blob.b{width:520px;height:520px;right:220px;top:280px;background:#b06cff;opacity:.38}
+.blob.c{width:460px;height:460px;right:-60px;bottom:-220px;background:#5b8cff;opacity:.42}
+.hero .wrap{position:relative;width:100%;flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center}
+.top-row{position:absolute;left:32px;right:32px;top:-44px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:620;color:rgba(255,255,255,.62)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:620;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.chip i{width:8px;height:8px;border-radius:50%;background:#53e08a;box-shadow:0 0 0 4px rgba(83,224,138,.18);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(83,224,138,0)}}
+.hero h1{font-size:clamp(40px,4.7vw,74px);margin-top:22px}
+.hero h1 span{display:block;color:var(--accent)}
+html[lang=zh] .hero h1{font-size:clamp(38px,4.6vw,72px)}
+.hero .sub{font-size:clamp(16.5px,1.45vw,20px);color:rgba(255,255,255,.72);margin-top:22px;max-width:40ch;font-weight:460}
+.hero .cta{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.emo-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.emo-row button{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:640;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:rgba(255,255,255,.86);transition:background .25s,transform .3s var(--spring),box-shadow .25s}
+.emo-row button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.emo-row button:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
+.emo-row button.on{background:#fff;color:var(--ink);box-shadow:0 0 0 3px var(--c)}
+.emo-hint{font-size:12.5px;color:rgba(255,255,255,.45);margin-top:12px}
+.stage{position:relative;height:min(64vh,600px);min-height:420px;display:grid;place-items:center}
+.rc{position:absolute;height:100%;aspect-ratio:540/702;border-radius:30px;overflow:hidden;background:#000;transition:transform .9s var(--ease),opacity .9s var(--ease),filter .9s;will-change:transform}
+.rc video{width:100%;height:100%;object-fit:cover}
+.rc[data-p="0"]{z-index:3;box-shadow:0 0 0 3px var(--c),0 50px 110px -30px var(--c)}
+.rc[data-p="1"]{transform:translateX(34%) scale(.84);opacity:.42;filter:saturate(.4) brightness(.8);z-index:2}
+.rc[data-p="-1"]{transform:translateX(-34%) scale(.84);opacity:.42;filter:saturate(.4) brightness(.8);z-index:2}
+.rc[data-p="2"],.rc[data-p="-2"],.rc[data-p="3"]{transform:scale(.7);opacity:0;z-index:0}
+.rc .tag{position:absolute;left:14px;top:14px;font-size:12px;font-weight:650;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);padding:6px 11px;border-radius:99px;display:flex;align-items:center;gap:7px}
+.rc .tag b{width:7px;height:7px;border-radius:50%;background:#ff4d4d}
+.word{position:absolute;z-index:5;left:50%;bottom:-6px;transform:translateX(-50%);font-size:clamp(64px,8.6vw,132px);font-weight:820;letter-spacing:-.05em;line-height:.9;color:var(--c);text-shadow:0 12px 50px rgba(0,0,0,.55);white-space:nowrap;pointer-events:none}
+html[lang=zh] .word{letter-spacing:0;font-size:clamp(60px,7.6vw,118px)}
 .word.go{animation:pop .7s var(--spring) both}
-@keyframes pop{from{opacity:0;transform:translateY(30%) scale(.9)}}
-.conf{position:absolute;z-index:5;top:6%;left:50%;transform:translateX(calc(-50% + min(18vw,210px)));background:#fff;color:var(--ink);font-size:13.5px;font-weight:650;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
-.conf b{color:#11a36a;margin-right:4px}
-.dots{position:relative;z-index:6;display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
-.dots button{width:34px;height:10px;border-radius:99px;background:rgba(255,255,255,.2);transition:background .3s,width .4s var(--spring)}
-.dots button.on{background:var(--c);width:58px}
-.tiny{position:relative;z-index:6;font-size:12.5px;color:rgba(255,255,255,.5);margin-top:10px}
-.js .hero .rise{animation:rise 1s var(--ease) both}.js .hero .rise:nth-child(2){animation-delay:.07s}.js .hero .rise:nth-child(3){animation-delay:.14s}.js .hero .rise:nth-child(4){animation-delay:.21s}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,28%) scale(.9)}}
+.hstats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+.hstats div small{display:block;font-size:12.5px;color:rgba(255,255,255,.5);font-weight:560}
+.hstats div b{display:block;font-size:clamp(17px,1.6vw,22px);font-weight:720;letter-spacing:-.02em;margin-top:3px}
+.js .hero .rise{animation:rise 1s var(--ease) both}
+.js .hero .rise.d1{animation-delay:.08s}.js .hero .rise.d2{animation-delay:.16s}.js .hero .rise.d3{animation-delay:.24s}.js .hero .rise.d4{animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
 
-/* 2 · senses */
-.senses{padding:120px 0 110px}
-.senses h2{text-align:center;margin-bottom:56px}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.sc{position:relative;border-radius:var(--r);padding:34px 32px 0;min-height:460px;display:flex;flex-direction:column;overflow:hidden;transition:transform .5s var(--spring)}
-.sc:hover{transform:translateY(-8px) rotate(-.6deg)}
-.sc:nth-child(2):hover{transform:translateY(-8px) rotate(.6deg)}
-.sc h3{font-size:clamp(40px,4.6vw,68px)}
-.sc p{font-size:18px;margin-top:10px;font-weight:500;opacity:.72;max-width:18ch}
-.sc .art{margin-top:auto;height:220px;display:grid;place-items:center}
-.eq{display:flex;align-items:center;gap:6px;height:150px}
-.eq i{width:12px;border-radius:99px;background:var(--ink);height:calc(var(--h)*1%);animation:eq 1.2s ease-in-out infinite;animation-delay:calc(var(--k)*-.13s)}
-@keyframes eq{50%{height:calc(var(--h)*.28%)}}
-.face{position:relative;width:170px;height:190px}
-.face svg{width:100%;height:100%}
-.face .ln{position:absolute;left:-10px;right:-10px;height:4px;border-radius:2px;background:var(--ink);animation:scan 2.4s ease-in-out infinite}
-@keyframes scan{0%,100%{top:8%}50%{top:90%}}
-.flip{position:relative;width:230px;height:74px}
-.flip span{position:absolute;inset:0;border-radius:99px;display:grid;place-items:center;font-size:26px;font-weight:740;letter-spacing:-.03em;animation:flipA 4s infinite}
-.flip .a{background:var(--ink);color:#fff}
-.flip .b{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 12px);box-shadow:inset 0 0 0 3px var(--ink);animation-name:flipB}
-.flip .b em{font-style:normal;background:var(--mint);padding:0 12px;border-radius:99px}
-@keyframes flipA{0%,42%{opacity:1;transform:none}50%,92%{opacity:0;transform:scale(.9) rotate(-4deg)}100%{opacity:1;transform:none}}
-@keyframes flipB{0%,42%{opacity:0;transform:scale(.9) rotate(4deg)}50%,92%{opacity:1;transform:none}100%{opacity:0;transform:scale(.9) rotate(4deg)}}
+/* 1 · loop (BP product slide) */
+.loop{padding:130px 0 110px;position:relative;overflow:hidden}
+.loop::before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:#b9c8ff;filter:blur(120px);opacity:.55;pointer-events:none}
+.flow{position:relative;display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;margin-top:56px}
+.ins{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.ins small{font-size:12.5px;font-weight:650;color:var(--mute);text-align:center;margin-bottom:2px}
+.ins span{display:block;text-align:center;font-size:15px;font-weight:680;padding:13px 10px;border-radius:99px}
+.fc{position:relative;border-radius:var(--r);padding:26px 24px 26px;background:var(--b);display:flex;flex-direction:column;min-height:330px;transition:transform .45s var(--spring)}
+.fc:hover{transform:translateY(-6px)}
+.fc:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:0;height:0;border-left:9px solid #a3a2a9;border-top:6px solid transparent;border-bottom:6px solid transparent;transform:translateY(-50%);z-index:2}
+.fc .k{font-size:12.5px;font-weight:720;letter-spacing:.06em;color:var(--kc)}
+.fc h3{font-size:clamp(22px,2.1vw,28px);margin-top:8px}
+.fc ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.fc li{position:relative;padding-left:17px;font-size:14.5px;color:#3b3a42;font-weight:480;line-height:1.45}
+.fc li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--kc)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px;background:var(--ink);color:#fff;border-radius:99px;padding:20px 30px}
+.bar b{display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:680}
+.bar b i{width:11px;height:11px;border-radius:50%;background:#9bd44c;box-shadow:0 0 0 5px rgba(155,212,76,.2)}
+.bar span{font-size:14.5px;color:rgba(255,255,255,.72)}
 
-/* 3 · playground */
-.play{background:var(--lav);padding:120px 0;border-radius:56px 56px 0 0}
-.play .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
-.rig{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;background:#fff;border-radius:40px;padding:18px;box-shadow:0 50px 100px -50px rgba(60,40,160,.5)}
-.screen{position:relative;border-radius:26px;overflow:hidden;background:#000;aspect-ratio:340/520}
-.screen video{width:100%;height:100%;object-fit:cover}
-.screen.wide video{object-fit:contain}
-.screen .src{position:absolute;left:12px;top:12px;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:5px 11px;border-radius:99px}
-.out{padding:16px 14px 10px 10px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.sense{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:14px 18px 14px 14px;border-radius:22px;background:var(--cream);opacity:0;transform:translateX(24px)}
-.sense.in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .6s var(--spring);transition-delay:var(--d)}
-.sense .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#fff}
-.sense .ic svg{width:26px;height:26px}
-.sense small{display:block;font-size:13px;color:var(--mute);font-weight:560}
-.sense b{display:block;font-size:24px;font-weight:720;letter-spacing:-.03em;line-height:1.1}
-.sense .pct{font-size:22px;font-weight:700;letter-spacing:-.03em;padding:8px 14px;border-radius:99px;background:var(--c);color:var(--ink)}
-.verd{margin-top:auto;border-radius:26px;padding:22px 26px;background:var(--c);color:var(--ink);opacity:0;transform:scale(.9)}
-.verd.in{opacity:1;transform:none;transition:opacity .4s,transform .7s var(--spring);transition-delay:.62s}
-.verd small{font-size:14px;font-weight:620;opacity:.7}
-.verd b{display:block;font-size:clamp(46px,6vw,84px);font-weight:800;letter-spacing:-.05em;line-height:.95;margin-top:2px}
-html[lang=zh] .verd b{letter-spacing:-.01em;line-height:1.1}
-.verd.no{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,var(--butter) 3px 14px);box-shadow:inset 0 0 0 4px var(--ink)}
-.verd.no small,.verd.no b{background:var(--butter);display:table;padding:0 10px;border-radius:10px;opacity:1}
-.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:18px}
-.th{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1;background:#000;transition:transform .35s var(--spring),box-shadow .3s}
-.th img{width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .3s}
-.th:hover{transform:translateY(-6px) scale(1.04)}.th:hover img{opacity:1}
-.th.on{box-shadow:0 0 0 4px var(--ink)}.th.on img{opacity:1}
-.th i{position:absolute;right:8px;bottom:8px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(0,0,0,.4)}
-.pnote{font-size:13px;color:rgba(14,14,16,.55);margin-top:16px;font-weight:500}
+/* 2 · seven feelings */
+.feel{background:var(--paper);padding:120px 0 110px;border-radius:56px 56px 0 0}
+.feel .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
+.tabs button{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:650;padding:10px 17px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--spring),box-shadow .25s,background .25s}
+.tabs button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tabs button u{text-decoration:none;font-size:12px;color:var(--mute);font-weight:620}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button.on{background:var(--ink);color:#fff;box-shadow:0 0 0 3px var(--c)}
+.tabs button.on u{color:rgba(255,255,255,.55)}
+.player{position:relative;margin-top:18px;border-radius:30px;overflow:hidden;background:#0e0e10;box-shadow:0 0 0 3px var(--c),0 50px 110px -50px var(--c);transition:box-shadow .6s}
+.player video{width:100%;aspect-ratio:1908/800;background:#0e0e10}
+.player .lbl{position:absolute;top:14px;font-size:12px;font-weight:650;color:#fff;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);padding:6px 11px;border-radius:99px;pointer-events:none}
+.player .l1{left:14px}.player .l2{left:calc(67.71% + 14px)}
+.ctrl{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+.ctrl button{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;color:#fff;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);padding:8px 13px;border-radius:99px;transition:background .2s}
+.ctrl button:hover{background:rgba(0,0,0,.8)}
+.ctrl button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.ctrl svg{width:14px;height:14px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12)}
+.prog i{display:block;height:100%;width:0;background:var(--c)}
+.info{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:16px}
+.ic3{border-radius:24px;background:#fff;padding:24px 26px;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.ic3 small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--mute);text-transform:uppercase}
+html[lang=zh] .ic3 small{letter-spacing:.02em}
+.ic3 .ename{display:flex;align-items:baseline;gap:12px;margin-top:6px}
+.ic3 .ename b{font-size:clamp(38px,4vw,54px);font-weight:820;letter-spacing:-.045em;line-height:1;color:var(--c)}
+html[lang=zh] .ic3 .ename b{letter-spacing:0}
+.ic3 .ename span{font-size:15px;font-weight:620;color:var(--mute)}
+.ic3 .etitle{font-size:18px;font-weight:700;margin-top:10px;letter-spacing:-.01em}
+.quote{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--cream);font-size:15.5px;font-weight:560;line-height:1.5}
+.quote em{display:block;font-style:normal;font-size:13.5px;color:var(--mute);font-weight:480;margin-top:4px}
+.read{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.read b{font-size:14px;font-weight:700;padding:7px 13px;border-radius:99px;background:var(--c);color:var(--ink)}
+.read span{font-size:13.5px;color:var(--mute);font-weight:500}
+.moves{list-style:none;margin-top:12px;display:grid;gap:12px;counter-reset:m}
+.moves li{position:relative;padding-left:36px;font-size:15px;font-weight:520;line-height:1.45;counter-increment:m}
+.moves li::before{content:counter(m);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--c);color:var(--ink);font-size:12.5px;font-weight:780;display:grid;place-items:center}
+.moves li em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-weight:470;margin-top:2px}
+.dials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin-top:12px}
+.dial{display:flex;flex-direction:column;align-items:center;text-align:center}
+.dial svg{width:76px;height:62px;overflow:visible}
+.dial .trk{fill:none;stroke:#ecebe6;stroke-width:7;stroke-linecap:round}
+.dial .val{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .9s var(--ease),stroke .5s}
+.dial .ndl{transition:transform .9s var(--spring);transform-origin:38px 40px}
+.dial b{font-size:14px;font-weight:760;letter-spacing:-.02em;margin-top:-2px}
+.dial span{font-size:11.5px;font-weight:650;color:var(--mute);letter-spacing:.04em}
+.fnote{font-size:13px;color:var(--mute);margin-top:18px;font-weight:480}
+.fnote code{font-family:var(--mono);font-size:12px;background:var(--stone);padding:2px 7px;border-radius:6px}
 
-/* 4 · not sure */
-.unsure{position:relative;background:var(--butter);padding:0}
-.tape{height:34px;background:repeating-linear-gradient(135deg,var(--ink) 0 22px,var(--butter) 22px 44px)}
-.unsure .in2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:50px;align-items:center;padding:100px 0}
-.unsure h2{font-size:clamp(50px,8.6vw,132px)}
-html[lang=zh] .unsure h2{font-size:clamp(44px,7.4vw,112px)}
-.unsure .lead{color:var(--ink);opacity:.75;max-width:26ch}
-.polar{position:relative;transform:rotate(3deg);background:#fff;padding:14px 14px 18px;border-radius:26px;box-shadow:0 40px 80px -30px rgba(80,60,0,.55);transition:transform .6s var(--spring)}
-.polar:hover{transform:rotate(-1deg) scale(1.02)}
-.polar video{width:100%;aspect-ratio:560/318;object-fit:cover;border-radius:16px}
-.polar .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:0 6px;font-weight:650;font-size:15px}
-.polar .row code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:500;color:var(--mute)}
-.stamp{position:absolute;right:-18px;top:-22px;transform:rotate(12deg);background:var(--ink);color:var(--butter);font-weight:800;font-size:20px;letter-spacing:.02em;padding:12px 20px;border-radius:14px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+/* 3 · dials matrix */
+.mat{background:var(--lav);padding:120px 0;position:relative;overflow:hidden}
+.mat .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.grid6{margin-top:50px;background:#fff;border-radius:32px;padding:16px;box-shadow:0 50px 100px -60px rgba(70,50,160,.45);overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:6px;min-width:760px}
+th{font-size:13px;font-weight:720;text-align:center;padding:10px 4px 6px;color:var(--ink)}
+th small{display:block;font-size:11.5px;font-weight:540;color:var(--mute);margin-top:2px}
+td.e{font-size:15px;font-weight:700;padding:0 12px;white-space:nowrap}
+td.e i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:9px;vertical-align:1px}
+td.v{height:56px;border-radius:14px;text-align:center;font-size:15px;font-weight:720;font-variant-numeric:tabular-nums;letter-spacing:-.01em;background:var(--bg);color:var(--fg,var(--ink));transition:transform .3s var(--spring)}
+tr:hover td.v{transform:scale(1.05)}
+td.v small{display:block;font-size:10.5px;font-weight:600;opacity:.65;margin-top:1px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:18px;font-size:13px;color:var(--mute);font-weight:520}
+.legend .g{display:inline-block;width:120px;height:10px;border-radius:99px;background:linear-gradient(90deg,#3d6bff,#e9e7f3 50%,#ff7a45);vertical-align:-1px;margin:0 8px}
+.dl{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+.dl div{background:rgba(255,255,255,.6);border-radius:20px;padding:16px 16px}
+.dl b{display:block;font-size:14px;font-weight:760;letter-spacing:.02em}
+.dl span{display:block;font-size:13px;color:#4a4952;margin-top:4px;line-height:1.4}
 
-/* 5 · film */
-.cine{background:#000;color:#fff;padding:120px 0 110px;text-align:center}
-.cine h2{margin-bottom:10px}
-.cine .lead{color:rgba(255,255,255,.6);margin-inline:auto;margin-bottom:44px}
-.film{border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 60px 160px -40px rgba(120,140,255,.45)}
+/* 4 · how it works (dark) */
+.how{background:#0f0e14;color:#fff;padding:130px 0 120px;position:relative;overflow:hidden;border-radius:56px}
+.how .blob.a{left:-200px;top:-240px;right:auto;background:#5b8cff;opacity:.28}
+.how .blob.b{right:-160px;left:auto;top:auto;bottom:-260px;background:#ff8a4c;opacity:.22}
+.how .lab{color:rgba(255,255,255,.55)}
+.how .lead{color:rgba(255,255,255,.62)}
+.tiers{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px}
+.tier{border-radius:var(--r);padding:26px 26px 28px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column}
+.tier .k{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:720;letter-spacing:.06em;color:var(--kc)}
+.tier .k i{width:8px;height:8px;border-radius:50%;background:var(--kc)}
+.tier h3{font-size:clamp(22px,2vw,27px);margin-top:10px}
+.tier p.s{font-size:14px;color:rgba(255,255,255,.55);margin-top:6px}
+.tier ul{list-style:none;margin-top:18px;display:grid;gap:9px}
+.tier li{font-size:14.5px;color:rgba(255,255,255,.85);padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);line-height:1.4}
+.tier li code{font-family:var(--mono);font-size:12.5px;color:var(--kc)}
+.tier .big{margin-top:auto;padding-top:22px;display:flex;align-items:baseline;gap:10px}
+.tier .big b{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--kc)}
+.tier .big span{font-size:13px;color:rgba(255,255,255,.55);font-weight:520}
+.fuse{position:relative;margin-top:16px;border-radius:var(--r);padding:26px 28px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:26px;align-items:center}
+.fuse h3{font-size:clamp(22px,2vw,28px)}
+.fuse p{font-size:14.5px;color:rgba(255,255,255,.62);margin-top:8px}
+.fz{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fz span{font-size:14px;font-weight:620;padding:10px 15px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.fz em{font-style:normal;font-size:18px;opacity:.45}
+.fz b{font-size:14px;font-weight:720;padding:10px 16px;border-radius:99px;background:#fff;color:var(--ink)}
+.tl{position:relative;margin-top:16px;border-radius:var(--r);padding:28px 28px 24px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.tl h3{font-size:clamp(20px,1.8vw,24px)}
+.track{position:relative;margin-top:30px;height:12px;border-radius:99px;background:rgba(255,255,255,.08)}
+.seg{position:absolute;top:0;height:100%;border-radius:99px}
+.mk{position:absolute;top:22px;left:var(--x);transform:translateX(-50%);font-size:12.5px;line-height:1.35;text-align:center;width:150px;color:rgba(255,255,255,.75)}
+.mk b{display:block;font-size:13.5px;color:#fff;font-weight:700}
+.mk::before{content:"";position:absolute;left:50%;top:-16px;width:2px;height:10px;background:rgba(255,255,255,.35)}
+.mk.first{transform:none;text-align:left}.mk.first::before{left:0}
+.mk.last{transform:translateX(-100%);text-align:right}.mk.last::before{left:auto;right:0}
+.tl .sp{height:86px}
+.tl p.n{font-size:13px;color:rgba(255,255,255,.5);margin-top:6px}
+
+/* 5 · safety */
+.safe{padding:130px 0 110px}
+.safe .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.sc{border-radius:var(--r);padding:26px 24px 28px;background:var(--b);min-height:300px;display:flex;flex-direction:column;transition:transform .45s var(--spring)}
+.sc:hover{transform:translateY(-6px)}
+.sc .ico{width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center}
+.sc .ico svg{width:26px;height:26px}
+.sc h3{font-size:clamp(21px,1.9vw,25px);margin-top:auto;padding-top:34px}
+.sc p{font-size:14.5px;color:#46454d;margin-top:10px;font-weight:470}
+.sc p b{font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* 6 · MundiSense core */
+.core{background:var(--butter);padding:120px 0;border-radius:56px;position:relative;overflow:hidden}
+.core::before{content:"";position:absolute;right:-160px;top:-220px;width:600px;height:600px;border-radius:50%;background:#ffb547;filter:blur(120px);opacity:.45}
+.core .wrap{position:relative}
+.cg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;margin-top:50px;align-items:stretch}
+.film{border-radius:28px;overflow:hidden;background:#000;box-shadow:0 40px 90px -40px rgba(90,60,0,.55)}
 .film video{width:100%;aspect-ratio:16/9;background:#000}
-.chap{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.chap button{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .2s,transform .3s var(--spring)}
-.chap button:hover{transform:scale(1.06);background:rgba(255,255,255,.2)}
-.chap button.cur{background:#fff;color:var(--ink)}
-.chap button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.cine .tiny{color:rgba(255,255,255,.45)}.cine .tiny a{text-decoration:underline;text-underline-offset:3px}
-
-/* 6 · numbers */
-.nums{padding:120px 0}
-.nums .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-.tile{border-radius:var(--r);padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px;overflow:hidden;position:relative}
-.tile .big{font-size:clamp(72px,9.6vw,150px);font-weight:800;letter-spacing:-.065em;line-height:.85}
-.tile .big u{text-decoration:none;font-size:.42em;letter-spacing:-.02em;margin-left:4px}
-.tile h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.08;max-width:14ch}
-.tile small{display:block;font-size:13px;font-weight:520;opacity:.6;margin-top:8px}
-.t5{grid-column:span 5}.t4{grid-column:span 4}.t3{grid-column:span 3}.t7{grid-column:span 7}.t12{grid-column:span 12}
-.bub{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:26px}
-.bb{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;font-weight:620;min-width:0}
-.bb i{width:var(--s);height:var(--s);border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:normal;font-size:calc(var(--s)*.24);font-weight:780;letter-spacing:-.04em;transform:scale(0);transition:transform .9s var(--spring);transition-delay:var(--d)}
-.in .bb i{transform:none}
-details{margin-top:26px}
-summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:620;padding:10px 18px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--ink)}
+.film-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;background:#fff;font-size:14px;font-weight:600}
+.film-cap a{text-decoration:underline;text-underline-offset:3px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{border-radius:24px;padding:22px 22px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
+.tile .big{font-size:clamp(40px,4.4vw,60px);font-weight:820;letter-spacing:-.055em;line-height:.9;color:var(--tc)}
+.tile .big u{text-decoration:none;font-size:.5em;margin-left:2px}
+.tile h3{font-size:16px;letter-spacing:-.01em;line-height:1.25;margin-top:12px}
+.tile small{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;font-weight:500}
+.tile.dark{background:var(--ink);color:#fff}.tile.dark small{color:rgba(255,255,255,.55)}
+.tile .new{display:inline-block;font-size:11px;font-weight:760;letter-spacing:.05em;padding:3px 8px;border-radius:99px;background:#53e08a;color:var(--ink);margin-left:6px;vertical-align:2px}
+details{margin-top:22px}
+summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:640;padding:10px 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--ink)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:18px;line-height:1}details[open] summary::after{content:"–"}
-.notes{margin-top:18px;padding:26px 30px;border-radius:26px;background:#fff;display:grid;gap:10px;font-size:13.5px;color:var(--mute);line-height:1.75}
+.notes{margin-top:16px;padding:24px 28px;border-radius:24px;background:#fff;display:grid;gap:10px;font-size:13.5px;color:var(--mute);line-height:1.75}
 .notes b{color:var(--ink)}
 
-/* 7 · principles */
-.prin{background:var(--sky);padding:120px 0;border-radius:56px}
-.prin h2{text-align:center;margin-bottom:56px}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.pc{background:#fff;border-radius:var(--r);padding:28px 26px 30px;min-height:300px;display:flex;flex-direction:column;transition:transform .5s var(--spring)}
-.pc:nth-child(odd){transform:rotate(-1.4deg)}.pc:nth-child(even){transform:rotate(1.2deg) translateY(14px)}
-.pc:hover{transform:rotate(0) translateY(-8px)}
-.pc .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--b)}
-.pc .ic svg{width:30px;height:30px}
-.pc h3{font-size:27px;letter-spacing:-.035em;line-height:1.05;margin-top:auto;padding-top:40px}
-.pc p{font-size:15.5px;color:var(--mute);margin-top:10px;font-weight:480}
-
-/* 8 · roadmap */
+/* 7 · roadmap */
 .road{padding:130px 0 120px;text-align:center}
-.pills{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:50px}
-.pl{font-size:clamp(34px,6vw,92px);font-weight:800;letter-spacing:-.05em;line-height:1;padding:.28em .5em .32em;border-radius:99px}
+.road .lab{justify-content:center}
+.pills{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:46px}
+.pl{font-size:clamp(30px,5.2vw,78px);font-weight:800;letter-spacing:-.05em;line-height:1;padding:.28em .52em .32em;border-radius:99px}
+html[lang=zh] .pl{letter-spacing:0}
 .pl.live{background:var(--ink);color:#fff}
-.pl.todo{box-shadow:inset 0 0 0 3px var(--ink);background-image:repeating-linear-gradient(135deg,rgba(14,14,16,.12) 0 2px,transparent 2px 12px)}
-.arr{font-size:clamp(26px,4vw,56px);font-weight:300;opacity:.4}
-.rl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;text-align:left}
-.rl div{padding:22px 24px;border-radius:24px;background:#fff}
-.rl small{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--mint)}
-.rl .p small{background:#ece9df}
-.rl p{font-size:16.5px;font-weight:540;margin-top:12px;letter-spacing:-.01em}
+.pl.todo{box-shadow:inset 0 0 0 3px var(--ink);background-image:repeating-linear-gradient(135deg,rgba(18,17,22,.12) 0 2px,transparent 2px 12px)}
+.arr{font-size:clamp(24px,3.6vw,50px);font-weight:300;opacity:.4}
+.rl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+.rl div{padding:24px 26px;border-radius:24px;background:#fff}
+.rl small{display:inline-block;font-size:12px;font-weight:720;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--mint)}
+.rl .p small{background:var(--stone)}
+.rl h3{font-size:20px;letter-spacing:-.02em;margin-top:14px}
+.rl p{font-size:14.5px;color:var(--mute);margin-top:6px;font-weight:480}
 
-/* 9 · end */
-.end{background:var(--ink);color:#fff;padding:130px 0 34px;text-align:center;border-radius:56px 56px 0 0;overflow:hidden;position:relative}
-.end h2{font-size:clamp(56px,12vw,200px);letter-spacing:-.06em;line-height:.86}
-html[lang=zh] .end h2{letter-spacing:-.02em;line-height:1.05}
-.end h2 span{background:linear-gradient(90deg,var(--e1),var(--e6),var(--e3),var(--e4),var(--e2),var(--e5),var(--e1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 9s linear infinite}
+/* 8 · end */
+.end{background:#0f0e14;color:#fff;padding:140px 0 34px;text-align:center;border-radius:56px 56px 0 0;overflow:hidden;position:relative}
+.end .blob.a{left:50%;top:-30%;right:auto;transform:translateX(-50%);width:900px;height:700px;background:#ff8a4c;opacity:.32}
+.end .blob.b{left:10%;top:30%;right:auto;background:#a78bfa;opacity:.3}
+.end .blob.c{right:5%;bottom:-30%;background:#5b8cff;opacity:.32}
+.end .wrap{position:relative}
+.end h2{font-size:clamp(54px,11vw,180px);letter-spacing:-.06em;line-height:.9}
+html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
+.end h2 span{background:linear-gradient(90deg,var(--e1),var(--e4),var(--e3),var(--e5),var(--e2),var(--e6),var(--e1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 9s linear infinite}
 @keyframes hue{to{background-position:300% 0}}
-.end .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.end .sub2{font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.62);margin-top:20px}
+.end .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:40px}
 .lim{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 .lim span{font-size:13px;font-weight:540;color:rgba(255,255,255,.62);padding:7px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:100px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.5)}
 .foot a{margin-left:20px}.foot a:hover{color:#fff}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js [data-rv]{opacity:1;transform:none}.sense,.verd{opacity:1;transform:none}.bb i{transform:none}}
-@media(max-width:1020px){
-  .tri{grid-template-columns:1fr}.sc{min-height:0;padding-bottom:0}.sc .art{height:200px;margin-top:20px}
-  .rig{grid-template-columns:1fr}.screen{aspect-ratio:1;max-height:440px}.out{padding:6px}
-  .thumbs{grid-template-columns:repeat(4,1fr)}
-  .unsure .in2{grid-template-columns:1fr;padding:80px 0}.polar{max-width:520px}
-  .t5,.t4,.t3,.t7{grid-column:span 6}.tile{min-height:240px}
-  .four{grid-template-columns:1fr 1fr}.pc{min-height:240px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js [data-rv]{opacity:1;transform:none}}
+@media(max-width:1280px){.top-row{display:none}}
+@media(max-width:1080px){
+  .hero .wrap{grid-template-columns:1fr;gap:26px}.stage{height:min(56vh,520px);min-height:380px}
+  .flow{grid-template-columns:1fr 1fr}.ins{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:center}.ins small{width:100%}.ins span{flex:1;min-width:110px}
+  .fc:not(:last-child)::after{display:none}.fc{min-height:0}
+  .info{grid-template-columns:1fr 1fr}.info .ic3:last-child{grid-column:1/-1}.dials{grid-template-columns:repeat(6,1fr)}
+  .mat .top{grid-template-columns:1fr;gap:0}.dl{grid-template-columns:repeat(3,1fr)}
+  .tiers{grid-template-columns:1fr}.fuse{grid-template-columns:1fr}
+  .four{grid-template-columns:1fr 1fr}.sc{min-height:240px}
+  .cg{grid-template-columns:1fr}
   .rl{grid-template-columns:1fr}
 }
 @media(max-width:720px){
-  .wrap{padding:0 18px}.nav>a.l{display:none}.nav{padding-left:12px}
-  .hero{padding-top:92px}.stage{min-height:380px}.hc{height:min(100%,400px);border-radius:24px}
-  .hc[data-p="1"]{transform:translateX(86%) scale(.78)}.hc[data-p="-1"]{transform:translateX(-86%) scale(.78)}
-  .hc[data-p="2"],.hc[data-p="-2"]{opacity:0}
-  .conf{transform:translateX(-50%);top:3%}
-  .senses,.play,.cine,.nums,.prin{padding:84px 0}.play,.end{border-radius:36px 36px 0 0}.prin{border-radius:36px}
-  .senses h2,.prin h2{margin-bottom:36px}
-  .rig{border-radius:30px;padding:12px}.sense{grid-template-columns:44px 1fr auto;gap:10px;padding:10px 12px 10px 10px}.sense .ic{width:44px;height:44px;border-radius:13px}.sense b{font-size:20px}.sense .pct{font-size:17px;padding:6px 11px}
-  .thumbs{gap:8px}.th{border-radius:14px}
-  .tape{height:22px}.stamp{right:-6px;font-size:16px}
-  .t5,.t4,.t3,.t7{grid-column:span 12}.tile{min-height:200px;padding:24px}
-  .bub{gap:4px}.bb{font-size:11px}.bb i{width:calc(var(--s)*.5);height:calc(var(--s)*.5);font-size:calc(var(--s)*.14)}
-  .four{grid-template-columns:1fr}.pc,.pc:nth-child(even){transform:none;min-height:0}.pc h3{padding-top:24px}
+  .wrap{padding:0 18px}.nav>a.l{display:none}.nav{padding-left:12px}.brand em{display:none}
+  .top-row{display:none}
+  .hero{padding-top:96px}.hero h1{margin-top:16px}.stage{height:440px;min-height:0}
+  .rc[data-p="1"],.rc[data-p="-1"]{opacity:0}
+  .hstats{grid-template-columns:1fr 1fr;gap:14px}
+  .loop,.feel,.mat,.how,.safe,.core{padding:84px 0}.feel,.end{border-radius:34px 34px 0 0}.how,.core{border-radius:34px}
+  .flow{grid-template-columns:1fr}.bar{border-radius:26px;padding:18px 22px}
+  .tabs button{font-size:14px;padding:9px 13px}.tabs button u{display:none}
+  .player{border-radius:20px}.player .lbl{font-size:10.5px;top:8px;padding:4px 8px}.player .l1{left:8px}.player .l2{left:calc(67.71% + 6px)}
+  .ctrl{position:static;justify-content:flex-end;padding:10px;background:#0e0e10}.ctrl button{font-size:12px}
+  .info{grid-template-columns:1fr}.dials{grid-template-columns:repeat(3,1fr)}
+  .dl{grid-template-columns:1fr 1fr}
+  .tl .mk{width:88px;font-size:11px;left:var(--xm)}.tl .mk b{font-size:12px}.tl .sp{height:110px}
+  .four{grid-template-columns:1fr}.sc{min-height:0}
+  .tiles{grid-template-columns:1fr 1fr}.tile{min-height:130px;padding:18px}
   .road{padding:90px 0}.arr{display:none}
-  .end{padding-top:90px}.foot{margin-top:70px}.foot a{margin:0 16px 0 0}
+  .end{padding-top:96px}.foot{margin-top:70px}.foot a{margin:0 16px 0 0}
 }
 </style>
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="MundiSense by Mundiscope"><img src="assets/brand/mundiscope-logo.png" alt=""><span>MundiSense</span></a>
-  <a class="l" href="#try" data-t="nav_try">Try it</a><a class="l" href="#film" data-t="nav_film">Film</a><a class="l" href="#results" data-t="nav_res">Numbers</a><a class="l" href="report/technical_report.html" data-t="nav_rep">Report</a>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="MundiLoop by Mundiscope"><img src="assets/brand/mundiscope-logo.png" alt=""><span>MundiLoop <em>· Mundiscope</em></span></a>
+  <a class="l" href="#feel" data-t="nav1">Seven feelings</a><a class="l" href="#loop" data-t="nav2">The loop</a><a class="l" href="#how" data-t="nav3">How it works</a><a class="l" href="#sense" data-t="nav4">MundiSense</a><a class="l" href="report/technical_report.html" data-t="nav5">Report</a>
   <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-zh" aria-pressed="false">中文</button></div>
 </header>
 
 <main id="top">
-<!-- 1 HERO -->
+<!-- 0 HERO -->
 <section class="hero" id="main">
-  <div class="aura" id="aura"></div>
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
   <div class="wrap">
-    <span class="chip rise"><i></i><span data-t="chip">MundiSense v1 · Research release</span></span>
-    <h1 class="rise" data-t="h1">Machines that can read the room.</h1>
-    <p class="sub rise" data-t="sub">It hears a voice. It watches a face. It knows when it isn't sure.</p>
-    <div class="cta rise"><a class="btn w" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-t="cta1">Watch the film</span></a><a class="btn o" href="#try" data-t="cta2">Try it yourself</a></div>
+    <div class="top-row"><span>MUNDISCOPE · 洞悉尘世</span><span data-t="toprow">MundiLoop「知微」· Live demo · 2026.12</span></div>
+    <div>
+      <span class="chip rise"><i></i><span data-t="chip">Live on a real robot arm</span></span>
+      <h1 class="rise d1" data-t="h1">Machines that read the room.<span>Now they answer with a body.</span></h1>
+      <p class="sub rise d2" data-t="sub">MundiLoop puts our MundiSense perception core on a real robot arm. It hears how you speak, sees your face, and answers with seven distinct body languages.</p>
+      <div class="cta rise d3"><a class="btn w" href="#feel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-t="cta1">Watch all seven</span></a><a class="btn o" href="#how" data-t="cta2">How it works</a></div>
+      <div class="emo-row rise d4" id="emoRow" aria-label="Pick an emotion"></div>
+      <p class="emo-hint rise d4" data-t="hint">Third-person camera · real recording · robot motion unedited</p>
+    </div>
+    <div class="stage" id="stage" aria-label="The robot's response to each emotion, recorded from a third-person camera">
+      <div class="word" id="word" aria-live="polite"></div>
+    </div>
   </div>
-  <div class="stage" id="stage" aria-label="Real recorded clips with the emotion MundiSense reported">
-    <div class="conf" id="conf"></div>
-    <div class="word" id="word" aria-live="polite"></div>
+  <div class="wrap" style="display:block;flex:none">
+    <div class="hstats rise d4">
+      <div><small data-t="hs1s">Emotions on hardware</small><b class="num">7 / 7</b></div>
+      <div><small data-t="hs2s">Body dials</small><b data-t="hs2">6 · lean → tempo</b></div>
+      <div><small data-t="hs3s">Perception round-trip</small><b class="num" data-t="hs3">0.68 s P95</b></div>
+      <div><small data-t="hs4s">Safety layer</small><b class="num" data-t="hs4">100 Hz, outside the model</b></div>
+    </div>
   </div>
-  <div class="dots" id="dots"></div>
-  <p class="tiny" data-t="tiny">Real clips, saved outputs. Not live.</p>
 </section>
 
-<!-- 2 SENSES -->
-<section class="senses"><div class="wrap">
-  <h2 data-rv data-t="sn_h">Three ways of paying attention.</h2>
-  <div class="tri">
-    <div class="sc" style="background:var(--peach)" data-rv><h3 data-t="sn1">Hears.</h3><p data-t="sn1p">How it's said, not just what's said.</p><div class="art"><div class="eq" id="eq" aria-hidden="true"></div></div></div>
-    <div class="sc" style="background:var(--lav)" data-rv><h3 data-t="sn2">Sees.</h3><p data-t="sn2p">One face, followed through time.</p><div class="art"><div class="face" aria-hidden="true"><svg viewBox="0 0 170 190" fill="none" stroke="#0e0e10" stroke-width="6" stroke-linecap="round"><path d="M6 34V6h28M164 34V6h-28M6 156v28h28M164 156v28h-28"/><circle cx="62" cy="80" r="5" fill="#0e0e10"/><circle cx="108" cy="80" r="5" fill="#0e0e10"/><path d="M60 118q25 22 50 0"/></svg><div class="ln"></div></div></div></div>
-    <div class="sc" style="background:var(--mint)" data-rv><h3 data-t="sn3">Doubts.</h3><p data-t="sn3p">Says “not sure” instead of guessing.</p><div class="art"><div class="flip" aria-hidden="true"><span class="a" data-t="fl_a">Joy</span><span class="b"><em data-t="fl_b">not sure</em></span></div></div></div>
+<!-- 1 LOOP -->
+<section class="loop" id="loop"><div class="wrap">
+  <div data-rv><span class="lab" style="--d:var(--e2)"><i></i><span data-t="l_lab">01 · The loop</span></span>
+  <h2 data-t="l_h">Sense. Decide. Move.<br>Stay safe.</h2>
+  <p class="lead" data-t="l_p">MundiSense v1 could read a feeling. MundiLoop closes the loop: every reading becomes a movement — in the room, in real time.</p></div>
+  <div class="flow" data-rv>
+    <div class="ins"><small data-t="in0">Inputs</small><span style="background:var(--butter)" data-t="in1">Face</span><span style="background:var(--sky)" data-t="in2">Voice</span><span style="background:var(--mint)" data-t="in3">Words</span><span style="background:var(--pink)" data-t="in4">Loudness</span></div>
+    <div class="fc" style="--b:var(--sky);--kc:#3d6bff"><span class="k">SENSE</span><h3 data-t="f1h">Four signals, one verdict</h3><ul><li data-t="f1a">MundiSense H3 audio-visual probabilities</li><li data-t="f1b">SenseVoice transcript + speech-emotion tags</li><li data-t="f1c">Raw microphone loudness — a sigh is quiet</li><li data-t="f1d">Low agreement stays “not sure”</li></ul></div>
+    <div class="fc" style="--b:var(--lav);--kc:#8b5cf6"><span class="k">DECIDE</span><h3 data-t="f2h">Reflex first, context second</h3><ul><li data-t="f2a">A local reflex beat fires as soon as perception returns</li><li data-t="f2b">GPT-6.3-Astra writes a context-aware second act</li><li data-t="f2c">It outputs six dial values — never joint angles</li></ul></div>
+    <div class="fc" style="--b:var(--peach);--kc:#f05a3a"><span class="k">EXPRESS</span><h3 data-t="f3h">Six dials, seven bodies</h3><ul><li data-t="f3a">Lean · height · pitch · tilt · gaze · tempo</li><li data-t="f3b">WidowX-250S, six joints, wrist camera</li><li data-t="f3c">Dual-camera face tracking keeps eye contact</li></ul></div>
+    <div class="fc" style="--b:var(--mint);--kc:#2f9e5b"><span class="k">GUARD</span><h3 data-t="f4h">Safety the model can't override</h3><ul><li data-t="f4a">S0 guardian at 100 Hz on the local machine</li><li data-t="f4b">Speed caps, workspace cage, proximity stop</li><li data-t="f4c">Every trajectory rehearsed in kinematics first</li></ul></div>
+  </div>
+  <div class="bar" data-rv><b><i></i><span data-t="bar1">Live on hardware: all seven emotions recorded end-to-end</span></b><span data-t="bar2">Previous step: MundiSense v1 public benchmark release · 2026.10</span></div>
+</div></section>
+
+<!-- 2 SEVEN FEELINGS -->
+<section class="feel" id="feel"><div class="wrap" id="demo">
+  <div class="top" data-rv><div><span class="lab" style="--d:var(--e1)"><i></i><span data-t="g_lab">02 · Seven feelings</span></span><h2 data-t="g_h">Seven feelings.<br>Seven bodies.</h2></div>
+  <p class="lead" data-t="g_p">Left: the live system console. Right: the same moment from a third-person camera, frame-synced. Pick a feeling.</p></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Emotion"></div>
+  <div class="player" id="player" data-rv>
+    <video id="gv" muted playsinline preload="metadata" aria-label="Synchronised system console and third-person robot view"></video>
+    <span class="lbl l1" data-t="lbl1">System console · live</span><span class="lbl l2" data-t="lbl2">Third-person · same moment</span>
+    <div class="ctrl"><button id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="sndw" d="M23 9l-6 6M17 9l6 6"/></svg><span data-t="snd">Sound</span></button><button id="auto" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span data-t="auto">Play all</span></button></div>
+    <div class="prog"><i id="pg"></i></div>
+  </div>
+  <div class="info" id="info" aria-live="polite">
+    <div class="ic3"><small data-t="i1">The moment</small><div class="ename"><b id="eName"></b><span id="eAlt"></span></div><div class="etitle" id="eTitle"></div><div class="quote" id="eQuote"></div><div class="read" id="eRead"></div></div>
+    <div class="ic3"><small data-t="i2">What the arm does</small><ol class="moves" id="eMoves"></ol></div>
+    <div class="ic3"><small data-t="i3">Six-dial signature</small><div class="dials" id="eDials"></div></div>
+  </div>
+  <p class="fnote"><span data-t="g_n">Recorded 2026-12-13 on a WidowX-250S. One person, scripted lines, acted on purpose; clips are trimmed, robot motion is not edited. Confidences are the fused values shown on the console.</span> <code id="eSync"></code></p>
+</div></section>
+
+<!-- 3 DIALS MATRIX -->
+<section class="mat" id="dials"><div class="wrap">
+  <div class="top" data-rv><div><span class="lab" style="--d:var(--e5)"><i></i><span data-t="m_lab">03 · Body language</span></span><h2 data-t="m_h">Six dials. No two feelings alike.</h2></div>
+  <p class="lead" data-t="m_p">Astra never sends joint angles. It turns six dials; the motion layer turns dials into safe joint trajectories. Each feeling owns a different corner of the space.</p></div>
+  <div class="grid6" data-rv><table id="mtx" aria-label="Six-dial signature per emotion"></table></div>
+  <div class="legend" data-rv><span><span data-t="lg1">Retreat / lower / slower</span><span class="g"></span><span data-t="lg2">Approach / higher / faster</span></span><span data-t="lg3">± = oscillates both ways (dance, shiver, head-shake)</span></div>
+  <div class="dl" data-rv id="dlist"></div>
+  <p class="fnote" data-t="m_n">Values are the opening-beat signatures in <code>astra_choreographer.py</code>. Joy and Anger were recorded on the earlier five-dial build, before the tempo dial existed.</p>
+</div></section>
+
+<!-- 4 HOW IT WORKS -->
+<div style="background:linear-gradient(var(--lav) 50%,var(--cream) 50%)"><section class="how" id="how"><div class="blob a"></div><div class="blob b"></div><div class="wrap" id="system">
+  <div data-rv><span class="lab" style="--d:#53e08a"><i></i><span data-t="h_lab">04 · How it works</span></span><h2 data-t="h_h">Three machines, one loop.</h2><p class="lead" data-t="h_p">Hard real-time stays on the desk. Heavy perception runs on one GPU. Slow thinking happens in the cloud — and is never on the safety path.</p></div>
+  <div class="tiers">
+    <div class="tier" style="--kc:#9bd44c" data-rv><span class="k"><i></i><span data-t="t1k">EDGE · ON THE DESK</span></span><h3 data-t="t1h">Local laptop</h3><p class="s" data-t="t1s">Hard real-time, no network needed</p><ul><li data-t="t1a"><code>S0</code> guardian · 100 Hz safety + motion</li><li data-t="t1b"><code>S1</code> reflex + dual-camera face servo</li><li data-t="t1c">RealSense D455 (wrist) + D435 (overhead)</li><li data-t="t1d">reSpeaker XVF3800 mic array · WidowX-250S</li></ul><div class="big"><b>100</b><span data-t="t1n">Hz control & safety loop</span></div></div>
+    <div class="tier" style="--kc:#7aa2ff;--dl:.08s" data-rv><span class="k"><i></i><span data-t="t2k">PERCEPTION · RTX 5090</span></span><h3 data-t="t2h">MundiSense service</h3><p class="s" data-t="t2s">Frozen weights, calibrated, over an SSH tunnel</p><ul><li data-t="t2a">MundiSense H3 · Qwen2.5-Omni-7B + HuBERT + CLIP</li><li data-t="t2b">SenseVoice ASR + speech-emotion tags</li><li data-t="t2c">One call per turn: transcript, 7-way distribution, doubt flag</li></ul><div class="big"><b class="num">0.68 s</b><span data-t="t2n">P95 round-trip · 50/50 valid</span></div></div>
+    <div class="tier" style="--kc:#ffb48a" data-rv><span class="k"><i></i><span data-t="t3k">CHOREOGRAPHY · CLOUD</span></span><h3 data-t="t3h">GPT-6.3-Astra</h3><p class="s" data-t="t3s">Wakes only on non-neutral moments</p><ul><li data-t="t3a">Reads the words, the verdict and the moment</li><li data-t="t3b">Writes a 2–6 beat second act in dial space</li><li data-t="t3c">Late or offline → local fallback choreography</li></ul><div class="big"><b>6</b><span data-t="t3n">numbers out — never a joint angle</span></div></div>
+  </div>
+  <div class="fuse" data-rv><div><h3 data-t="fz_h">Four-way fusion</h3><p data-t="fz_p">Sadness is quiet and slow; the audio-visual model alone often calls it neutral. Fusing four signals fixed that without retraining a single weight.</p></div>
+    <div class="fz"><span data-t="fz1">H3 audio-visual probabilities</span><em>+</em><span data-t="fz2">SenseVoice emotion tags</span><em>+</em><span data-t="fz3">Transcript semantics</span><em>+</em><span data-t="fz4">Physical loudness</span><em>→</em><b data-t="fz5">one of 7, or “not sure”</b></div></div>
+  <div class="tl" data-rv><h3 data-t="tl_h">What happens after you speak</h3>
+    <div class="track"><span class="seg" style="left:0;width:20%;background:#7aa2ff"></span><span class="seg" style="left:20%;width:18%;background:#9bd44c"></span><span class="seg" style="left:38%;width:62%;background:linear-gradient(90deg,rgba(255,180,138,.25),#ffb48a)"></span>
+      <div class="mk first" style="--x:0%;--xm:0%"><b>0 s</b><span data-t="tk1">you finish a sentence</span></div>
+      <div class="mk" style="--x:20%;--xm:36%"><b>~0.8 s</b><span data-t="tk2">verdict back, reflex starts</span></div>
+      <div class="mk" style="--x:38%;--xm:66%"><b>~1.4 s</b><span data-t="tk3">reflex signature lands</span></div>
+      <div class="mk last" style="--x:100%;--xm:100%"><b>9–12 s</b><span data-t="tk4">Astra's second act</span></div>
+    </div><div class="sp"></div>
+    <p class="n" data-t="tl_n">Timing read off the console during the recorded session (not to scale). The reflex covers the wait; the context beat is the slowest link and the next thing we're shortening.</p></div>
+</div></section></div>
+
+<!-- 5 SAFETY -->
+<section class="safe" id="safety"><div class="wrap">
+  <div class="top" data-rv><div><span class="lab" style="--d:var(--e3)"><i></i><span data-t="s_lab">05 · Safety</span></span><h2 data-t="s_h">Safety lives outside the model.</h2></div><p class="lead" data-t="s_p">Language models are creative. Motors shouldn't be. Every limit below is hard-coded in the local S0 layer and works with the network unplugged.</p></div>
+  <div class="four">
+    <div class="sc" style="--b:var(--peach)" data-rv><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#121116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3 data-t="sc1h">Models never touch motors</h3><p data-t="sc1p">Astra and MundiSense output dial values and labels. Only S0 writes to the servos.</p></div>
+    <div class="sc" style="--b:var(--butter)" data-rv><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#121116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></div><h3 data-t="sc2h">Speed caps</h3><p data-t="sc2p"><b>0.45 rad/s</b> for everyday motion, <b>0.80 rad/s</b> hard ceiling. Even surprise's jolt (<b>0.61</b>) stays under it.</p></div>
+    <div class="sc" style="--b:var(--sky)" data-rv><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#121116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 22V12"/></svg></div><h3 data-t="sc3h">A cage it can't leave</h3><p data-t="sc3p">Reach <b>≤ 0.35 m</b>, every link <b>≥ 3.5 cm</b> above the base, 5° joint margins — rehearsed in kinematics in <b>≤ 10 ms</b> before any move.</p></div>
+    <div class="sc" style="--b:var(--mint)" data-rv><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#121116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></div><h3 data-t="sc4h">People come first</h3><p data-t="sc4p">Slows from <b>0.80 m</b>, stops at <b>0.45 m</b>, halts if depth goes stale for <b>350 ms</b>. While moving, it ignores its own motor noise.</p></div>
   </div>
 </div></section>
 
-<!-- 3 PLAYGROUND -->
-<section class="play" id="try"><div class="wrap" id="approach">
-  <div class="top" data-rv><h2 data-t="pl_h">Pick a moment.</h2><p class="lead" data-t="pl_p">Eight real clips. See what each sense made of it.</p></div>
-  <div class="rig" id="system" data-rv>
-    <div class="screen" id="screen"><video id="pv" muted loop playsinline preload="metadata" tabindex="-1"></video><span class="src" id="psrc"></span></div>
-    <div class="out" id="out" aria-live="polite"></div>
+<!-- 6 MUNDISENSE CORE -->
+<section class="core" id="sense"><div class="wrap" id="evidence">
+  <div data-rv><span class="lab" style="--d:#e0a100"><i></i><span data-t="c_lab">06 · The perception core</span></span><h2 data-t="c_h">Built on MundiSense v1.</h2><p class="lead" style="color:#5e5a4c" data-t="c_p">The part that reads you was measured first — on public benchmarks, on people it had never met — before it was ever bolted to a robot.</p></div>
+  <div class="cg">
+    <div class="film" data-rv><video controls playsinline preload="none" poster="demo/MundiSense_v1_cover.png" aria-label="MundiSense v1 demo film"><source src="demo/MundiSense_v1_demo.mp4" type="video/mp4"></video><div class="film-cap"><span data-t="fc1">MundiSense v1 film · eight cases · 1:44</span><a href="report/technical_report.html" data-t="fc2">Technical report →</a></div></div>
+    <div class="tiles">
+      <div class="tile" style="--tc:#3d6bff" data-rv><div class="big num">0.792</div><div><h3 data-t="n1">Agreement with human mood ratings</h3><small data-t="n1s">Pearson r · CH-SIMS v2 · 976 unseen clips</small></div></div>
+      <div class="tile" style="--tc:#ff5a4f" data-rv><div class="big num">0.645</div><div><h3 data-t="n2">Seven-emotion macro-F1</h3><small data-t="n2s">EmotionTalk · 4 unseen speakers · 1,929 utterances</small></div></div>
+      <div class="tile" style="--tc:#e0a100" data-rv><div class="big num">1.001<u>×</u></div><div><h3 data-t="n3">Real time, three hours straight</h3><small data-t="n3s">Recorded stream replay · one RTX 5090</small></div></div>
+      <div class="tile dark" style="--tc:#53e08a" data-rv><div class="big num">0.68<u>s</u></div><div><h3><span data-t="n4">Live service round-trip</span><span class="new">NEW</span></h3><small data-t="n4s">P95 · 50 requests from the robot laptop</small></div></div>
+    </div>
   </div>
-  <div class="thumbs" id="thumbs"></div>
-  <p class="pnote" data-t="pl_n">Outputs the model saved for these clips. Selected cases, not a random sample.</p>
-</div></section>
-
-<!-- 4 NOT SURE -->
-<section class="unsure" id="abstain">
-  <div class="tape"></div>
-  <div class="wrap"><div class="in2">
-    <div data-rv><h2 data-t="un_h">91% sure. Still said no.</h2><p class="lead" data-t="un_p">Two faces, one frame. Whose feeling is it? MundiSense won't guess.</p></div>
-    <div class="polar" data-rv style="--d:.1s"><video id="av" src="media/case7.mp4" poster="media/case7.jpg" muted loop playsinline preload="metadata" tabindex="-1"></video><div class="row"><span data-t="un_r">Would have said: Neutral</span><code>ambiguous_multi_face</code></div><div class="stamp" data-t="un_s">NOT SURE</div></div>
-  </div></div>
-  <div class="tape"></div>
-</section>
-
-<!-- 5 FILM -->
-<section class="cine" id="film"><div class="wrap" id="demo">
-  <h2 data-rv data-t="fm_h">Watch it work.</h2>
-  <p class="lead" data-rv data-t="fm_p">Eight cases. One minute forty-four.</p>
-  <div class="film" data-rv><video id="vid" controls playsinline preload="metadata" poster="demo/MundiSense_v1_cover.png" aria-label="MundiSense v1 demo film"><source src="demo/MundiSense_v1_demo.mp4" type="video/mp4"></video></div>
-  <div class="chap" id="cases" aria-label="Jump to a case"></div>
-  <p class="tiny"><span data-t="fm_n">A replay of saved outputs, not live inference.</span> · <a href="demo/MundiSense_v1_demo.mp4" download data-t="dl">Download MP4</a></p>
-</div></section>
-
-<!-- 6 NUMBERS -->
-<section class="nums" id="results"><div class="wrap" id="evidence">
-  <div class="top" data-rv><h2 data-t="nm_h">The receipts.</h2><p class="lead" data-t="nm_p">Measured on people it had never met.</p></div>
-  <div class="grid">
-    <div class="tile t5" style="background:var(--butter)" data-rv><div class="big num">0.79</div><div><h3 data-t="n1">Agreement with how people rated the mood</h3><small data-t="n1s">Pearson r · 976 unseen film clips</small></div></div>
-    <div class="tile t4" style="background:var(--ink);color:#fff" data-rv><div class="big num">2.2<u>s</u></div><div><h3 data-t="n2">From end of speech to answer</h3><small data-t="n2s">Median · one RTX 5090</small></div></div>
-    <div class="tile t3" style="background:var(--pink)" data-rv><div class="big num">1<u>×</u></div><div><h3 data-t="n3">Real time, three hours straight</h3><small data-t="n3s">Recorded stream replay</small></div></div>
-    <div class="tile t12" style="background:#fff" data-rv data-io><div><h3 style="max-width:none" data-t="n4">Better at some feelings than others.</h3><small data-t="n4s">F1 per emotion · 1,929 test utterances · macro-F1 0.645, or 0.624 when it finds the utterances itself</small></div><div class="bub" id="bub"></div></div>
-  </div>
-  <details id="notes"><summary data-t="notes_s">Every number keeps its denominator</summary><div class="notes">
-    <p data-t="nt1"><b>Models.</b> H3 = Q_AV (Qwen2.5-Omni-7B + LoRA) + A3 (Chinese HuBERT) + V2 (CLIP ViT-L/14), frozen fusion and calibration.</p>
-    <p data-t="nt2"><b>CH-SIMS v2.</b> Sentiment labels, not seven emotions. Test n = 1,034; 976 with media. Pearson r 0.792, cluster-bootstrap 95% CI [0.756, 0.829]. All-clip r 0.761. At the frozen threshold 645 of 1,034 clips are accepted (62.4%); 257 of the rejections are multi-face film scenes.</p>
-    <p data-t="nt3"><b>EmotionTalk.</b> 1,929 test utterances from four speakers kept out of training. Macro-F1 0.645 (no rejection); 0.642 at 88.5% coverage with the frozen threshold, abstentions counted as errors; 0.624 with automatic segmentation at 87.66% coverage. Bubbles show F1 with automatic segmentation.</p>
-    <p data-t="nt4"><b>Latency.</b> 2.21 s is the median from the detected end of speech to output (P95 2.80 s). From the true end of an utterance to its last output: 3.11 s median, 11.02 s P95, because some utterances are merged into one segment. Wall-clock to media ratio 1.001 over a three-hour replay. No claim for mobile, robot hardware or long-duration use.</p>
+  <details><summary data-t="nt_s">Every number keeps its denominator</summary><div class="notes">
+    <p data-t="nt1"><b>Model.</b> H3 = Q_AV (Qwen2.5-Omni-7B + LoRA) + A3 (Chinese HuBERT) + V2 (CLIP ViT-L/14), frozen fusion and calibration (bundle v1.1). MundiLoop uses the same frozen weights; only a local neutral bias and rejection threshold were re-anchored for the desk.</p>
+    <p data-t="nt2"><b>CH-SIMS v2.</b> Sentiment labels, not seven emotions. Test n = 1,034; 976 with media. Pearson r 0.792, cluster-bootstrap 95% CI [0.756, 0.829].</p>
+    <p data-t="nt3"><b>EmotionTalk.</b> 1,929 test utterances from four speakers kept out of training. Macro-F1 0.645 without rejection; 0.624 with automatic segmentation at 87.66% coverage.</p>
+    <p data-t="nt4"><b>Live service.</b> 50 requests from the robot laptop to the RTX 5090 service through an SSH tunnel: 50/50 valid JSON, median 0.63 s, P95 0.68 s, max 0.82 s. The arm's reactions to the seven emotions on this page come from one recorded session, not a benchmark.</p>
   </div></details>
 </div></section>
 
-<!-- 7 PRINCIPLES -->
-<section class="prin" id="principles"><div class="wrap">
-  <h2 data-rv data-t="pr_h">Built to be doubted.</h2>
-  <div class="four">
-    <div class="pc" style="--b:var(--peach)" data-rv><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0e10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-t="p1">Expression, not mind-reading.</h3><p data-t="p1p">What can be seen and heard. Never a diagnosis.</p></div>
-    <div class="pc" style="--b:var(--butter)" data-rv><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0e10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 9a3 3 0 1 1 4.6 2.5c-1 .7-1.8 1.300-1.800 2.500M12 17.500v.01"/><circle cx="12" cy="12" r="10"/></svg></div><h3 data-t="p2">“Not sure” is an answer.</h3><p data-t="p2p">With a reason. Never a quiet “neutral.”</p></div>
-    <div class="pc" style="--b:var(--mint)" data-rv><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0e10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M17 4.500a3.500 3.500 0 0 1 0 7M18.500 14.300c1.900.8 3 2.700 3 5.200"/></svg></div><h3 data-t="p3">Tested on strangers.</h3><p data-t="p3p">Test speakers never appear in training.</p></div>
-    <div class="pc" style="--b:var(--pink)" data-rv><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0e10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg></div><h3 data-t="p4">Not for judging people.</h3><p data-t="p4p">Not for hiring, grading, or monitoring at work or school.</p></div>
-  </div>
-</div></section>
-
-<!-- 8 ROADMAP -->
+<!-- 7 ROADMAP -->
 <section class="road" id="roadmap"><div class="wrap" id="outlook">
-  <h2 data-rv data-t="rd_h">This is step one.</h2>
-  <div class="pills" data-rv><span class="pl live">Sense</span><span class="arr">→</span><span class="pl todo">Remember</span><span class="arr">→</span><span class="pl todo">Express</span></div>
+  <span class="lab" data-rv style="--d:var(--e6)"><i></i><span data-t="r_lab">07 · Roadmap</span></span>
+  <h2 data-rv data-t="r_h">Step two: done.</h2>
+  <div class="pills" data-rv><span class="pl live" data-t="rp1">Sense</span><span class="arr">→</span><span class="pl live" data-t="rp2">Express</span><span class="arr">→</span><span class="pl todo" data-t="rp3">Remember</span></div>
   <div class="rl" data-rv>
-    <div><small data-t="rd1s">Released</small><p data-t="rd1">Hear voice, read faces, report doubt.</p></div>
-    <div class="p"><small data-t="rd2s">Planned</small><p data-t="rd2">Keep context over time, with consent.</p></div>
-    <div class="p"><small data-t="rd3s">Planned</small><p data-t="rd3">A response layer each robot makes its own.</p></div>
+    <div><small data-t="r1s">2026.10 · Released</small><h3 data-t="r1h">MundiSense v1</h3><p data-t="r1p">Hears the voice, reads the face, says when it isn't sure. Public report and benchmark.</p></div>
+    <div><small data-t="r2s">2026.12 · Live demo</small><h3 data-t="r2h">MundiLoop「知微」</h3><p data-t="r2p">Perception on a real arm: seven emotions, six body dials, two-stage choreography, a 100 Hz safety layer.</p></div>
+    <div class="p"><small data-t="r3s">Next</small><h3 data-t="r3h">Remember & help</h3><p data-t="r3p">Memory across turns, offering the right object, checking the mood actually improved, and hesitating to ask when unsure.</p></div>
   </div>
 </div></section>
 
-<!-- 9 END -->
-<footer class="end" id="report"><div class="wrap">
+<!-- 8 END -->
+<footer class="end" id="report"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div><div class="wrap">
   <h2 data-rv><span data-t="end_h">See into what's felt.</span></h2>
-  <div class="cta" data-rv><a class="btn w" href="report/technical_report.html" data-t="e1">Read the report</a><a class="btn o" href="https://github.com/Xpeng1999/MundiSense_v1">GitHub</a><a class="btn o" href="report/MundiSense_v1_Technical_Report.pdf" data-t="e3">PDF</a></div>
-  <div class="lim"><span data-t="lm1">Chinese, single speaker</span><span data-t="lm2">Recorded data, not live</span><span data-t="lm3">Weights and data not released</span><span data-t="lm4">Next: natural conversation, real devices</span></div>
-  <div class="foot"><span>© 2026 Mundiscope · 洞悉尘世</span><span><a href="https://github.com/Xpeng1999/MundiSense_v1/blob/main/docs/BENCHMARK_v1.1.md" data-t="f1">Benchmark</a><a href="https://github.com/Xpeng1999/MundiSense_v1/blob/main/docs/DATA_REGISTRY.md" data-t="f2">Data registry</a><a href="#top" data-t="top">Top</a></span></div>
+  <p class="sub2" data-rv data-t="end_p">Mundiscope builds the emotional-intelligence layer for robots that live with people.</p>
+  <div class="cta" data-rv><a class="btn w" href="#feel" data-t="e1">Watch the seven</a><a class="btn o" href="report/technical_report.html" data-t="e2">MundiSense report</a><a class="btn o" href="https://github.com/Xpeng1999/MundiSense_v1">GitHub</a></div>
+  <div class="lim"><span data-t="lm1">One person, scripted lines</span><span data-t="lm2">Chinese speech</span><span data-t="lm3">One desk, one arm</span><span data-t="lm4">Context beat takes seconds</span><span data-t="lm5">Weights and data not released</span></div>
+  <div class="foot"><span>© 2026 Mundiscope · 洞悉尘世</span><span><a href="report/MundiSense_v1_Technical_Report.pdf">PDF</a><a href="https://github.com/Xpeng1999/MundiSense_v1/blob/main/docs/BENCHMARK_v1.1.md" data-t="f1">Benchmark</a><a href="#top" data-t="top">Top</a></span></div>
 </div></footer>
 </main>
 
@@ -377,42 +490,117 @@ html[lang=zh] .end h2{letter-spacing:-.02em;line-height:1.05}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
 
-  const EMO = {en:['Neutral','Joy','Sadness','Anger','Fear','Disgust','Surprise'], zh:['平静','喜悦','悲伤','愤怒','恐惧','厌恶','惊讶']};
-  const COL = ['#b9bdc8','#ffc93c','#5b8cff','#ff5a4f','#a78bfa','#9bd44c','#ff9a3d'];
-  /* saved outputs from demo/source_manifest.json, rounded to 2 dp */
-  const CASES = [
-    {e:0,s:5.0,src:'EmotionTalk',f:[.98,0,0,0,0,0,.01],A:[.85,.01,.01,0,.01,.05,.07],V:[.76,.02,.07,.01,.04,.05,.05],Q:[.98,0,0,0,0,0,.01]},
-    {e:1,s:15.3,src:'EmotionTalk',f:[0,1,0,0,0,0,0],A:[0,.84,.14,0,.01,0,0],V:[0,1,0,0,0,0,0],Q:[0,.99,0,0,0,0,0]},
-    {e:2,s:25.47,src:'EmotionTalk',f:[0,0,1,0,0,0,0],A:[0,0,1,0,0,0,0],V:[0,0,.99,0,0,0,0],Q:[.01,0,.99,0,0,0,0]},
-    {e:3,s:37.47,src:'EmotionTalk',f:[0,0,0,1,0,0,0],A:[0,0,0,1,0,0,0],V:[.01,0,0,.09,.52,.02,.36],Q:[0,0,0,1,0,0,0]},
-    {e:4,s:47.57,src:'EmotionTalk',f:[.07,0,0,.01,.9,.01,.01],A:[.01,.01,0,0,.96,.01,.01],V:[.22,.03,0,.32,.1,.22,.11],Q:[.05,0,.01,0,.92,0,.01]},
-    {e:6,s:57.27,src:'EmotionTalk',f:[.01,0,0,.03,.08,.01,.87],A:[0,0,0,.01,.06,.01,.92],V:[.02,0,.05,.31,.44,.1,.07],Q:[.01,0,0,.04,.05,.01,.9]},
-    {e:1,s:70.13,src:'CH-SIMS v2',w:1,k:'c6',f:[.27,.5,.16,.02,0,.03,.02],A:[.26,.23,.17,.07,.03,.12,.11],V:[.18,.5,.02,.02,.09,.11,.08],Q:[.2,.55,.21,.02,0,.01,.01]},
-    {e:0,s:82.7,src:'CH-SIMS v2',w:1,k:'c7',rej:1,f:[.91,.01,0,.05,0,.02,0],A:[.63,.17,0,.13,0,.03,.05],V:[.4,.01,.05,.04,.3,.15,.05],Q:[.89,.01,0,.07,0,.03,0]}];
-  const CLS = [[1,.806],[0,.792],[3,.754],[4,.658],[6,.512],[2,.490],[5,.356]];
+  /* ── seven emotions (order = recording order) ── */
+  const E = [
+    {k:'neutral', c:'#b9bdc8', en:'Neutral', zh:'平静', sync:'Δt −18.35 s',
+     t:{en:'Quiet eye contact', zh:'安静对视，闭环追脸'},
+     q:{zh:'（不说话，自然坐着）', en:'No words — just sitting there.'},
+     r:{en:['Neutral 79%','no trigger, no fuss'], zh:['平静 79%','不触发，不打扰']},
+     m:{en:[['Holds a calm gaze','the wrist camera keeps your face centred'],['Stays still','no false trigger while you just sit'],['Follows you','turns smoothly when you shift in your seat']],
+        zh:[['安静凝视','腕部相机始终把你的脸放在画面中央'],['保持不动','你只是坐着时，零误触发'],['闭环追脸','你挪动身体时，平滑转腰跟随']]},
+     d:[0,0,0,0,0,0]},
+    {k:'joy', c:'#ffc93c', en:'Joy', zh:'喜悦', sync:'Δt +1.60 s',
+     t:{en:'Perks up and dances', zh:'昂首拔高，雀跃欢舞'},
+     q:{zh:'「太棒了，我感到非常高兴！」', en:"“That's amazing — I'm so happy!”"},
+     r:{en:['Joy 97%','audio-visual + words agree'], zh:['喜悦 97%','声画与语义一致']},
+     m:{en:[['Rises tall','lifts up and opens out'],['Dances side to side','big, bouncy head tilts on the beat'],['Keeps looking at you','eye contact through the whole dance']],
+        zh:[['昂首拔高','迅速向上舒展抬升'],['左右欢舞','随节拍大幅度左右歪头'],['始终看着你','跳舞时也保持对视']]},
+     d:[.22,.95,24,'±30','±12',.60]},
+    {k:'anger', c:'#ff5a4f', en:'Anger', zh:'愤怒', sync:'Δt +1.60 s',
+     t:{en:'Flinches back, then peeks', zh:'受惊后撤，低头偷看'},
+     q:{zh:'「这件小事都做不好……追着你还有啥用？」', en:"“You can't even do this one small thing… what use are you?”"},
+     r:{en:['Anger 89%','loud, sharp, explicit'], zh:['愤怒 89%','音量大、语气冲、语义明确']},
+     m:{en:[['Shrinks back','retreats and drops low, fast'],['Bows its head','looks down, like owning the mistake'],['Peeks up','Astra adds a careful tilt to check your face']],
+        zh:[['受惊缩身','迅速后撤并压低身位'],['深低头','回避直视，像是在认错'],['怯怯偷看','Astra 二段：小心歪头观察你的脸色']]},
+     d:[-.96,-.88,-42,-8,-18,.65]},
+    {k:'sadness', c:'#5b8cff', en:'Sadness', zh:'悲伤', sync:'Δt −18.35 s',
+     t:{en:'Leans in and sighs with you', zh:'温柔凑近，垂首陪叹'},
+     q:{zh:'「唉……忙了一天还没搞定，心里真的好难受。」', en:"“Sigh… a whole day and it's still not done. I feel awful.”"},
+     r:{en:['Sadness · fused','the audio-visual model alone said neutral; quiet voice + sigh + words overruled it'], zh:['悲伤 · 融合判决','声画模型单独判为平静；低音量 + 叹气 + 语义联合纠正']},
+     m:{en:[['Comes closer','leans gently toward your face'],['Sighs with you','the slowest bow of all seven, held ~1 s'],['Nods softly','Astra adds a slow, comforting nod']],
+        zh:[['拉近距离','温柔地向你前倾'],['陪你叹气','七种情绪中最慢的一次深垂首，定格约 1 秒'],['轻柔点头','Astra 二段：慢速抚慰点头']]},
+     d:[.88,-.38,-38,-14,0,-.92]},
+    {k:'surprise', c:'#ff9a3d', en:'Surprise', zh:'惊讶', sync:'Δt −18.35 s',
+     t:{en:'Double-take, then a closer look', zh:'惊愕急挺，前凑打量'},
+     q:{zh:'「效果这么好？这么快就成功了？」', en:'“It works this well? Already?”'},
+     r:{en:['Surprise 77%','fast, rising pitch'], zh:['惊讶 77%','语速快、语调上扬']},
+     m:{en:[['Jolts upright','its fastest move: straight up and back'],['Freezes','holds 0.6 s — a cartoon double-take'],['Leans in to look','tilts left and right: “wait, really?”']],
+        zh:[['猛然挺身','全场最快：笔直向后上方急挺'],['愣住定格','停顿 0.6 秒，经典 Double-Take'],['凑近端详','左右歪头：“真的假的？”']]},
+     d:['−.48→+.76',.98,30,'±28',0,.96]},
+    {k:'fear', c:'#a78bfa', en:'Fear', zh:'恐惧', sync:'Δt −18.35 s',
+     t:{en:'Huddles, shivers, scans the room', zh:'蜷缩发抖，慌张环顾'},
+     q:{zh:'「哎呦，我好害怕呀……门口是不是有什么东西？」', en:"“Oh no, I'm scared… is something at the door?”"},
+     r:{en:['Fear 97%','hushed, tense voice'], zh:['恐惧 97%','压低声音、语气紧张']},
+     m:{en:[['Huddles up','pulls back and low into a tight crouch'],['Shivers','fast, visible wrist tremor'],['Looks around','scans left and right for the “noise at the door”']],
+        zh:[['抱团缩身','向后下方缩成一团'],['瑟瑟发抖','手腕肉眼可见的高频震颤'],['左顾右盼','左右张望，寻找“门外的声音”']]},
+     d:[-.82,-.72,-15,'±18','±25',.68]},
+    {k:'disgust', c:'#9bd44c', en:'Disgust', zh:'厌恶', sync:'Δt −18.35 s',
+     t:{en:'Turns away, shakes its head', zh:'嫌弃拧头，连连摆头'},
+     q:{zh:'「哎呀，好恶心呀……好恶心啊，真的！」', en:"“Ugh, that's gross… really gross!”"},
+     r:{en:['Disgust 74%','the model itself was 100% sure'], zh:['厌恶 74%','H3 声画强度 100%']},
+     m:{en:[['Recoils','leans back with its chin up'],['Turns its face away','forearm and wrist twist in opposite directions'],['Shakes its head','a crisp “no, no” left and right']],
+        zh:[['嫌弃后撤','后仰并抬起“下巴”'],['拧头撇开','小臂与手腕异向扭转，把脸撇向一边'],['连连摆头','干脆利落地左右摇头拒绝']]},
+     d:[-.72,.18,14,-32,30,.50], twist:1}
+  ];
+  const DIAL = [
+    {k:'LEAN', min:-1, max:1, en:['Lean','−1 retreat · +1 approach'], zh:['进退','−1 后撤 · +1 前倾凑近']},
+    {k:'HEIGHT', min:-1, max:1, en:['Height','−1 crouch · +1 stand tall'], zh:['高低','−1 压低蜷缩 · +1 昂首拔高']},
+    {k:'PITCH', min:-45, max:35, deg:1, en:['Pitch','−45° bow · +35° look up'], zh:['俯仰','−45° 垂首 · +35° 抬头']},
+    {k:'TILT', min:-38, max:38, deg:1, en:['Tilt','head tilt, shiver, twist · ±38°'], zh:['歪头','歪头 / 战栗 / 扭转 · ±38°']},
+    {k:'GAZE', min:-32, max:32, deg:1, en:['Gaze','0 = eye contact · ±32° look away'], zh:['视线','0 = 对视 · ±32° 移开视线']},
+    {k:'TEMPO', min:-1, max:1, en:['Tempo','−1 slow sigh 0.18 rad/s · +1 jolt 0.62'], zh:['节奏','−1 沉重叹息 0.18 rad/s · +1 惊动 0.62']}
+  ];
+
   const ZH = {
-    nav_try:'试一试',nav_film:'影片',nav_res:'数据',nav_rep:'报告',
-    chip:'MundiSense v1 · 研究版本',h1:'让机器读懂眼前的人。',sub:'听声音，看表情，也知道自己何时没把握。',cta1:'观看影片',cta2:'亲手试试',tiny:'真实片段，已保存的输出，非实时。',
-    sn_h:'三种用心的方式。',sn1:'会听。',sn1p:'听的是怎么说，不只是说了什么。',sn2:'会看。',sn2p:'跟住一张脸，看它随时间变化。',sn3:'会怀疑。',sn3p:'没把握就说“不确定”，不乱猜。',fl_a:'喜悦',fl_b:'不确定',
-    pl_h:'挑一个瞬间。',pl_p:'八段真实片段，看每种感知各自读出了什么。',pl_n:'以上为模型对这些片段保存的输出。案例为精选，并非随机抽样。',
-    un_h:'91% 的把握，仍然说不。',un_p:'一个画面，两张脸。这是谁的情绪？MundiSense 不猜。',un_r:'本来会说：平静',un_s:'不确定',
-    fm_h:'看它如何工作。',fm_p:'八个案例，一分四十四秒。',fm_n:'已保存输出的回放，非实时推理。',dl:'下载 MP4',
-    nm_h:'拿数据说话。',nm_p:'在它从未见过的人身上测得。',
-    n1:'与人们对情绪倾向评分的一致程度',n1s:'Pearson r · 976 段未见过的影视片段',n2:'从说完到给出答案',n2s:'中位数 · 单张 RTX 5090',n3:'实时运行，连续三小时',n3s:'录制流回放',
-    n4:'有些情绪读得准，有些还不行。',n4s:'逐类 F1 · 1,929 句测试语句 · macro-F1 0.645；由它自己切句时为 0.624',
-    notes_s:'每个数字，都带着分母',
-    nt1:'<b>模型。</b>H3 = Q_AV（Qwen2.5-Omni-7B + LoRA）+ A3（中文 HuBERT）+ V2（CLIP ViT-L/14），融合与校准均已冻结。',
-    nt2:'<b>CH-SIMS v2。</b>标注为情感倾向，不是七类情绪。测试集 1,034 条，含媒体 976 条。Pearson r 0.792，聚类 bootstrap 95% 置信区间 [0.756, 0.829]。全量片段 r 为 0.761。冻结门限下接受 645 条（62.4%）；被拒识的样本中 257 条是多人同框的影视场景。',
-    nt3:'<b>EmotionTalk。</b>1,929 条测试语句，来自未参与训练的 4 位说话人。macro-F1 0.645（不拒识）；启用冻结门限后为 0.642，覆盖率 88.5%，拒识计为错误；自动切分下为 0.624，覆盖率 87.66%。气泡图为自动切分下的逐类 F1。',
-    nt4:'<b>延迟。</b>2.21 秒是从检测到语音结束到输出的中位数（P95 为 2.80 秒）。从真实句末到最后一次输出：中位数 3.11 秒，P95 为 11.02 秒，原因是部分语句被合并成一段。三小时回放的墙钟/媒体时间比为 1.001。未对移动端、机器人硬件或长时间运行作任何声明。',
-    pr_h:'为被质疑而设计。',p1:'读表达，不读心。',p1p:'只说看得见、听得到的，绝不是诊断。',p2:'“不确定”也是答案。',p2p:'附带原因，绝不悄悄归为“平静”。',p3:'在陌生人身上测试。',p3p:'测试说话人从不出现在训练里。',p4:'不用来评判人。',p4p:'不用于招聘、打分，或在职场、学校监测他人。',
-    rd_h:'这只是第一步。',rd1s:'已发布',rd1:'听语音、读表情、报告不确定。',rd2s:'规划中',rd2:'经同意后，随时间保留上下文。',rd3s:'规划中',rd3:'让每个机器人自己决定如何回应。',
-    end_h:'洞悉尘世。',e1:'阅读报告',e3:'PDF',lm1:'中文 · 单人',lm2:'录制数据，非实时',lm3:'不发布权重与数据',lm4:'下一步：自然对话与真实设备',f1:'基准',f2:'数据登记',top:'顶部'};
-  const T = {
-    en:{c6:'Voice + face',c7:'Two faces',voice:'Voice',face:'Face',both:'Both together',says:'MundiSense says',match:'matches the human label',conf:'confidence',unsure:'Not sure',why:'Two faces compete',sent:'sentiment clip'},
-    zh:{c6:'音画互补',c7:'两张脸',voice:'语音',face:'人脸',both:'音画同看',says:'MundiSense 判断',match:'与人工标注一致',conf:'置信度',unsure:'不确定',why:'两张脸难分主次',sent:'情感倾向片段'}};
-  const top1 = p => p.indexOf(Math.max(...p));
-  const nameOf = c => c.k ? T[lang][c.k] : EMO[lang][c.e];
+    nav1:'七种情绪',nav2:'闭环',nav3:'工作原理',nav4:'MundiSense',nav5:'报告',
+    toprow:'MundiLoop「知微」· 实机演示 · 2026.12',chip:'已在真实机械臂上运行',
+    h1:'让机器读懂眼前的人，<span>也用身体回应你。</span>',
+    sub:'MundiLoop 把 MundiSense 情绪感知内核装上了真实机械臂：听你怎么说，看你的表情，再用七种截然不同的肢体语言回应。',
+    cta1:'观看七种情绪',cta2:'工作原理',hint:'第三视角实拍 · 真实录制 · 机械臂动作未经剪辑',
+    hs1s:'实机打通的情绪',hs2s:'肢体旋钮',hs2:'6 颗 · 进退到节奏',hs3s:'感知往返延迟',hs3:'P95 0.68 秒',hs4s:'安全层',hs4:'100 Hz，独立于模型',
+    l_lab:'01 · 闭环',l_h:'感知，决策，表达，<br>安全兜底。',l_p:'MundiSense v1 已经能读懂情绪；MundiLoop 让每一次读懂，都变成现场的、实时的动作。',
+    in0:'多模态输入',in1:'表情',in2:'语气',in3:'语义',in4:'音量',
+    f1h:'四路信号，一个判决',f1a:'MundiSense H3 声画七类概率',f1b:'SenseVoice 转写 + 副语言情绪标',f1c:'麦克风原始音量：叹气是轻的',f1d:'信号不一致就保持“不确定”',
+    f2h:'先本能，后语境',f2a:'感知一返回，本地立刻做出第一拍本能反应',f2b:'GPT-6.3-Astra 结合语境编排第二段动作',f2c:'只输出六个旋钮数值，绝不输出关节角',
+    f3h:'六颗旋钮，七种身体',f3a:'进退 · 高低 · 俯仰 · 歪头 · 视线 · 节奏',f3b:'WidowX-250S 六关节 + 腕部相机',f3c:'双相机追脸，始终保持对视',
+    f4h:'模型无法越过的安全层',f4a:'本地 S0 守护层，100 Hz 运行',f4b:'限速、空间安全笼、近人刹停',f4c:'每条轨迹先在运动学模型里预演',
+    bar1:'实机已打通：七类情绪全部端到端录制完成',bar2:'上一步：MundiSense v1 公开基准发布 · 2026.10',
+    g_lab:'02 · 七种情绪',g_h:'七种情绪，<br>七种身体。',g_p:'左：系统实时监控台；右：同一时刻的第三视角实拍，逐帧对齐。选一种情绪。',
+    lbl1:'系统监控台 · 实时',lbl2:'第三视角 · 同一时刻',snd:'声音',auto:'连播',
+    i1:'这一刻',i2:'机械臂怎么做',i3:'六维旋钮签名',
+    g_n:'2026-12-13 于 WidowX-250S 实机录制。单人、按台词刻意表演；片段经过截取，机械臂动作未做任何剪辑。置信度为监控台显示的融合结果。',
+    m_lab:'03 · 肢体语言',m_h:'六颗旋钮，没有两种情绪长得一样。',m_p:'Astra 从不下发关节角。它只拧六颗旋钮，由运动层把旋钮翻译成安全的关节轨迹。每种情绪各占空间里的一个角落。',
+    lg1:'后撤 / 压低 / 更慢',lg2:'凑近 / 抬高 / 更快',lg3:'± = 双向往复（跳舞、战栗、摇头）',
+    m_n:'数值取自 <code>astra_choreographer.py</code> 中各情绪的第一拍签名。喜悦与愤怒录制于更早的五旋钮版本，当时还没有节奏旋钮。',
+    h_lab:'04 · 工作原理',h_h:'三端协同，一个闭环。',h_p:'硬实时留在桌面，重感知跑在一张 GPU 上，慢思考放在云端——而且永远不在安全链路上。',
+    t1k:'边缘 · 桌面本地',t1h:'本地笔记本',t1s:'硬实时，不依赖网络',t1a:'<code>S0</code> 守护层 · 100 Hz 安全与运动',t1b:'<code>S1</code> 本能反应 + 双相机追脸伺服',t1c:'RealSense D455（腕部）+ D435（顶部）',t1d:'reSpeaker XVF3800 麦克风阵列 · WidowX-250S',t1n:'Hz 控制与安全回路',
+    t2k:'感知 · RTX 5090',t2h:'MundiSense 服务',t2s:'冻结权重、已校准，经 SSH 隧道调用',t2a:'MundiSense H3 · Qwen2.5-Omni-7B + HuBERT + CLIP',t2b:'SenseVoice 语音识别 + 情绪标',t2c:'每轮一次调用：转写、七类分布、不确定标记',t2n:'P95 往返 · 50/50 合法',
+    t3k:'编舞 · 云端',t3h:'GPT-6.3-Astra',t3s:'只在非平静时刻被唤醒',t3a:'综合台词、判决与当下语境',t3b:'在旋钮空间里写 2–6 拍的第二段动作',t3c:'超时或离线 → 本地保底编舞',t3n:'个数字输出，从不是关节角',
+    fz_h:'四路融合',fz_p:'悲伤轻而慢，单靠声画模型常被判成平静。四路信号融合后，不改一个权重就纠正了它。',
+    fz1:'H3 声画概率',fz2:'SenseVoice 情绪标',fz3:'转写语义',fz4:'物理音量',fz5:'七类之一，或“不确定”',
+    tl_h:'你说完话之后',tk1:'你说完一句话',tk2:'判决返回，本能启动',tk3:'本能签名动作完成',tk4:'Astra 第二段',
+    tl_n:'以上时序读自录制现场的监控台（示意，非等比例）。本能动作填补等待；语境编舞是目前最慢的一环，也是下一步要压缩的地方。',
+    s_lab:'05 · 安全',s_h:'安全，写在模型之外。',s_p:'语言模型可以有创造力，电机不行。下面每一条限制都硬编码在本地 S0 层，拔掉网线照样生效。',
+    sc1h:'模型碰不到电机',sc1p:'Astra 与 MundiSense 只输出旋钮数值和标签，只有 S0 能写舵机。',
+    sc2h:'速度上限',sc2p:'日常动作 <b>0.45 rad/s</b>，硬上限 <b>0.80 rad/s</b>。连“惊讶”的急挺（<b>0.61</b>）也在其内。',
+    sc3h:'出不去的安全笼',sc3p:'水平半径 <b>≤ 0.35 m</b>，所有连杆高于底座 <b>≥ 3.5 cm</b>，关节留 5° 余量；每次动作前用 <b>≤ 10 ms</b> 做运动学预演。',
+    sc4h:'人永远优先',sc4p:'<b>0.80 m</b> 内开始降速，<b>0.45 m</b> 刹停，深度流断 <b>350 ms</b> 立即停止。运动时自动屏蔽自身电机噪声。',
+    c_lab:'06 · 感知内核',c_h:'建立在 MundiSense v1 之上。',c_p:'负责“读懂你”的这一部分，在装上机器人之前，已经先在公开基准上、在它从未见过的人身上测过了。',
+    fc1:'MundiSense v1 影片 · 八个案例 · 1:44',fc2:'技术报告 →',
+    n1:'与人工情绪倾向评分的一致程度',n1s:'Pearson r · CH-SIMS v2 · 976 段未见片段',n2:'七类情绪 macro-F1',n2s:'EmotionTalk · 4 位未见说话人 · 1,929 句',n3:'实时运行，连续三小时',n3s:'录制流回放 · 单张 RTX 5090',n4:'实机服务往返延迟',n4s:'P95 · 机器人笔记本发起 50 次请求',
+    nt_s:'每个数字，都带着分母',
+    nt1:'<b>模型。</b>H3 = Q_AV（Qwen2.5-Omni-7B + LoRA）+ A3（中文 HuBERT）+ V2（CLIP ViT-L/14），融合与校准（v1.1）均已冻结。MundiLoop 使用同一套冻结权重，只针对桌面场景重新锚定了本地中性偏置与拒识阈值。',
+    nt2:'<b>CH-SIMS v2。</b>标注为情感倾向，不是七类情绪。测试集 1,034 条，含媒体 976 条。Pearson r 0.792，聚类 bootstrap 95% 置信区间 [0.756, 0.829]。',
+    nt3:'<b>EmotionTalk。</b>1,929 条测试语句，来自未参与训练的 4 位说话人。不拒识 macro-F1 0.645；自动切分下为 0.624，覆盖率 87.66%。',
+    nt4:'<b>实机服务。</b>机器人笔记本经 SSH 隧道向 RTX 5090 服务发起 50 次请求：50/50 返回合法 JSON，中位数 0.63 秒，P95 0.68 秒，最大 0.82 秒。本页七种情绪的机械臂反应来自一次录制，而非基准测试。',
+    r_lab:'07 · 路线图',r_h:'第二步，完成。',rp1:'感知',rp2:'表达',rp3:'记忆',
+    r1s:'2026.10 · 已发布',r1h:'MundiSense v1',r1p:'听语音、读表情、没把握时直说。公开技术报告与基准。',
+    r2s:'2026.12 · 实机演示',r2h:'MundiLoop「知微」',r2p:'感知装上真机：七类情绪、六维肢体旋钮、两段式编舞、100 Hz 安全层。',
+    r3s:'下一步',r3h:'记住你，帮到你',r3p:'跨回合记忆、递出合适的物品、确认情绪真的变好了，以及没把握时犹豫并询问。',
+    end_h:'洞悉尘世。',end_p:'Mundiscope 为与人相处的机器人，打造情感智能层。',e1:'观看七种情绪',e2:'MundiSense 报告',
+    lm1:'单人 · 按台词表演',lm2:'中文语音',lm3:'一张桌子，一台机械臂',lm4:'语境编舞需数秒',lm5:'不发布权重与数据',f1:'基准',top:'顶部'
+  };
+  const UI = {en:{sync:'frame-synced', clip:'Clip'}, zh:{sync:'逐帧对齐', clip:'片段'}};
 
   /* ── language ── */
   $$('[data-t]').forEach(el => el.dataset.en = el.innerHTML);
@@ -421,87 +609,103 @@ html[lang=zh] .end h2{letter-spacing:-.02em;line-height:1.05}
     lang = l; root.lang = l === 'zh' ? 'zh' : 'en';
     $$('[data-t]').forEach(el => { const k = el.dataset.t; el.innerHTML = l === 'zh' && ZH[k] ? ZH[k] : el.dataset.en; });
     $('#l-en').setAttribute('aria-pressed', l === 'en'); $('#l-zh').setAttribute('aria-pressed', l === 'zh');
-    document.title = l === 'zh' ? 'MundiSense — 洞悉尘世' : 'MundiSense — Mundiscope';
+    document.title = l === 'zh' ? 'MundiLoop「知微」— 洞悉尘世' : 'MundiLoop — Mundiscope';
     try { localStorage.setItem('ms-lang', l); } catch (e) {}
-    place(true); buildThumbs(); pick(sel, true); buildChap(); buildBub();
+    buildPills(); placeHero(true); buildTabs(); showInfo(sel); buildMatrix();
   };
   $('#l-en').onclick = () => setLang('en'); $('#l-zh').onclick = () => setLang('zh');
+  const nm = e => e[lang];
 
-  /* ── hero carousel ── */
-  const N = 6, DUR = 3600; let cur = 1, timer, heroVis = true;
+  /* ── hero: robot carousel ── */
+  const N = E.length, DUR = 5200; let cur = 4, timer, heroVis = true;
   const stage = $('#stage');
-  for (let i = 0; i < N; i++) { const d = document.createElement('div'); d.className = 'hc'; d.dataset.i = i; d.style.setProperty('--c', COL[CASES[i].e]);
-    d.innerHTML = `<video src="media/case${i}.mp4" poster="media/case${i}.jpg" muted loop playsinline preload="${i < 3 ? 'auto' : 'metadata'}" tabindex="-1"></video>`; stage.prepend(d); }
-  $('#dots').innerHTML = Array.from({length:N}, (_,i) => `<button data-i="${i}" style="--c:${COL[CASES[i].e]}" aria-label="Clip ${i+1}"></button>`).join('');
-  $$('#dots button').forEach(b => b.onclick = () => { cur = +b.dataset.i; place(); restart(); });
-  function place(keep) {
-    const c = CASES[cur], col = COL[c.e];
-    $$('.hc').forEach(el => { const k = +el.dataset.i; let d = (k - cur + N) % N; if (d > N/2) d -= N; el.dataset.p = Math.abs(d) > 2 ? 3 : d;
-      const v = el.querySelector('video'); if (d === 0 && !reduce && heroVis) v.play().catch(()=>{}); else v.pause(); });
-    $('.hero').style.setProperty('--c', col);
-    const w = $('#word'); w.textContent = EMO[lang][c.e]; if (!keep) { w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); }
-    $('#conf').innerHTML = `<b>✓</b>${Math.max(...c.f).toFixed(2)} · ${T[lang].match}`;
-    $$('#dots button').forEach((b,i) => b.classList.toggle('on', i === cur));
+  E.forEach((e, i) => { const d = document.createElement('div'); d.className = 'rc'; d.dataset.i = i; d.style.setProperty('--c', e.c);
+    d.innerHTML = `<video src="loop/robot/0${i+1}_${e.k}.mp4" poster="loop/robot/0${i+1}_${e.k}.jpg" muted loop playsinline preload="${Math.abs(i - cur) <= 1 ? 'auto' : 'metadata'}" tabindex="-1"></video><span class="tag"><b></b>WidowX-250S</span>`;
+    stage.prepend(d); });
+  function buildPills() {
+    $('#emoRow').innerHTML = E.map((e, i) => `<button data-i="${i}" style="--c:${e.c}" class="${i === cur ? 'on' : ''}">${'<i></i>' + nm(e)}</button>`).join('');
+    $$('#emoRow button').forEach(b => b.onclick = () => { cur = +b.dataset.i; placeHero(); restart(); });
   }
-  const restart = () => { clearInterval(timer); if (!reduce && heroVis && !document.hidden) timer = setInterval(() => { cur = (cur + 1) % N; place(); }, DUR); };
+  function placeHero(keep) {
+    const e = E[cur];
+    $$('.rc').forEach(el => { const k = +el.dataset.i; let d = (k - cur + N) % N; if (d > N / 2) d -= N; el.dataset.p = Math.abs(d) > 2 ? 3 : d;
+      const v = el.querySelector('video'); if (d === 0 && !reduce && heroVis) { v.play().catch(() => {}); } else v.pause(); });
+    $('.hero').style.setProperty('--c', e.c);
+    const w = $('#word'); w.style.setProperty('--c', e.c); w.textContent = nm(e);
+    if (!keep) { w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); }
+    $$('#emoRow button').forEach((b, i) => b.classList.toggle('on', i === cur));
+  }
+  const restart = () => { clearInterval(timer); if (!reduce && heroVis && !document.hidden) timer = setInterval(() => { cur = (cur + 1) % N; placeHero(); }, DUR); };
   document.addEventListener('visibilitychange', restart);
-  new IntersectionObserver(([e]) => { heroVis = e.isIntersecting; place(true); restart(); }, {threshold:.2}).observe(stage);
+  new IntersectionObserver(([en]) => { heroVis = en.isIntersecting; placeHero(true); restart(); }, {threshold: .15}).observe(stage);
 
-  /* ── decorative equaliser ── */
-  $('#eq').innerHTML = Array.from({length:13}, (_,k) => `<i style="--h:${[38,62,90,54,100,72,44,84,60,96,50,70,36][k]};--k:${k}"></i>`).join('');
-
-  /* ── playground ── */
-  const IC = {
-    voice:'<svg viewBox="0 0 24 24" fill="none" stroke="#0e0e10" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>',
-    face:'<svg viewBox="0 0 24 24" fill="none" stroke="#0e0e10" stroke-width="2.2" stroke-linecap="round"><path d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5M9 10v.01M15 10v.01M9 14.500q3 2.500 6 0"/></svg>',
-    both:'<svg viewBox="0 0 24 24" fill="none" stroke="#0e0e10" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>'};
-  let sel = 3;
-  function buildThumbs() {
-    $('#thumbs').innerHTML = CASES.map((c,i) => `<button class="th" data-i="${i}" style="--c:${c.rej ? '#0e0e10' : COL[top1(c.f)]}" aria-label="${nameOf(c)}"><img src="media/case${i}.jpg" alt="" loading="lazy"><i></i></button>`).join('');
-    $$('#thumbs .th').forEach(b => b.onclick = () => pick(+b.dataset.i));
+  /* ── gallery ── */
+  let sel = 0, auto = true, galVis = false;
+  const gv = $('#gv'), player = $('#player');
+  function buildTabs() {
+    $('#tabs').innerHTML = E.map((e, i) => `<button role="tab" data-i="${i}" style="--c:${e.c}" aria-selected="${i === sel}" class="${i === sel ? 'on' : ''}"><i></i>${nm(e)}<u>0${i+1}</u></button>`).join('');
+    $$('#tabs button').forEach(b => b.onclick = () => pick(+b.dataset.i, true));
   }
-  function pick(i, quiet) {
-    sel = i; const c = CASES[i], L = T[lang], pv = $('#pv');
-    $$('#thumbs .th').forEach((b,k) => b.classList.toggle('on', k === i));
-    if (pv.dataset.i !== String(i)) { pv.dataset.i = i; pv.poster = `media/case${i}.jpg`; pv.src = `media/case${i}.mp4`; if (!reduce && playVis) pv.play().catch(()=>{}); }
-    $('#screen').classList.toggle('wide', !!c.w); $('#psrc').textContent = c.w ? `${c.src} · ${L.sent}` : c.src;
-    const row = (k, name, p, d) => { const t = top1(p); return `<div class="sense" style="--c:${COL[t]};--d:${d}s"><div class="ic">${IC[k]}</div><div><small>${name}</small><b>${EMO[lang][t]}</b></div><span class="pct num">${Math.round(p[t]*100)}%</span></div>`; };
-    const t = top1(c.f);
-    $('#out').innerHTML = row('voice', L.voice, c.A, 0) + row('face', L.face, c.V, .16) + row('both', L.both, c.Q, .32) +
-      (c.rej ? `<div class="verd no"><small>${L.why}</small><b>${L.unsure}</b></div>`
-             : `<div class="verd" style="--c:${COL[t]}"><small>${L.says} · ${L.conf} ${Math.max(...c.f).toFixed(2)}</small><b>${EMO[lang][t]}</b></div>`);
-    const go = () => $$('#out .sense, #out .verd').forEach(el => el.classList.add('in'));
-    quiet ? go() : requestAnimationFrame(() => requestAnimationFrame(go));
+  const fmtv = (v, deg) => { if (typeof v === 'string') return v + (deg && !/→/.test(v) ? '°' : ''); if (v === 0) return '0'; return (v > 0 ? '+' : '−') + (deg ? Math.abs(v) + '°' : Math.abs(v).toFixed(2)); };
+  const numOf = v => { if (typeof v === 'number') return v; if (/^±/.test(v)) return parseFloat(v.slice(1)); return parseFloat(v.split('→').pop().replace('−', '-')); };
+  const ARC = 2 * Math.PI * 30 * 0.75;
+  function dialSVG(val, dd, c) {
+    const fr = x => x >= 0 ? .5 + .5 * x / dd.max : .5 - .5 * x / dd.min;
+    const n = numOf(val), z = .5, f = fr(n);
+    const osc = typeof val === 'string' && /^±/.test(val);
+    const lo = osc ? fr(-n) : Math.min(z, f), hi = osc ? f : Math.max(z, f);
+    const len = (hi - lo) * ARC, off = -lo * ARC;
+    const ang = -135 + f * 270;
+    return `<svg viewBox="0 0 76 62" aria-hidden="true"><g transform="rotate(135 38 40)"><circle class="trk" cx="38" cy="40" r="30" stroke-dasharray="${ARC} 999"/><circle class="val" cx="38" cy="40" r="30" style="stroke:${c}" stroke-dasharray="${len.toFixed(1)} 999" stroke-dashoffset="${off.toFixed(1)}"/></g><g class="ndl" style="transform:rotate(${ang}deg)"><line x1="38" y1="40" x2="38" y2="17" stroke="#121116" stroke-width="3" stroke-linecap="round"/></g><circle cx="38" cy="40" r="4.5" fill="#121116"/></svg>`;
   }
-  let playVis = false;
-  new IntersectionObserver(([e]) => { playVis = e.isIntersecting; const pv = $('#pv'); if (playVis && !reduce) pv.play().catch(()=>{}); else pv.pause(); }, {threshold:.2}).observe($('#screen'));
-  new IntersectionObserver(([e]) => { const v = $('#av'); if (e.isIntersecting && !reduce) v.play().catch(()=>{}); else v.pause(); }, {threshold:.3}).observe($('#av'));
-
-  /* ── film + chapters ── */
-  const v = $('#vid'); let want = null, play = false;
-  const apply = () => { if (want === null) return; v.currentTime = Math.min(want, (v.duration || 104) - .1); want = null; if (play) { play = false; v.play().catch(()=>{}); } };
-  v.addEventListener('loadedmetadata', apply);
-  const seek = (t, p) => { want = t; play = p; v.readyState >= 1 ? apply() : v.load(); };
-  function buildChap() {
-    $('#cases').innerHTML = CASES.map((c,i) => `<button class="case" data-i="${i}" style="--c:${c.rej ? '#ffe680' : COL[top1(c.f)]}"><i></i>${nameOf(c)}</button>`).join('');
-    $$('#cases button').forEach(b => b.onclick = () => { seek(CASES[+b.dataset.i].s, true); v.scrollIntoView({block:'center', behavior: reduce ? 'auto' : 'smooth'}); });
-    mark();
+  function showInfo(i) {
+    const e = E[i], L = lang;
+    $('#info').style.setProperty('--c', e.c); player.style.setProperty('--c', e.c);
+    $('#eName').textContent = nm(e); $('#eAlt').textContent = L === 'zh' ? e.en : e.zh;
+    $('#eTitle').textContent = e.t[L];
+    $('#eQuote').innerHTML = L === 'zh' ? e.q.zh : `${e.q.zh}<em>${e.q.en}</em>`;
+    $('#eRead').innerHTML = `<b>${e.r[L][0]}</b><span>${e.r[L][1]}</span>`;
+    $('#eMoves').innerHTML = e.m[L].map(([a, b]) => `<li>${a}<em>${b}</em></li>`).join('');
+    $('#eDials').innerHTML = DIAL.map((dd, k) => `<div class="dial">${dialSVG(e.d[k], dd, e.c)}<b class="num">${fmtv(e.d[k], dd.deg)}</b><span>${dd.k}</span></div>`).join('');
+    $('#eSync').textContent = `${UI[L].clip} 0${i+1} · ${UI[L].sync} · ${e.sync}`;
   }
-  const mark = () => { let k = -1; CASES.forEach((c,i) => { if (v.currentTime >= c.s - .05) k = i; }); if (v.currentTime > 95.6 || (v.paused && v.currentTime < 1)) k = -1; $$('#cases button').forEach((b,i) => b.classList.toggle('cur', i === k)); };
-  v.addEventListener('timeupdate', mark);
-  const qt = new URLSearchParams(location.search).get('t'); if (qt && isFinite(+qt) && +qt >= 0 && +qt <= 104.2) seek(+qt, false);
+  function pick(i, user) {
+    sel = i; const e = E[i];
+    $$('#tabs button').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
+    showInfo(i);
+    gv.poster = `loop/clips/0${i+1}_${e.k}.jpg`; gv.src = `loop/clips/0${i+1}_${e.k}.mp4`;
+    if ((galVis || user) && !reduce) gv.play().catch(() => {});
+  }
+  gv.addEventListener('timeupdate', () => { $('#pg').style.width = (gv.duration ? gv.currentTime / gv.duration * 100 : 0) + '%'; });
+  gv.addEventListener('ended', () => { if (auto) pick((sel + 1) % N); else { gv.currentTime = 0; gv.play().catch(() => {}); } });
+  gv.addEventListener('click', () => gv.paused ? gv.play().catch(() => {}) : gv.pause());
+  $('#snd').onclick = () => { gv.muted = !gv.muted; $('#snd').setAttribute('aria-pressed', !gv.muted); $('#sndw').setAttribute('d', gv.muted ? 'M23 9l-6 6M17 9l6 6' : 'M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'); if (gv.paused) gv.play().catch(() => {}); };
+  $('#auto').onclick = () => { auto = !auto; $('#auto').setAttribute('aria-pressed', auto); };
+  new IntersectionObserver(([en]) => { galVis = en.isIntersecting; if (galVis && !reduce) gv.play().catch(() => {}); else gv.pause(); }, {threshold: .35}).observe(player);
 
-  /* ── bubbles ── */
-  function buildBub() { $('#bub').innerHTML = CLS.map(([e,f],i) => `<div class="bb" style="--c:${COL[e]};--s:${Math.round(56 + f*118)}px;--d:${(i*.08).toFixed(2)}s"><i class="num">${f.toFixed(2).slice(1)}</i>${EMO[lang][e]}</div>`).join(''); }
+  /* ── matrix ── */
+  function cellBg(v, dd) {
+    if (typeof v === 'string' && /^±/.test(v)) return 'repeating-linear-gradient(135deg,#ffd9c7 0 8px,#d9e3ff 8px 16px)';
+    const n = numOf(v), t = n >= 0 ? n / dd.max : n / -dd.min, a = Math.min(1, Math.abs(t));
+    if (Math.abs(n) < 1e-6) return '#f1f0f4';
+    return n > 0 ? `rgba(255,122,69,${.14 + .72 * a})` : `rgba(61,107,255,${.14 + .72 * a})`;
+  }
+  function buildMatrix() {
+    const L = lang;
+    $('#mtx').innerHTML = `<thead><tr><th></th>${DIAL.map(dd => `<th>${dd.k}<small>${dd[L][0]}</small></th>`).join('')}</tr></thead><tbody>` +
+      E.map(e => `<tr><td class="e" style="--c:${e.c}"><i></i>${nm(e)}${e.twist ? '<small style="display:block;font-size:11px;color:#6b6a73;font-weight:560;margin-left:19px">+ contra-twist</small>' : ''}</td>${DIAL.map((dd, k) => { const v = e.d[k], n = numOf(v), strong = typeof v === 'number' && Math.abs(n >= 0 ? n / dd.max : n / -dd.min) > .62; return `<td class="v" style="--bg:${cellBg(v, dd)};${strong ? '--fg:#fff' : ''}">${fmtv(v, dd.deg)}</td>`; }).join('')}</tr>`).join('') + '</tbody>';
+    $('#dlist').innerHTML = DIAL.map(dd => `<div><b>${dd.k} · ${dd[L][0]}</b><span>${dd[L][1]}</span></div>`).join('');
+  }
 
   /* ── reveal ── */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); }), {threshold:.14, rootMargin:'0px 0px -5% 0px'});
-  $$('[data-rv],[data-io]').forEach(el => io.observe(el));
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+  $$('[data-rv]').forEach(el => io.observe(el));
 
-  /* ── init ── */
+  /* ── boot ── */
   let saved = null; try { saved = localStorage.getItem('ms-lang'); } catch (e) {}
-  setLang(saved || (/^zh/i.test(navigator.language) ? 'zh' : 'en'));
-  restart();
+  const q = new URLSearchParams(location.search).get('lang');
+  const start = q || saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+  pick(0); setLang(start === 'zh' ? 'zh' : 'en');
 })();
 </script>
 </body>
