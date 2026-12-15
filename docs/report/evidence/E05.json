@@ -1,10 +1,10 @@
 {
   "source": {
-    "path": "/mnt/h/emotionAI/emotioncore_runs/X06b/r4_analysis_et_test/summary.json",
+    "path": "archive/emotioncore_runs/X06b/r4_analysis_et_test/summary.json",
     "sha256": "cef76b0926faf76cf0f77047fa6c0d27e55b9fc16d0a69ca41d4c46e997d0427"
   },
   "run_meta": {
-    "path": "/mnt/h/emotionAI/emotioncore_runs/X06b/r4_analysis_et_test/run_meta.json",
+    "path": "archive/emotioncore_runs/X06b/r4_analysis_et_test/run_meta.json",
     "sha256": "d3eaadda814f5a0b642984c1f9044f8790b6aba1dd31b93b1764404bbc7a80f9"
   },
   "data": {
@@ -164,15 +164,15 @@
       "neutral_false_positive_rate": 0.11735330836454431
     },
     "paired": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X06b/r4_analysis_et_test/paired.jsonl",
+      "path": "archive/emotioncore_runs/X06b/r4_analysis_et_test/paired.jsonl",
       "sha256": "f5aaba9779dba70e6a8a1ececbdd0166fa0f99adfdb7c37304f4d5067b6d0ad7"
     },
     "predictions": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X06b/r4_vad_et_test/predictions.jsonl",
+      "path": "archive/emotioncore_runs/X06b/r4_vad_et_test/predictions.jsonl",
       "sha256": "e2e3ae9220db409aea0ca06048df76de1065ab359b6339d8b8fff14895ec862a"
     },
     "correct_predictions": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X06b/r4_correct_et_test/predictions.jsonl",
+      "path": "archive/emotioncore_runs/X06b/r4_correct_et_test/predictions.jsonl",
       "sha256": "778273bb0bf032688dca4378335df505e5bad85d55618239e71e8510a1f5c135"
     },
     "gpu_seconds": 0,

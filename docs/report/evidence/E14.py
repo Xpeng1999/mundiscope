@@ -33,7 +33,7 @@ class Service:
         self.a = AutoModel.from_pretrained(str(R2 / 'models/A3'), local_files_only=True).eval().to('cuda:0')
         self.v2_processor = CLIPImageProcessor.from_pretrained(str(R2 / 'models/V2'), local_files_only=True)
         self.v2 = CLIPModel.from_pretrained(str(R2 / 'models/V2'), local_files_only=True).eval().to('cuda:0')
-        self.v1 = torch.load('/home/administrator/emotion-data/open_resources_v1/models/emotiefflib/enet_b0_8_best_afew.pt',
+        self.v1 = torch.load('archive/emotion-data/open_resources_v1/models/emotiefflib/enet_b0_8_best_afew.pt',
                              map_location='cpu', weights_only=False)
         self.v1_w = self.v1.classifier[0].weight.detach().clone().to('cuda:0')
         self.v1_b = self.v1.classifier[0].bias.detach().clone().to('cuda:0')

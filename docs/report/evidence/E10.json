@@ -195,38 +195,38 @@
   },
   "components": {
     "A3": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X05/heads/D1_fmhx/A3/final_head.pt",
+      "path": "archive/emotioncore_runs/X05/heads/D1_fmhx/A3/final_head.pt",
       "sha256": "db96fb2e13240a859db77d21d62653f40a7bbf545780e1af00251222ea6da8ab"
     },
     "V2": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X05/heads/D1_fmhx/V2/final_head.pt",
+      "path": "archive/emotioncore_runs/X05/heads/D1_fmhx/V2/final_head.pt",
       "sha256": "3335b31f63c760c6a185c7fca78ca9ecad0ec6626f2b79483809552bc5999099"
     },
     "V1": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X05/heads/D1_fmhx/V1/final_head.pt",
+      "path": "archive/emotioncore_runs/X05/heads/D1_fmhx/V1/final_head.pt",
       "sha256": "c0fadade0fffd85ef022e27580661d1de3d57e7be8e192fde65c4b2fef648236"
     },
     "Q_A": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X04b/Q/final/best_adapter_eval8",
+      "path": "archive/emotioncore_runs/X04b/Q/final/best_adapter_eval8",
       "sha256": "67c5d689952fe78b736dc628c7ddf7d883203b00ad4d3361e22260fe3c0794f3",
       "base_index": {
-        "path": "/home/administrator/projects/emotion/omni_models/Qwen2.5-Omni-7B/model.safetensors.index.json",
+        "path": "archive/projects/emotion/omni_models/Qwen2.5-Omni-7B/model.safetensors.index.json",
         "sha256": "5428b3927da9f3bd525967db81936642e4e068afc3f8f2dfaf2a9066c9bef8e2"
       }
     },
     "Q_V": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X04b/Q/final/best_adapter_eval8",
+      "path": "archive/emotioncore_runs/X04b/Q/final/best_adapter_eval8",
       "sha256": "67c5d689952fe78b736dc628c7ddf7d883203b00ad4d3361e22260fe3c0794f3",
       "base_index": {
-        "path": "/home/administrator/projects/emotion/omni_models/Qwen2.5-Omni-7B/model.safetensors.index.json",
+        "path": "archive/projects/emotion/omni_models/Qwen2.5-Omni-7B/model.safetensors.index.json",
         "sha256": "5428b3927da9f3bd525967db81936642e4e068afc3f8f2dfaf2a9066c9bef8e2"
       }
     },
     "Q_AV": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X04b/Q/final/best_adapter_eval8",
+      "path": "archive/emotioncore_runs/X04b/Q/final/best_adapter_eval8",
       "sha256": "67c5d689952fe78b736dc628c7ddf7d883203b00ad4d3361e22260fe3c0794f3",
       "base_index": {
-        "path": "/home/administrator/projects/emotion/omni_models/Qwen2.5-Omni-7B/model.safetensors.index.json",
+        "path": "archive/projects/emotion/omni_models/Qwen2.5-Omni-7B/model.safetensors.index.json",
         "sha256": "5428b3927da9f3bd525967db81936642e4e068afc3f8f2dfaf2a9066c9bef8e2"
       }
     }
@@ -234,7 +234,7 @@
   "method_freeze_sha256": "8e29dd19beaa3401fb2103542b5333d392d89b9c3e9f819153c313e8fcbcebbe",
   "method_freeze_commit": "755d7045265d7b95d75fc7f6ffaac41838e24f37",
   "fitting_set": {
-    "path": "/mnt/h/emotionAI/emotioncore_runs/X05/deployment/fitting_ids.jsonl",
+    "path": "archive/emotioncore_runs/X05/deployment/fitting_ids.jsonl",
     "sha256": "931c433ef3cab429a6f55412e063637eeeec326e99389d394a9129393e9df774"
   },
   "fit_counts": {

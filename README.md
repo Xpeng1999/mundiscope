@@ -2,32 +2,34 @@
 
 <img src="docs/assets/brand/mundiscope-logo.png" alt="Mundiscope logo" width="96">
 
-# MundiSense v1
+# Mundiscope: MundiLoop v1 & MundiSense v1
 
-**Audio-visual emotion perception by Mundiscope · 洞悉尘世**
+**Embodied affective Robot-Use Agent & audio-visual emotion perception by Mundiscope · 洞悉尘世**
 
-Voice, facial expression, and room for uncertainty.
+Machines that read the room — and answer with a body.
 
-[Project page](https://xpeng1999.github.io/MundiSense_v1/) · [Watch the demo](https://xpeng1999.github.io/MundiSense_v1/#demo) · [Technical report — PDF](docs/report/MundiSense_v1_Technical_Report.pdf) · [Read online](https://xpeng1999.github.io/MundiSense_v1/report/technical_report.html)
+[Project page](https://xpeng1999.github.io/mundiscope/) · [MundiLoop report — HTML](https://xpeng1999.github.io/mundiscope/mundiloop-report/technical_report.html) ([PDF](docs/mundiloop-report/MundiLoop_v1_Technical_Report.pdf)) · [MundiSense report — HTML](https://xpeng1999.github.io/mundiscope/report/technical_report.html) ([PDF](docs/report/MundiSense_v1_Technical_Report.pdf))
 
-[![MundiSense v1 — audio-visual emotion perception by Mundiscope](docs/assets/brand/mundisense-v1-banner.png)](https://xpeng1999.github.io/MundiSense_v1/)
+[![Mundiscope — MundiLoop & MundiSense](docs/mundiloop-report/figures/fig1_mundiloop_rua_architecture.png)](https://xpeng1999.github.io/mundiscope/)
 
 </div>
 
-MundiSense v1 is a research system for recognizing **observable emotional expression in Chinese speech and facial video**. It combines a task-adapted audio-visual model with audio and visual specialists, then applies frozen fusion, calibration, routing and abstention rules. It is Mundiscope's current **Sense** component in the broader **Sense → Remember → Express** direction.
+This repository hosts the public project page, technical reports, and research evaluation artifacts for **Mundiscope**:
+
+- **MundiLoop v1 (「知微」, Dec 2026)**: A dual-speed embodied affective Robot-Use Agent (RUA) on a physical `WidowX-250S` arm with 30 Hz wrist-camera gaze anchoring, four-modality affective arbitration, a bijective 6-D semantic posture-dial interface (`lean, height, pitch, tilt, gaze, tempo`), `GPT-6.3-Astra` second-act choreography, and a 100 Hz model-external `System 0` kinematic safety layer. Read the [MundiLoop v1 Technical Report (HTML)](https://xpeng1999.github.io/mundiscope/mundiloop-report/technical_report.html) or [PDF](docs/mundiloop-report/MundiLoop_v1_Technical_Report.pdf).
+- **MundiSense v1 (`EmotionCore`, Oct 2026)**: Selective audiovisual emotion recognition in Chinese dialogue combining a LoRA-adapted `Qwen2.5-Omni-7B` with Chinese `HuBERT` and `CLIP` temporal specialists, calibrated log-linear fusion, missing-modality routing, and selective abstention. Read the [MundiSense v1 Technical Report (HTML)](https://xpeng1999.github.io/mundiscope/report/technical_report.html) or [PDF](docs/report/MundiSense_v1_Technical_Report.pdf).
 
 The implementation retains the internal name `EmotionCore` and the Python namespace `emotioncore`. The public model name is **MundiSense v1**.
 
 ## Watch the system
 
-[![MundiSense v1 demo: original footage, saved module outputs and a schematic of the H3 system](docs/demo/MundiSense_v1_cover.png)](https://xpeng1999.github.io/MundiSense_v1/#demo)
+[![MundiSense v1 demo: original footage, saved module outputs and a schematic of the H3 system](docs/demo/MundiSense_v1_cover.png)](https://xpeng1999.github.io/mundiscope/#sense)
 
-The **1 min 44 s** film replays **eight selected, saved model examples** at 1080p / 30 fps, with original source audio: six EmotionTalk cases and two CH-SIMS v2 film clips. The latter show complementary audio-visual evidence and rejection when multiple faces make attribution ambiguous.
+The **1 min 44 s** MundiSense v1 film replays **eight selected, saved model examples** at 1080p / 30 fps, with original source audio: six EmotionTalk cases and two CH-SIMS v2 film clips. Seven live physical-hardware emotion demonstrations for **MundiLoop v1** are playable directly on the [interactive project page](https://xpeng1999.github.io/mundiscope/#feel).
 
-- [Full demo](https://xpeng1999.github.io/MundiSense_v1/#demo)
-- [01:10 — Audio and video complement each other](https://xpeng1999.github.io/MundiSense_v1/?t=70.133#demo)
-- [01:22 — Abstaining under multi-face ambiguity](https://xpeng1999.github.io/MundiSense_v1/?t=82.7#demo)
-- [Download the MP4](https://xpeng1999.github.io/MundiSense_v1/demo/MundiSense_v1_demo.mp4)
+- [Interactive 7-emotion hardware showcase (MundiLoop)](https://xpeng1999.github.io/mundiscope/#feel)
+- [MundiSense v1 perception film](https://xpeng1999.github.io/mundiscope/#sense)
+- [Download MundiSense v1 film MP4](https://xpeng1999.github.io/mundiscope/demo/MundiSense_v1_demo.mp4)
 
 This is an edited replay of recorded predictions, **not live inference**. The 3D network and reveal timing are explanatory animation, not neural activations or measured output timestamps. The selected cases are not a random evaluation sample. CH-SIMS provides sentiment annotations; the film does not invent seven-class ground truth for those clips.
 
@@ -45,7 +47,7 @@ A frozen decision layer fuses and calibrates the component probabilities, applie
 
 The label space is **neutral, joy, sadness, anger, fear, disgust and surprise**. Outputs describe evidence in the recording, not private thoughts, intentions or a medical diagnosis.
 
-[![MundiSense v1 H3 architecture: audio-visual and specialist branches, probability fusion, calibration, routing and abstention](docs/report/figures/S1_h3_architecture.png)](docs/report/figures/S1_h3_architecture.png)
+[![MundiSense v1 H3 architecture](docs/report/figures/fig1_architecture.png)](docs/report/figures/fig1_architecture.png)
 
 ## Results, with their denominators
 
@@ -63,15 +65,15 @@ These are different tasks and metrics, not a single “accuracy” score.
 
 **Streaming latency.** In a three-hour recorded-stream replay on an RTX 5090 32 GB workstation, annotated utterance end → last overlapping event output is **3.11 s P50 / 11.02 s P95**. Planned VAD endpoint → output is **2.21 s / 2.80 s**. The first definition includes waiting for merged or split speech segments; neither is a natural-user first-feedback benchmark. The wall-clock/media ratio is **1.001**, backlog P95 **0.998 s**, and process memory grew **11.04%** after the 10-minute warm-up over the observed run.
 
-For protocols, intervals, baselines and limitations, read the [technical report](docs/report/MundiSense_v1_Technical_Report.pdf) or its [HTML edition](https://xpeng1999.github.io/MundiSense_v1/report/technical_report.html).
+For protocols, intervals, baselines and limitations, read the [MundiSense v1 technical report (PDF)](docs/report/MundiSense_v1_Technical_Report.pdf) ([HTML](https://xpeng1999.github.io/mundiscope/report/technical_report.html)) and the [MundiLoop v1 technical report (PDF)](docs/mundiloop-report/MundiLoop_v1_Technical_Report.pdf) ([HTML](https://xpeng1999.github.io/mundiscope/mundiloop-report/technical_report.html)).
 
 ## Quick start
 
-**View the release locally.** No model download or Python package installation is needed to browse the page, video and report:
+**View the release locally.** No model download or Python package installation is needed to browse the page, videos and reports:
 
 ```bash
-git clone https://github.com/Xpeng1999/MundiSense_v1.git
-cd MundiSense_v1
+git clone https://github.com/Xpeng1999/mundiscope.git
+cd mundiscope
 python3 scripts/serve_release.py
 ```
 
@@ -93,19 +95,18 @@ Full inference requires separately obtained pretrained assets and dataset permis
 
 | Stage | Purpose | Status |
 | --- | --- | --- |
-| **Sense** | Audio-visual expression perception, uncertainty and timestamped outputs | Implemented research system in this release |
-| **Remember** | Consent-aware interaction memory that retains useful context over time | Future direction |
-| **Express** | Abstract response interfaces, leaving physical behavior to each robot | Future direction |
-
-Persistent memory, pose and touch sensing, robotics SDKs, robot hardware integration and behavior generation are not implemented by this release. MundiSense v1 makes the current perception component and its evidence inspectable.
+| **Sense** | Audio-visual expression perception, uncertainty and timestamped outputs | Implemented in **MundiSense v1** |
+| **Express** | Gaze-anchored 6-D posture dials, dual-speed RUA choreography, and 100 Hz S0 safety on physical hardware | Implemented in **MundiLoop v1** |
+| **Remember** | Cross-session episodic interaction memory and object-assisted follow-through | Rolling turn log active in MundiLoop v1; long-horizon assistance next |
 
 ## Release files and research map
 
 | Material | Link |
 | --- | --- |
-| Project page and playable demo | [GitHub Pages](https://xpeng1999.github.io/MundiSense_v1/) |
-| Demo MP4 | [Download](https://xpeng1999.github.io/MundiSense_v1/demo/MundiSense_v1_demo.mp4) |
-| Technical report | [PDF](docs/report/MundiSense_v1_Technical_Report.pdf) · [HTML](https://xpeng1999.github.io/MundiSense_v1/report/technical_report.html) · [Markdown](docs/report/technical_report.md) |
+| Project page and interactive demos | [GitHub Pages](https://xpeng1999.github.io/mundiscope/) |
+| MundiLoop v1 technical report | [PDF](docs/mundiloop-report/MundiLoop_v1_Technical_Report.pdf) · [HTML](https://xpeng1999.github.io/mundiscope/mundiloop-report/technical_report.html) · [Markdown](docs/mundiloop-report/technical_report.md) · [LaTeX](docs/mundiloop-report/latex/main.tex) |
+| MundiSense v1 technical report | [PDF](docs/report/MundiSense_v1_Technical_Report.pdf) · [HTML](https://xpeng1999.github.io/mundiscope/report/technical_report.html) · [Markdown](docs/report/technical_report.md) · [LaTeX](docs/report/latex/main.tex) |
+| MundiSense v1 demo MP4 | [Download](https://xpeng1999.github.io/mundiscope/demo/MundiSense_v1_demo.mp4) |
 | Reproduction and provenance | [Original X01 notes](docs/X01_REPRODUCTION.md) |
 | Frozen benchmark | [Benchmark v1.1](docs/BENCHMARK_v1.1.md) |
 | Data sources and restrictions | [Data registry](docs/DATA_REGISTRY.md) |

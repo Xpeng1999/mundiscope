@@ -5,23 +5,23 @@
   "decomposition": "Per truth: total delay = last event decision_s minus truth end + last event scheduled_latency_s. Quantiles do not add.",
   "sources": {
     "latency": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X06b/r5/latency.jsonl",
+      "path": "archive/emotioncore_runs/X06b/r5/latency.jsonl",
       "sha256": "e499d2ea779ace11a7591a56f0fc1e2beab10e77ba4b1b440d03118b84c746b7"
     },
     "02": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X06a/preflight/timeline_02.json",
+      "path": "archive/emotioncore_runs/X06a/preflight/timeline_02.json",
       "sha256": "5b59ba6a7099e197e7b8a92b781827640861c146f466fa582062c618cb488817"
     },
     "13": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X06a/preflight/timeline_13.json",
+      "path": "archive/emotioncore_runs/X06a/preflight/timeline_13.json",
       "sha256": "aa279b434786756d20d188b4e6c5fca858c503e8c4ec278ca621a502963e61c9"
     },
     "20": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X06a/preflight/timeline_20.json",
+      "path": "archive/emotioncore_runs/X06a/preflight/timeline_20.json",
       "sha256": "cf08880d3059377c51a4c368f56d646446a106ff94169690e52cf31d6b1ccf20"
     },
     "21": {
-      "path": "/mnt/h/emotionAI/emotioncore_runs/X06a/preflight/timeline_21.json",
+      "path": "archive/emotioncore_runs/X06a/preflight/timeline_21.json",
       "sha256": "0274a8868bd4cd4cce682466fb87b8c08748ff79f7f8c201d2750a4b4d87eb17"
     }
   },

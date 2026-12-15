@@ -16,8 +16,8 @@ from emotioncore.x02.asr_cer import sha256
 from emotioncore.x02.runtime import PersistentJSONWorker, git_provenance, write_json_atomic
 
 
-MODEL = Path("/home/administrator/projects/emotion/omni_models/Qwen2.5-Omni-7B")
-MEDIA_ROOT = Path("/home/administrator/emotion-data/emotionAI_processed/phase1_v1/emotiontalk")
+MODEL = Path("archive/projects/emotion/omni_models/Qwen2.5-Omni-7B")
+MEDIA_ROOT = Path("archive/emotion-data/emotionAI_processed/phase1_v1/emotiontalk")
 PROMPT = "请根据提供的声音和画面判断可观察到的情绪，只输出指定 JSON。"
 PREFIX = '{"coarse_emotion":"'
 

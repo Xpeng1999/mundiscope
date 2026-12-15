@@ -3,19 +3,19 @@
   "protocol_sha256": "fba5481ec16df7b5d8f1d403542cd7552c9fbf2d57013da96f1b1e1fff475e80",
   "protocol_commit": "32479b378bc75596f23fa2db430254c720d66127",
   "inference_completion": {
-    "path": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/complete.json",
+    "path": "archive/emotioncore_runs/X07_v2/test/complete.json",
     "sha256": "cb8f687edabd63c3be03a3f107801d7ad5f63e90ce0a500a59ea3aaddaaa005c",
     "bytes": 241856
   },
   "labels_source": {
-    "path": "/home/administrator/emotion-data/emotionAI_dataset/CH-SIMSV2/meta.csv",
+    "path": "archive/emotion-data/emotionAI_dataset/CH-SIMSV2/meta.csv",
     "sha256": "be7e482640e7ee24d2070033e1e2aef61ce183199286a8a18b0d6247556bf150",
     "bytes": 440396
   },
   "identity_check": {
     "split": "test",
     "source": {
-      "path": "/home/administrator/emotion-data/emotionAI_dataset/CH-SIMSV2/meta.csv",
+      "path": "archive/emotion-data/emotionAI_dataset/CH-SIMSV2/meta.csv",
       "sha256": "be7e482640e7ee24d2070033e1e2aef61ce183199286a8a18b0d6247556bf150",
       "bytes": 440396
     },

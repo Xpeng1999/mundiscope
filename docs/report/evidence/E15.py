@@ -362,7 +362,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--arm",choices=["D0","D1","D2","D3"],required=True)
     p.add_argument("--encoder",choices=["A3","V2","V1"],required=True)
     p.add_argument("--derived",type=Path,required=True);p.add_argument("--dedup",type=Path,required=True)
-    p.add_argument("--r2",type=Path,default=Path("/home/administrator/emotion-data/emotioncore_runs/X02"))
+    p.add_argument("--r2",type=Path,default=Path("archive/emotion-data/emotioncore_runs/X02"))
     p.add_argument("--output",type=Path,required=True);p.add_argument("--device");p.add_argument("--threads",type=int,default=8)
     p.add_argument("--sensitivity",action="store_true")
     p.add_argument("--stop-after-first-grid",action="store_true");args=p.parse_args()

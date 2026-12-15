@@ -1,0 +1,19 @@
+{
+  "records": [
+    "MundiSense_v1_release/experiments/X01_benchmark/REPORT.md",
+    "MundiSense_v1_release/experiments/X02_unimodal/REPORT.md",
+    "MundiSense_v1_release/experiments/X03_fusion/REPORT.md",
+    "MundiSense_v1_release/experiments/X03_fusion/results/H_QAV_A3_V2_metrics.json",
+    "MundiSense_v1_release/experiments/X03_fusion/results/complete_speaker_intervals.json",
+    "MundiSense_v1_release/experiments/X03_fusion/results/main_table_complete.json",
+    "MundiSense_v1_release/experiments/X04a_data/REPORT.md",
+    "MundiSense_v1_release/experiments/X04b_q/REPORT.md",
+    "MundiSense_v1_release/experiments/X05_calib/REPORT.md",
+    "MundiSense_v1_release/experiments/X05_calib/results/deployment_summary.json",
+    "MundiSense_v1_release/experiments/X05_calib/results/diagnostics_summary.json",
+    "MundiSense_v1_release/experiments/X06a_stream/REPORT.md",
+    "MundiSense_v1_release/experiments/X06b_realtime/REPORT.md",
+    "MundiSense_v1_release/experiments/X06b_realtime/results/r5.json"
+  ],
+  "approved_assets": {}
+}

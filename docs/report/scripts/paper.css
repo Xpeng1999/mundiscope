@@ -1,0 +1,26 @@
+body{margin:0;color:#171717;background:white;font:18px/1.53 Georgia,'Times New Roman',serif}
+article{max-width:46em;margin:2em auto 5em;padding:0 1.25em}
+header{border-bottom:1px solid;padding-bottom:.4em;font-size:.87em}
+header a{float:right}
+h1{font-size:1.74em;line-height:1.17;text-align:center;max-width:25em;margin:1em auto .6em;text-wrap:balance}
+h1+p{text-align:center;font-size:1.12em}
+h2{font-size:1.4em;margin:1.3em 0 .4em}
+h3{font-size:1.14em;margin:1.15em 0 .45em}
+p,li{margin:.6em 0}
+.abstract{margin:1.6em 6% 1.9em;font-size:.94em}
+.abstract h2{text-align:center;font-size:1.13em}
+a{color:#143f63;text-decoration:none}
+a:hover{text-decoration:underline}
+.display{display:flex;align-items:center;margin:1em 0;gap:.5em;overflow:auto}
+.display math{flex:1;text-align:center;padding:.25em}
+.eqno{margin-left:auto}
+figure{margin:1.6em 0}
+figure img,img{width:100%;height:auto;display:block}
+figcaption,caption{font-size:.93em;text-align:left;margin:.45em 0;line-height:1.4}
+table{width:100%;margin:1.5em 0;border-collapse:collapse;border-top:1.5px solid;border-bottom:1.5px solid;font-size:.94em;font-variant-numeric:tabular-nums}
+thead{border-bottom:1px solid}
+td,th{padding:.25em .45em}
+#references~p{font-size:.92em;padding-left:1.85em;text-indent:-1.85em}
+code{font-size:.84em}
+@media(max-width:660px){body{font-size:16px}article{padding:0 .85em}.abstract{margin:1em .2em}table{font-size:.8em}td,th{padding:.2em}h1{font-size:1.52em}.display{font-size:.84em}}
+@media print{article{margin:auto;font-size:11pt}table,figure,.display{break-inside:avoid}header a{display:none}h2,h3{break-after:avoid}}

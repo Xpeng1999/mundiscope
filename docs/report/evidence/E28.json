@@ -546,7 +546,7 @@
         "second_to_target_score_ratio": null
       },
       "source_media_local": "single_person_demo_v1/public/media/aqgy3_0003__00007.mp4",
-      "source_media_remote": "/home/administrator/emotion-data/emotioncore_derived/chsims_v2/raw/Raw/aqgy3_0003/00007.mp4",
+      "source_media_remote": "archive/emotion-data/emotioncore_derived/chsims_v2/raw/Raw/aqgy3_0003/00007.mp4",
       "source_export_sha256": "0eee49e57b1a57e310a8a5af38456e014bc7298649b66bfe259eb24c2c698cda",
       "source_original_sha256": "72f280fd849b1373f44f2bbc546853479c4bb20a73d5b67aca5743f8c3145ff9",
       "duration_s": 2.92,
@@ -558,14 +558,14 @@
         "case_catalog_path": "single_person_demo_v1/public/data/cases.json",
         "case_catalog_sha256": "494b0b9ea333487e92f0bed4c375dadbbacb0750a13139deb0df648beee48c49",
         "prediction": {
-          "path": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/predictions/aqgy3_0003__00007.json",
+          "path": "archive/emotioncore_runs/X07_v2/test/predictions/aqgy3_0003__00007.json",
           "sha256": "5f92cdfe4a1584d7ee65aaf25567e5184058a8ba3882b6ad7000dab0c4db5e65",
           "bytes": 3638,
           "record": {
             "id": "aqgy3_0003__00007",
             "protocol_sha256": "fba5481ec16df7b5d8f1d403542cd7552c9fbf2d57013da96f1b1e1fff475e80",
             "input": {
-              "path": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/input.json",
+              "path": "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/input.json",
               "sha256": "6635cf4d2076618fdd2e2f2031cba55d41900b4d28723ccf4bafc0c8518d44ac",
               "bytes": 4211
             },
@@ -702,18 +702,18 @@
           }
         },
         "input": {
-          "path": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/input.json",
+          "path": "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/input.json",
           "sha256": "6635cf4d2076618fdd2e2f2031cba55d41900b4d28723ccf4bafc0c8518d44ac",
           "bytes": 4211,
           "record": {
             "id": "aqgy3_0003__00007",
             "protocol_sha256": "fba5481ec16df7b5d8f1d403542cd7552c9fbf2d57013da96f1b1e1fff475e80",
-            "media_path": "/home/administrator/emotion-data/emotioncore_derived/chsims_v2/raw/Raw/aqgy3_0003/00007.mp4",
+            "media_path": "archive/emotion-data/emotioncore_derived/chsims_v2/raw/Raw/aqgy3_0003/00007.mp4",
             "started_at": "2026-10-14T05:52:11.535242+00:00",
             "status": "ok",
             "utt_id": "aqgy3_0003__00007",
             "duration_s": 2.92,
-            "wav": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/segment.wav",
+            "wav": "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/segment.wav",
             "wav_sha256": "3d919b5ea71a6be1e4f4419ea448dcfd9c805381ea87810a332eebe4f5e37b4d",
             "face": {
               "status": "ok",
@@ -725,24 +725,24 @@
               "tracks": 1,
               "multi_face_frames": 0,
               "crop_paths": [
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000000.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000002.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000004.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000006.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000008.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000010.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000012.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000014.jpg"
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000000.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000002.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000004.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000006.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000008.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000010.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000012.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/track_0000/crop_000014.jpg"
               ],
               "whole_paths": [
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000000.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000002.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000004.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000006.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000008.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000010.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000012.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000014.jpg"
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000000.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000002.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000004.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000006.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000008.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000010.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000012.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/face/whole_000014.jpg"
               ],
               "face_seconds": 0.780934798065573,
               "target_track": 0,
@@ -753,7 +753,7 @@
             },
             "q_video": {
               "status": "ok",
-              "output": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/q_video.mp4",
+              "output": "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0003__00007/q_video.mp4",
               "output_sha256": "9899f9f06984ff2801a64442ff76779fdda19e3e67cd2a0ea2412a9db23f8a79",
               "encoded_frames": 8,
               "pixels_per_frame": 112896,
@@ -1012,7 +1012,7 @@
         "second_to_target_score_ratio": 0.5952430449881413
       },
       "source_media_local": "single_person_demo_v1/public/media/aqgy3_0001__00005.mp4",
-      "source_media_remote": "/home/administrator/emotion-data/emotioncore_derived/chsims_v2/raw/Raw/aqgy3_0001/00005.mp4",
+      "source_media_remote": "archive/emotion-data/emotioncore_derived/chsims_v2/raw/Raw/aqgy3_0001/00005.mp4",
       "source_export_sha256": "9228826421fa97b8a7d5d4744c6dbdc4e6327262b639bc335047c2c16918771e",
       "source_original_sha256": "50c78df23aff01bf591de5c686643fbc6fc5e3b6d5f2e67e3cd6d92b73f29842",
       "duration_s": 3.32,
@@ -1024,14 +1024,14 @@
         "case_catalog_path": "single_person_demo_v1/public/data/cases.json",
         "case_catalog_sha256": "494b0b9ea333487e92f0bed4c375dadbbacb0750a13139deb0df648beee48c49",
         "prediction": {
-          "path": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/predictions/aqgy3_0001__00005.json",
+          "path": "archive/emotioncore_runs/X07_v2/test/predictions/aqgy3_0001__00005.json",
           "sha256": "79725c55b00f52de8156af74c61122748ee7f4f48bf9ed2180c2335befbd6306",
           "bytes": 3671,
           "record": {
             "id": "aqgy3_0001__00005",
             "protocol_sha256": "fba5481ec16df7b5d8f1d403542cd7552c9fbf2d57013da96f1b1e1fff475e80",
             "input": {
-              "path": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/input.json",
+              "path": "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/input.json",
               "sha256": "2700ef6878b844e83d51c621ac5ddb6261468b34beb71a37cfce620335c08a8d",
               "bytes": 4244
             },
@@ -1168,18 +1168,18 @@
           }
         },
         "input": {
-          "path": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/input.json",
+          "path": "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/input.json",
           "sha256": "2700ef6878b844e83d51c621ac5ddb6261468b34beb71a37cfce620335c08a8d",
           "bytes": 4244,
           "record": {
             "id": "aqgy3_0001__00005",
             "protocol_sha256": "fba5481ec16df7b5d8f1d403542cd7552c9fbf2d57013da96f1b1e1fff475e80",
-            "media_path": "/home/administrator/emotion-data/emotioncore_derived/chsims_v2/raw/Raw/aqgy3_0001/00005.mp4",
+            "media_path": "archive/emotion-data/emotioncore_derived/chsims_v2/raw/Raw/aqgy3_0001/00005.mp4",
             "started_at": "2026-10-14T05:52:08.971746+00:00",
             "status": "ok",
             "utt_id": "aqgy3_0001__00005",
             "duration_s": 3.32,
-            "wav": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/segment.wav",
+            "wav": "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/segment.wav",
             "wav_sha256": "6b5a2c9276cc536572f7475eec4fd48f952e4811f6a15250bf48f335491bc12a",
             "face": {
               "status": "ok",
@@ -1192,24 +1192,24 @@
               "tracks": 2,
               "multi_face_frames": 15,
               "crop_paths": [
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000000.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000002.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000005.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000007.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000009.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000011.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000014.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000016.jpg"
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000000.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000002.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000005.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000007.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000009.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000011.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000014.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/track_0000/crop_000016.jpg"
               ],
               "whole_paths": [
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000000.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000002.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000005.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000007.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000009.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000011.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000014.jpg",
-                "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000016.jpg"
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000000.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000002.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000005.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000007.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000009.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000011.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000014.jpg",
+                "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/face/whole_000016.jpg"
               ],
               "face_seconds": 0.9930962976068258,
               "target_track": 0,
@@ -1220,7 +1220,7 @@
             },
             "q_video": {
               "status": "ok",
-              "output": "/mnt/h/emotionAI/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/q_video.mp4",
+              "output": "archive/emotioncore_runs/X07_v2/test/inputs/aqgy3_0001__00005/q_video.mp4",
               "output_sha256": "cc52d7d4c1f284bf9619e9afefb7e4f2374265f554d92aaa08ef726a32798fbb",
               "encoded_frames": 8,
               "pixels_per_frame": 112896,
