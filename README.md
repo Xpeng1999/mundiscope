@@ -65,7 +65,20 @@ These are different tasks and metrics, not a single “accuracy” score.
 
 **Streaming latency.** In a three-hour recorded-stream replay on an RTX 5090 32 GB workstation, annotated utterance end → last overlapping event output is **3.11 s P50 / 11.02 s P95**. Planned VAD endpoint → output is **2.21 s / 2.80 s**. The first definition includes waiting for merged or split speech segments; neither is a natural-user first-feedback benchmark. The wall-clock/media ratio is **1.001**, backlog P95 **0.998 s**, and process memory grew **11.04%** after the 10-minute warm-up over the observed run.
 
-For protocols, intervals, baselines and limitations, read the [MundiSense v1 technical report (PDF)](docs/report/MundiSense_v1_Technical_Report.pdf) ([HTML](https://xpeng1999.github.io/mundiscope/report/technical_report.html)) and the [MundiLoop v1 technical report (PDF)](docs/mundiloop-report/MundiLoop_v1_Technical_Report.pdf) ([HTML](https://xpeng1999.github.io/mundiscope/mundiloop-report/technical_report.html)).
+For protocols, intervals, baselines and limitations, read the [MundiSense v1 technical report (PDF)](docs/report/MundiSense_v1_Technical_Report.pdf) ([HTML](https://xpeng1999.github.io/mundiscope/report/technical_report.html)), the [MundiLoop v1 technical report (PDF)](docs/mundiloop-report/MundiLoop_v1_Technical_Report.pdf) ([HTML](https://xpeng1999.github.io/mundiscope/mundiloop-report/technical_report.html)), and the [interactive benchmark & ablation explorer](https://xpeng1999.github.io/mundiscope/#bench).
+
+## External benchmarks & controlled paradigm ablations
+
+Evaluated across **15 external flagship models and reasoning backbones** without retraining:
+
+| Benchmark & scope | Result | External comparison & architectural finding |
+| --- | --- | --- |
+| **MS-Bench** · `ET-test` (`N = 1,929` unseen-speaker turns) | **64.57%** (`OP-A`) / **69.35%** (`R90` accepted) Macro-F1; **51.66%** Hard-3 F1; **ECE-15 3.12%**; **AURC 0.1094** | **+20.14 pt** full (**+24.92 pt** accepted) Macro-F1 over strongest external Omni MLLM (`HumanOmni-7B`, `44.43%`), beating `R1-Omni-0.5B` (`39.92%`), `emotion2vec+ + EmotiEffLib` (`36.26%`), `MiniCPM-o 2.6` (`34.73%`), `Qwen2.5-Omni-7B` (`33.56%`), and unimodal SER/FER specialists |
+| **MS-Bench** · `CH-SIMS v2` lockbox (`N = 1,034` clips) | **Pearson r = 0.7923** (all) / **0.8100** (selective gate); **0.0%** multi-face blind emission | Outperforms `HumanOmni-7B` (`0.6728`), `emotion2vec+ + EmotiEffLib` (`0.6452`), `Qwen2.5-Omni-3B/7B` (`0.629`/`0.625`), `R1-Omni-0.5B` (`0.625`), and eliminates **257-clip** multi-face false emission (`100.0% → 0.0%`) |
+| **MS-4** · 5-tier guardrail ablation (`ET-test`) | **ECE-15**: `5.29%` (`Q_mix`) → `16.51%` (naive 3-expert avg) → **3.12%** (`OP-A`); **NeuFPR 4.62%** (`OP-N05`) | Temperature + prior calibration recovers a **3.1×** calibration collapse from naive ensembling by **5.3×** |
+| **ML-1 & ML-4** · 360 physical-regime HRI turns | **73.89%** action accuracy (`70.68%` 7-class F1); **0.0%** servo-noise FP; **100%** interrupt & KnowNo recall | **+16.67 to +31.95 pt** over 11 external Omni/SER/FER models (`41.94%–57.22%`); leave-one-out ablation confirms causal contribution of H3 prior (`−17.78 pt`), embodied guards (`−3.06 pt`), SenseVoice cues (`−2.78 pt`), and pre-norm RMS (`0%` vs `3.3%` sigh→anger flip) |
+| **ML-2** · 6 reasoning backbones × 3 action spaces (`1,260` episodes) | **100.0%** kinematic safety & **0.00°** terminal gaze drift across **all 6 backbones** (`78.6%–100%` pose separability) | Across `DeepSeek-V3`, `DeepSeek-R1`, `Qwen3-14B/8B`, and `Qwen2.5-Omni/VL-7B`, `Direct-Joint` suffers `17.9°–51.1°` gaze drift & collisions (`47.1%` safe on `Qwen3-14B`); `MundiLoop-RUA` speeds up `DeepSeek-R1` planning **7.9×** (`19.67 s → 2.49 s`) |
+| **ML-3** · Dual-speed $C^1$ scheduling & 100 Hz live preemption | **0.042 s** (VAD glance) / **0.666 s** (AV reflex) TTFM; **150.2 rad/s³** P95 jerk; **5.38 ms** mean preemption (`3.50 mm` slip) | Masks `1.63–6.60 s` sequential LLM freeze, reduces naive async splice jerk (`9,557 rad/s³`) by **63×**, and passes `< 50 ms` live interruption budget in **30/30** trials (`P95 = 9.33 ms`) |
 
 ## Quick start
 

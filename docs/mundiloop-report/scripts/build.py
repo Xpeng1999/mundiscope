@@ -75,13 +75,15 @@ numbers=iter(range(1,eqn+1))
 content=re.sub(r'<p>(<math display="block"[^>]*>.*?</math>)</p>',lambda m:'<div class="display">'+m[1]+'<span class="eqno">('+str(next(numbers))+')</span></div>',content,flags=re.S)
 assert content.count('class="eqno"')==eqn
 content=re.sub(r'<p>(<img .*?>)</p>\s*<p>(<strong>Figure .*?)</p>',r'<figure>\1<figcaption>\2</figcaption></figure>',content,flags=re.S)
+content=re.sub(r'<table[^>]*>', '<table>', content)
+content=re.sub(r'<colgroup>.*?</colgroup>', '', content, flags=re.S)
 content=re.sub(r'<p>(<strong>Table .*?)</p>\s*<table>',r'<table><caption>\1</caption>',content)
 content=content.replace('<h2 id="abstract">','<section class="abstract"><h2 id="abstract">').replace('<h2 id="introduction">','</section><h2 id="introduction">')
 if '</section>' not in content:content=content.replace('<h2 id="introduction-1">','</section><h2 id="introduction-1">')
 if '</section>' not in content:content=re.sub(r'(<h2[^>]*>1\. Introduction)',r'</section>\1',content)
 css=(D/'scripts/paper.css').read_text()
 doc=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><style>{css}</style></head>
-<body><article><header>Mundiscope Technical Report · Preprint<a href="{pdf}">PDF</a></header>
+<body><article><header><a href="../" style="float:none;margin-right:.9em">← Mundiscope</a>Mundiscope Technical Report · Preprint<a href="{pdf}">PDF</a></header>
 {content}
 </article></body></html>'''
 (D/'technical_report.html').write_text(doc)

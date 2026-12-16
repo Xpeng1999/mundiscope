@@ -1,8 +1,8 @@
 {
   "paper": "MundiSense_v1_Technical_Report",
-  "pages": 8,
-  "figures": 5,
-  "tables": 3,
+  "pages": 11,
+  "figures": 6,
+  "tables": 5,
   "equations": 4,
   "inputs_relative_to_projects": {
     "MundiSense_v1_release/experiments/X01_benchmark/REPORT.md": "165878dccfb69c9a3be839f63066e19ae543f0209b4aff1371f7f3ba0f96cb53",
@@ -18,10 +18,13 @@
     "MundiSense_v1_release/experiments/X05_calib/results/diagnostics_summary.json": "8de8edd30fb7dd1c71c31f9723a88b9a4d196be4c14c3a1e2e20e7883655ae2f",
     "MundiSense_v1_release/experiments/X06a_stream/REPORT.md": "3bc784671253cd2a2b6f4c63f08776ffdb6222a2c442681f26d4aca2e04ce2ed",
     "MundiSense_v1_release/experiments/X06b_realtime/REPORT.md": "1f2e51fc1a242c840a84f82cbdb0804e3749a78798af8a00f82699fb410a1881",
-    "MundiSense_v1_release/experiments/X06b_realtime/results/r5.json": "af9e132184a694f4c19deffed68ede2c38d680f8e0d3281780831abd3b53c207"
+    "MundiSense_v1_release/experiments/X06b_realtime/results/r5.json": "af9e132184a694f4c19deffed68ede2c38d680f8e0d3281780831abd3b53c207",
+    "benchmark_suite_v1/remote/collect_frozen_mundisense.py": "8feb54aaafe6d0230856951e015b5a7ccd199e05475d57e265765d2987e3e792",
+    "benchmark_suite_v1/remote/compute_ms_metrics.py": "b54b99d87e98f23e94ab53b1942699aea83c8f21e3d62d23f9552f793f724803",
+    "benchmark_suite_v1/results/ms_bench_metrics.json": "eefc5848a5338c1cd326274a858c65d1533b68f251fbcecc8c63197fe7f8a053"
   },
   "sha256_relative_to_report": {
-    "MundiSense_v1_Technical_Report.pdf": "0285b88cb05a576855ceec67f19a709a0d3fb93ed5e9bb9f7d700a9489c1e805",
+    "MundiSense_v1_Technical_Report.pdf": "bc369291f895e25bb09d514744a68be639308a6edc6ee00ba1826c85afdfbb62",
     "evidence/E01.md": "2307b2862e5351ca12045c3a0bf36bb965665ed689d66e88762c4b51073063b9",
     "evidence/E02.md": "1f2e51fc1a242c840a84f82cbdb0804e3749a78798af8a00f82699fb410a1881",
     "evidence/E03.md": "ea0f788d3233275d1a328ab19d3d14ef43f7ec50dc43f4a7e71f62d48807c106",
@@ -71,16 +74,19 @@
     "figures/fig5_transfer.pdf": "e82881570bc0623b1ac32a4aa3bb90fc4ca89609678848d021626134b3037657",
     "figures/fig5_transfer.png": "b53887af8a8f29d618fc458b7ee13960089c044780f20554d6d5bcf709a2da84",
     "figures/fig5_transfer.svg": "d540c22cedb3b744849ccc047623fa7eed6fbaf51600e6d6d63aaeda86ab7fa9",
-    "latex/main.tex": "10a24e93328e0557e9e2946aada3d62d445ade40d014098ecd8a4b0820f793c6",
-    "latex/references.bib": "761c854d685b764d708b06a6ff06c4eacf2cf538cd0ad213aadbee335aa731da",
-    "scripts/README.md": "df5453df828de9a1c6e5206abf9c57f73e92aa65ca6044d277552039abc35ff0",
-    "scripts/build.py": "6513e991a75fbc558526743656513da6b54c3b072462a9b8994a610762330eeb",
-    "scripts/figures.py": "a19a8c4067f57a723097fc49a66ae7eb7335d24e71f9fe16388f68beab00bea3",
-    "scripts/inputs.json": "64cfc4d7746c691dc0fd90530857ce3baa2df91b72be5f7b6764e11816f40ebc",
-    "scripts/paper.css": "a170c2765ee56d4eb41d38cf79afab9374b66606d34156a33b478ef55da93b6e",
+    "figures/fig6_external_baselines.pdf": "871fe6a148be40030dd1d9a74026b2504ff9fdc52908047e86ac148304d2bacc",
+    "figures/fig6_external_baselines.png": "2be2edd6316317c8a8afcb2c9390184e2e3e7e227fd67a80772ebf241ce574e2",
+    "figures/fig6_external_baselines.svg": "1386a54aaee278e9c05aaf5f9a8fb195b1b8e8bd1fa59f4d067e7906fb30e759",
+    "latex/main.tex": "0307d49ec5e87a7b3a591e532a5a333ca4c330d7f1e78d28b7d7833483581a9e",
+    "latex/references.bib": "8bf0939584316eb8eab89e333a91d6f767c99312216a1ebf727ae89afe61435d",
+    "scripts/README.md": "021b6ea46c3185cbfaf69a772aa10d47733fda75c37158e6515f826f482a197b",
+    "scripts/build.py": "e0542c19e8689713e5d739af45f245859844a87fbcb4dcc746bc37b581621462",
+    "scripts/figures.py": "283547bc4d3f41ce0ee1f5b9ea9c4ed6fc3398f03939dcbdc20a91012d96fad8",
+    "scripts/inputs.json": "4ab84782bec56c8022c9e891701b7b6f0a15459788a36afe247df2efb380c8a9",
+    "scripts/paper.css": "d71a1ffe1d7e4ac6b6173469eac381c608de9d4eb8eb377e8f069c32d4cc9140",
     "scripts/style.py": "5432c9bea2b25e480db2ff5532c974e34cc0de9aaead98600361ce7da4c5c483",
-    "scripts/verify.py": "8ebf737394f624713635c4de3c02859b977accbaf1671c5c6b8cb12465b37dc3",
-    "technical_report.html": "f5c6461f0b0a39db6bf361ae9aaa4ea14b8c5a152646880af659fb2025fdd7f5",
-    "technical_report.md": "a024daf17066f7badbf5ac613d09f01e9ac5a70e0ff2e06333c4d77578f81a62"
+    "scripts/verify.py": "794cafa95f01a63f2b1b9d8ed3bd6c46f91b132a04dc9f271be8038a2d786cc8",
+    "technical_report.html": "bcd1b00d549428ffd19d5edc2a5c8116d03b874d8d4f6ae85e8cca692fa9d0e9",
+    "technical_report.md": "1e00274849ed74844e223698eca6287dcfe8ae3cdfc7f593708c6cdc45f66278"
   }
 }

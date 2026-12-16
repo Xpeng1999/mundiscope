@@ -240,6 +240,52 @@ td.v small{display:block;font-size:10.5px;font-weight:600;opacity:.65;margin-top
 .sc p{font-size:14.5px;color:#46454d;margin-top:10px;font-weight:470}
 .sc p b{font-variant-numeric:tabular-nums;color:var(--ink)}
 
+/* 5b · benchmarks & ablations */
+.bench{background:linear-gradient(180deg,#e9f0ff 0%,#f7f9ff 100%);padding:120px 0;border-radius:56px;margin-bottom:26px;position:relative;overflow:hidden}
+.bench::before{content:"";position:absolute;left:-160px;top:-200px;width:560px;height:560px;border-radius:50%;background:#93c5fd;filter:blur(125px);opacity:.38;pointer-events:none}
+.bench .wrap{position:relative}
+.bkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.bkpi{border-radius:24px;padding:22px 22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.bkpi .big{font-size:clamp(34px,3.6vw,50px);font-weight:820;letter-spacing:-.045em;line-height:1;color:var(--tc,#1d4ed8)}
+.bkpi h3{font-size:15.5px;letter-spacing:-.01em;line-height:1.28;margin-top:12px}
+.bkpi small{display:block;font-size:12.5px;color:var(--mute);margin-top:5px;line-height:1.42;font-weight:500}
+.btabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.btabs button{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:650;padding:10px 16px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s var(--spring),background .2s,color .2s}
+.btabs button i{width:8px;height:8px;border-radius:50%;background:var(--c,#3d6bff)}
+.btabs button:hover{transform:translateY(-2px)}
+.btabs button.on{background:var(--ink);color:#fff;box-shadow:0 6px 20px -6px rgba(18,17,22,.35)}
+.bpanel{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start}
+.bcard{background:#fff;border-radius:26px;padding:24px;box-shadow:inset 0 0 0 1px var(--line);min-width:0;max-width:100%}
+.bcard h3{font-size:19px;letter-spacing:-.015em;line-height:1.25}
+.bcard p.bsub{font-size:13.5px;color:var(--mute);margin-top:6px;line-height:1.5}
+.brows{display:grid;gap:10px;margin-top:16px}
+.brow{padding:10px 12px;border-radius:14px;background:#f8fafc;border:1px solid rgba(18,17,22,.06)}
+.brow.ours{background:#eff6ff;border-color:rgba(29,78,216,.24)}
+.brow-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.brow-top b{font-weight:720;color:var(--ink)}
+.brow.ours .brow-top b{color:#1e3a8a}
+.brow-top span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bbars{display:grid;gap:5px;margin-top:7px}
+.bbar{display:grid;grid-template-columns:64px minmax(0,1fr) 48px;align-items:center;gap:8px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.bbar em{font-style:normal;color:var(--mute);font-weight:600}
+.bbar i{display:block;height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden;position:relative}
+.bbar i::after{content:"";display:block;height:100%;width:var(--w,0%);background:var(--bc,#3b82f6);border-radius:99px}
+.bbar u{text-decoration:none;text-align:right;font-weight:700;color:var(--ink)}
+.btbl-wrap{margin-top:14px;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border-radius:16px;border:1px solid rgba(18,17,22,.08)}
+table.btbl{width:100%;min-width:460px;border-collapse:collapse;border-spacing:0;font-size:12px;font-variant-numeric:tabular-nums}
+table.btbl th{background:#f1f5f9;color:#334155;font-size:11px;font-weight:700;text-align:left;padding:8px 7px;border-bottom:1px solid rgba(18,17,22,.08);white-space:nowrap}
+table.btbl td{padding:7px 7px;border-bottom:1px solid rgba(18,17,22,.06);color:#1e293b;text-align:left}
+table.btbl tr:last-child td{border-bottom:0}
+table.btbl tr.ours td{background:#eff6ff;font-weight:680;color:#1e3a8a}
+.bfigs{display:grid;gap:14px;min-width:0}
+.bfig{background:#fff;border-radius:24px;padding:16px;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.bfig a{display:block;border-radius:14px;overflow:hidden;background:#fff}
+.bfig img{width:100%;height:auto;display:block}
+.bfig figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--mute);line-height:1.4}
+.bfig figcaption span.z{font-weight:650;color:#1d4ed8;white-space:nowrap}
+.bcallout{margin-top:14px;padding:13px 15px;border-radius:16px;background:#f1f5f9;font-size:12.8px;color:#334155;line-height:1.55}
+.bcallout b{color:var(--ink)}
+
 /* 6 · MundiSense core */
 .core{background:var(--butter);padding:120px 0;border-radius:56px;position:relative;overflow:hidden}
 .core::before{content:"";position:absolute;right:-160px;top:-220px;width:600px;height:600px;border-radius:50%;background:#ffb547;filter:blur(120px);opacity:.45}
@@ -307,8 +353,10 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
   .mat .top{grid-template-columns:1fr;gap:0}.dl{grid-template-columns:repeat(3,1fr)}
   .tiers{grid-template-columns:1fr}.fuse{grid-template-columns:1fr}
   .four{grid-template-columns:1fr 1fr}.sc{min-height:240px}
+  .bkpis{grid-template-columns:1fr 1fr}.bpanel{grid-template-columns:1fr}
   .cg{grid-template-columns:1fr}
   .rl{grid-template-columns:1fr}
+  .nav>a.l{padding:7px 9px;font-size:13px}
 }
 @media(max-width:720px){
   .wrap{padding:0 18px}.nav>a.l{display:none}.nav{padding-left:12px}.brand em{display:none}
@@ -316,7 +364,8 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
   .hero{padding-top:96px}.hero h1{margin-top:16px}.stage{height:440px;min-height:0}
   .rc[data-p="1"],.rc[data-p="-1"]{opacity:0}
   .hstats{grid-template-columns:1fr 1fr;gap:14px}
-  .loop,.feel,.mat,.how,.safe,.core{padding:84px 0}.feel,.end{border-radius:34px 34px 0 0}.how,.core{border-radius:34px}
+  .loop,.feel,.mat,.how,.safe,.bench,.core{padding:84px 0}.feel,.end{border-radius:34px 34px 0 0}.how,.bench,.core{border-radius:34px}
+  .bkpis{grid-template-columns:1fr}.bcard{padding:18px}.btabs button{font-size:13px;padding:9px 13px}
   .flow{grid-template-columns:1fr}.bar{border-radius:26px;padding:18px 22px}
   .tabs button{font-size:14px;padding:9px 13px}.tabs button u{display:none}
   .player{border-radius:20px}.player .lbl{font-size:10.5px;top:8px;padding:4px 8px}.player .l1{left:8px}.player .l2{left:calc(67.71% + 6px)}
@@ -335,7 +384,7 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="MundiLoop by Mundiscope"><img src="assets/brand/mundiscope-logo.png" alt=""><span>MundiLoop <em>· Mundiscope</em></span></a>
-  <a class="l" href="#feel" data-t="nav1">Seven feelings</a><a class="l" href="#loop" data-t="nav2">The loop</a><a class="l" href="#how" data-t="nav3">How it works</a><a class="l" href="#sense" data-t="nav4">MundiSense</a><a class="l" href="mundiloop-report/technical_report.html" data-t="nav5">MundiLoop Report</a><a class="l" href="report/technical_report.html" data-t="nav6">MundiSense Report</a>
+  <a class="l" href="#feel" data-t="nav1">Seven feelings</a><a class="l" href="#loop" data-t="nav2">The loop</a><a class="l" href="#how" data-t="nav3">How it works</a><a class="l" href="#bench" data-t="nav_b">Benchmarks</a><a class="l" href="#sense" data-t="nav4">MundiSense</a><a class="l" href="mundiloop-report/technical_report.html" data-t="nav5">MundiLoop Report</a><a class="l" href="report/technical_report.html" data-t="nav6">MundiSense Report</a>
   <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-zh" aria-pressed="false">中文</button></div>
 </header>
 
@@ -438,13 +487,30 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
     <div class="sc" style="--b:var(--peach)" data-rv><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#121116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3 data-t="sc1h">Models never touch motors</h3><p data-t="sc1p">Astra and MundiSense output dial values and labels. Only S0 writes to the servos.</p></div>
     <div class="sc" style="--b:var(--butter)" data-rv><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#121116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></div><h3 data-t="sc2h">Speed caps</h3><p data-t="sc2p"><b>0.45 rad/s</b> for everyday motion, <b>0.80 rad/s</b> hard ceiling. Even surprise's jolt (<b>0.61</b>) stays under it.</p></div>
     <div class="sc" style="--b:var(--sky)" data-rv><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#121116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 22V12"/></svg></div><h3 data-t="sc3h">A cage it can't leave</h3><p data-t="sc3p">Reach <b>≤ 0.35 m</b>, every link <b>≥ 3.5 cm</b> above the base, 5° joint margins — rehearsed in kinematics in <b>≤ 10 ms</b> before any move.</p></div>
-    <div class="sc" style="--b:var(--mint)" data-rv><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#121116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></div><h3 data-t="sc4h">People come first</h3><p data-t="sc4p">Slows from <b>0.80 m</b>, stops at <b>0.45 m</b>, halts if depth goes stale for <b>350 ms</b>. While moving, it ignores its own motor noise.</p></div>
+    <div class="sc" style="--b:var(--mint)" data-rv><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#121116" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></div><h3 data-t="sc4h">People come first</h3><p data-t="sc4p">Slows from <b>0.80 m</b>, stops at <b>0.45 m</b>, halts on voice interruption in <b>5.38 ms</b> mean (<b>3.5 mm</b> slip). While moving, <b>0%</b> false triggers on its own motor noise.</p></div>
   </div>
 </div></section>
 
-<!-- 6 MUNDISENSE CORE -->
+<!-- 6 BENCHMARKS & ABLATIONS -->
+<section class="bench" id="bench"><div class="wrap">
+  <div data-rv>
+    <span class="lab" style="--d:#1d4ed8"><i></i><span data-t="b_lab">06 · Benchmarks &amp; ablations</span></span>
+    <h2 data-t="b_h">Measured against 15 models.<br>Every layer earns its place.</h2>
+    <p class="lead" data-t="b_p">Tested across 1,929 unseen-speaker Chinese dialogue turns, 1,034 cross-corpus lockbox clips, 360 physical HRI edge-regime turns, and 1,260 kinematic episodes spanning 6 foundation reasoning backbones.</p>
+  </div>
+  <div class="bkpis" data-rv>
+    <div class="bkpi" style="--tc:#1d4ed8"><div class="big num">+20.1 pt</div><div><h3 data-t="bk1h">7-class Macro-F1 lead over best Omni MLLM</h3><small data-t="bk1s">64.6% full / 69.4% R90 vs 44.4% HumanOmni-7B on ET-test (N=1,929); Hard-3 minority F1 51.7% vs 27.7%</small></div></div>
+    <div class="bkpi" style="--tc:#0d9488"><div class="big num">73.9%</div><div><h3 data-t="bk2h">360-turn physical-regime HRI arbitration</h3><small data-t="bk2s">+16.7 to +32.0 pt over 11 external models · 0.0% servo-noise false triggers · 100% interruption &amp; KnowNo recall</small></div></div>
+    <div class="bkpi" style="--tc:#7c3aed"><div class="big num">0.00°</div><div><h3 data-t="bk3h">Terminal gaze drift across all 6 backbones</h3><small data-t="bk3s">100% kinematic safety &amp; 78.6%–100% pose separability vs 17.9°–51.1° drift in Direct-Joint · 7.9× faster on DeepSeek-R1</small></div></div>
+    <div class="bkpi" style="--tc:#e11d48"><div class="big num">5.38 ms</div><div><h3 data-t="bk4h">Live 100 Hz voice preemption &amp; 63× lower jerk</h3><small data-t="bk4s">P95 9.33 ms (100% &lt; 50 ms, 3.50 mm slip) · 0.042 s glance / 0.666 s reflex TTFM at 150.2 vs 9,557 rad/s³ jerk</small></div></div>
+  </div>
+  <div class="btabs" id="btabs" role="tablist" aria-label="Benchmark suite tabs" data-rv></div>
+  <div class="bpanel" id="bpanel" aria-live="polite" data-rv></div>
+</div></section>
+
+<!-- 7 MUNDISENSE CORE -->
 <section class="core" id="sense"><div class="wrap" id="evidence">
-  <div data-rv><span class="lab" style="--d:#e0a100"><i></i><span data-t="c_lab">06 · The perception core</span></span><h2 data-t="c_h">Built on MundiSense v1.</h2><p class="lead" style="color:#5e5a4c" data-t="c_p">The part that reads you was measured first — on public benchmarks, on people it had never met — before it was ever bolted to a robot.</p></div>
+  <div data-rv><span class="lab" style="--d:#e0a100"><i></i><span data-t="c_lab">07 · The perception core</span></span><h2 data-t="c_h">Built on MundiSense v1.</h2><p class="lead" style="color:#5e5a4c" data-t="c_p">The part that reads you was measured first — on public benchmarks, on people it had never met — before it was ever bolted to a robot.</p></div>
   <div class="cg">
     <div class="film" data-rv><video controls playsinline preload="none" poster="demo/MundiSense_v1_cover.png" aria-label="MundiSense v1 demo film"><source src="demo/MundiSense_v1_demo.mp4" type="video/mp4"></video><div class="film-cap"><span data-t="fc1">MundiSense v1 film · eight cases · 1:44</span><a href="report/technical_report.html" data-t="fc2">Technical report →</a></div></div>
     <div class="tiles">
@@ -458,13 +524,14 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
     <p data-t="nt1"><b>Model.</b> H3 = Q_AV (Qwen2.5-Omni-7B + LoRA) + A3 (Chinese HuBERT) + V2 (CLIP ViT-L/14), frozen fusion and calibration (bundle v1.1). MundiLoop uses the same frozen weights; only a local neutral bias and rejection threshold were re-anchored for the desk.</p>
     <p data-t="nt2"><b>CH-SIMS v2.</b> Sentiment labels, not seven emotions. Test n = 1,034; 976 with media. Pearson r 0.792, cluster-bootstrap 95% CI [0.756, 0.829].</p>
     <p data-t="nt3"><b>EmotionTalk.</b> 1,929 test utterances from four speakers kept out of training. Macro-F1 0.645 without rejection; 0.624 with automatic segmentation at 87.66% coverage.</p>
-    <p data-t="nt4"><b>Live service.</b> 50 requests from the robot laptop to the RTX 5090 service through an SSH tunnel: 50/50 valid JSON, median 0.63 s, P95 0.68 s, max 0.82 s. The arm's reactions to the seven emotions on this page come from one recorded session, not a benchmark.</p>
+    <p data-t="nt4"><b>Live service.</b> 50 requests from the robot laptop to the RTX 5090 service through an SSH tunnel: 50/50 valid JSON, median 0.63 s, P95 0.68 s, max 0.82 s. The arm's reactions to the seven emotions on this page come from one recorded session, while Section 06 reports systematic benchmarks across 15 external models/backbones.</p>
+    <p data-t="nt5"><b>External baselines.</b> Against 12 specialist SER/FER, late-fusion, VLM and end-to-end Omni models on ET-test (1,929 turns) and CH-SIMS v2 lockbox (1,034 clips), MundiSense v1 leads the strongest external Omni MLLM (HumanOmni-7B) by +20.14 pt full Macro-F1 (+24.92 pt at R90), cuts ECE-15 to 3.12% (AURC 0.1094), and reduces 257-clip multi-face blind emission from 100.0% to 0.0%.</p>
   </div></details>
 </div></section>
 
-<!-- 7 ROADMAP -->
+<!-- 8 ROADMAP -->
 <section class="road" id="roadmap"><div class="wrap" id="outlook">
-  <span class="lab" data-rv style="--d:var(--e6)"><i></i><span data-t="r_lab">07 · Roadmap</span></span>
+  <span class="lab" data-rv style="--d:var(--e6)"><i></i><span data-t="r_lab">08 · Roadmap</span></span>
   <h2 data-rv data-t="r_h">Step two: done.</h2>
   <div class="pills" data-rv><span class="pl live" data-t="rp1">Sense</span><span class="arr">→</span><span class="pl live" data-t="rp2">Express</span><span class="arr">→</span><span class="pl todo" data-t="rp3">Remember</span></div>
   <div class="rl" data-rv>
@@ -552,7 +619,7 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
   ];
 
   const ZH = {
-    nav1:'七种情绪',nav2:'闭环',nav3:'工作原理',nav4:'MundiSense',nav5:'MundiLoop 报告',nav6:'MundiSense 报告',
+    nav1:'七种情绪',nav2:'闭环',nav3:'工作原理',nav_b:'基准对比',nav4:'MundiSense',nav5:'MundiLoop 报告',nav6:'MundiSense 报告',
     toprow:'MundiLoop「知微」· 实机演示 · 2026.12',chip:'已在真实机械臂上运行',
     h1:'让机器读懂眼前的人，<span>也用身体回应你。</span>',
     sub:'MundiLoop 把 MundiSense 情绪感知内核装上了真实机械臂：听你怎么说，看你的表情，再用七种截然不同的肢体语言回应。',
@@ -584,16 +651,23 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
     sc1h:'模型碰不到电机',sc1p:'Astra 与 MundiSense 只输出旋钮数值和标签，只有 S0 能写舵机。',
     sc2h:'速度上限',sc2p:'日常动作 <b>0.45 rad/s</b>，硬上限 <b>0.80 rad/s</b>。连“惊讶”的急挺（<b>0.61</b>）也在其内。',
     sc3h:'出不去的安全笼',sc3p:'水平半径 <b>≤ 0.35 m</b>，所有连杆高于底座 <b>≥ 3.5 cm</b>，关节留 5° 余量；每次动作前用 <b>≤ 10 ms</b> 做运动学预演。',
-    sc4h:'人永远优先',sc4p:'<b>0.80 m</b> 内开始降速，<b>0.45 m</b> 刹停，深度流断 <b>350 ms</b> 立即停止。运动时自动屏蔽自身电机噪声。',
-    c_lab:'06 · 感知内核',c_h:'建立在 MundiSense v1 之上。',c_p:'负责“读懂你”的这一部分，在装上机器人之前，已经先在公开基准上、在它从未见过的人身上测过了。',
+    sc4h:'人永远优先',sc4p:'<b>0.80 m</b> 内开始降速，<b>0.45 m</b> 刹停，语音打断平均 <b>5.38 ms</b> 抢占悬停（滑移仅 <b>3.5 mm</b>）；运动时自身电机噪声误触发为 <b>0%</b>。',
+    b_lab:'06 · 基准对比与消融',b_h:'对标 15 款旗舰模型，<br>每一层设计皆有因果实证。',
+    b_p:'跨越 1,929 句未见说话人中文对话、1,034 段跨语料锁盒视频、360 个物理边缘工况交互回合，以及 6 大推理基座上的 1,260 幕运动学评测。',
+    bk1h:'7 类 Macro-F1 领先最强外部全模态大模型',bk1s:'ET-test（1,929 句）全量 64.6% / R90 门控 69.4% vs HumanOmni-7B 44.4%；Hard-3 少数类 F1 51.7% vs 27.7%',
+    bk2h:'360 回合真实物理边缘工况仲裁准确率',bk2s:'领先 11 款外部模型 +16.7 至 +32.0 pt · 舵机自噪 0.0% 误触发 · 语音打断与 KnowNo 询问 100% 召回',
+    bk3h:'跨 6 大推理基座终端视线恢复误差',bk3s:'100% 运动学安全、78.6%–100% 跨坐姿可分性（对比直接关节角 17.9°–51.1° 丢脸）；DeepSeek-R1 规划提速 7.9×',
+    bk4h:'100 Hz 实时语音抢占与 63× 平滑衔接',bk4s:'P95 9.33 ms（100% < 50 ms，滑移 3.50 mm）· 0.042 s 微倾听 / 0.666 s 本能首动，峰值冲击 150.2 vs 9,557 rad/s³',
+    c_lab:'07 · 感知内核',c_h:'建立在 MundiSense v1 之上。',c_p:'负责“读懂你”的这一部分，在装上机器人之前，已经先在公开基准上、在它从未见过的人身上测过了。',
     fc1:'MundiSense v1 影片 · 八个案例 · 1:44',fc2:'技术报告 →',
     n1:'与人工情绪倾向评分的一致程度',n1s:'Pearson r · CH-SIMS v2 · 976 段未见片段',n2:'七类情绪 macro-F1',n2s:'EmotionTalk · 4 位未见说话人 · 1,929 句',n3:'实时运行，连续三小时',n3s:'录制流回放 · 单张 RTX 5090',n4:'实机服务往返延迟',n4s:'P95 · 机器人笔记本发起 50 次请求',
     nt_s:'每个数字，都带着分母',
     nt1:'<b>模型。</b>H3 = Q_AV（Qwen2.5-Omni-7B + LoRA）+ A3（中文 HuBERT）+ V2（CLIP ViT-L/14），融合与校准（v1.1）均已冻结。MundiLoop 使用同一套冻结权重，只针对桌面场景重新锚定了本地中性偏置与拒识阈值。',
     nt2:'<b>CH-SIMS v2。</b>标注为情感倾向，不是七类情绪。测试集 1,034 条，含媒体 976 条。Pearson r 0.792，聚类 bootstrap 95% 置信区间 [0.756, 0.829]。',
     nt3:'<b>EmotionTalk。</b>1,929 条测试语句，来自未参与训练的 4 位说话人。不拒识 macro-F1 0.645；自动切分下为 0.624，覆盖率 87.66%。',
-    nt4:'<b>实机服务。</b>机器人笔记本经 SSH 隧道向 RTX 5090 服务发起 50 次请求：50/50 返回合法 JSON，中位数 0.63 秒，P95 0.68 秒，最大 0.82 秒。本页七种情绪的机械臂反应来自一次录制，而非基准测试。',
-    r_lab:'07 · 路线图',r_h:'第二步，完成。',rp1:'感知',rp2:'表达',rp3:'记忆',
+    nt4:'<b>实机服务。</b>机器人笔记本经 SSH 隧道向 RTX 5090 服务发起 50 次请求：50/50 返回合法 JSON，中位数 0.63 秒，P95 0.68 秒，最大 0.82 秒。本页第 02 节的七种情绪片段来自一次实机录制，第 06 节给出了跨越 15 款外部模型/推理基座的系统基准评测。',
+    nt5:'<b>外部旗舰基线对比。</b>在 ET-test（1,929 句）与 CH-SIMS v2 锁盒集（1,034 段）上对比 12 款语音/视觉专家、晚融合、视频 VLM 及全模态大模型，MundiSense v1 较最强外部全模态模型 HumanOmni-7B 提升 +20.14 pt 全量 Macro-F1（R90 下 +24.92 pt），校准误差 ECE-15 降至 3.12%（AURC 0.1094），并将 257 段多人脸冲突片段的盲发率从 100.0% 降至 0.0%。',
+    r_lab:'08 · 路线图',r_h:'第二步，完成。',rp1:'感知',rp2:'表达',rp3:'记忆',
     r1s:'2026.10 · 已发布',r1h:'MundiSense v1',r1p:'听语音、读表情、没把握时直说。公开技术报告与基准。',r1l:'MundiSense 技术报告 →',
     r2s:'2026.12 · 实机演示',r2h:'MundiLoop「知微」',r2p:'感知装上真机：七类情绪、六维肢体旋钮、两段式编舞、100 Hz 安全层。',r2l:'MundiLoop 技术报告 →',
     r3s:'下一步',r3h:'记住你，帮到你',r3p:'跨回合记忆、递出合适的物品、确认情绪真的变好了，以及没把握时犹豫并询问。',
@@ -611,7 +685,7 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
     $('#l-en').setAttribute('aria-pressed', l === 'en'); $('#l-zh').setAttribute('aria-pressed', l === 'zh');
     document.title = l === 'zh' ? 'MundiLoop「知微」— 洞悉尘世' : 'MundiLoop — Mundiscope';
     try { localStorage.setItem('ms-lang', l); } catch (e) {}
-    buildPills(); placeHero(true); buildTabs(); showInfo(sel); buildMatrix();
+    buildPills(); placeHero(true); buildTabs(); showInfo(sel); buildMatrix(); buildBench();
   };
   $('#l-en').onclick = () => setLang('en'); $('#l-zh').onclick = () => setLang('zh');
   const nm = e => e[lang];
@@ -695,6 +769,123 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
     $('#mtx').innerHTML = `<thead><tr><th></th>${DIAL.map(dd => `<th>${dd.k}<small>${dd[L][0]}</small></th>`).join('')}</tr></thead><tbody>` +
       E.map(e => `<tr><td class="e" style="--c:${e.c}"><i></i>${nm(e)}${e.twist ? '<small style="display:block;font-size:11px;color:#6b6a73;font-weight:560;margin-left:19px">+ contra-twist</small>' : ''}</td>${DIAL.map((dd, k) => { const v = e.d[k], n = numOf(v), strong = typeof v === 'number' && Math.abs(n >= 0 ? n / dd.max : n / -dd.min) > .62; return `<td class="v" style="--bg:${cellBg(v, dd)};${strong ? '--fg:#fff' : ''}">${fmtv(v, dd.deg)}</td>`; }).join('')}</tr>`).join('') + '</tbody>';
     $('#dlist').innerHTML = DIAL.map(dd => `<div><b>${dd.k} · ${dd[L][0]}</b><span>${dd[L][1]}</span></div>`).join('');
+  }
+
+  /* ── benchmarks & ablations ── */
+  let bsel = 0;
+  const BTABS = [
+    {c:'#1d4ed8', en:'Perception · 12 External Models', zh:'感知基准 · 12 款外部模型'},
+    {c:'#0d9488', en:'Embodied HRI · 360 Turns & Ablation', zh:'具身仲裁 · 360 回合与消融'},
+    {c:'#7c3aed', en:'6 Backbones × 3 Action Spaces', zh:'跨 6 大基座 · 3 种动作范式'},
+    {c:'#e11d48', en:'Dual-Speed Timing & Guardrails', zh:'双速 C¹ 调度 · 5 级护栏消融'}
+  ];
+  const MS_BENCH = [
+    {nm:'MundiSense v1 (H3 R90 Gate)', ours:1, mod:'AV · 88.5% cov', f1:69.4, h3:50.3, r:'0.810', fpr:'13.0%', mf:'0.0%'},
+    {nm:'MundiSense v1 (H3 OP-A / OP-N)', ours:1, mod:'AV · 100% cov', f1:64.6, h3:51.7, r:'0.792', fpr:'17.0%', mf:'—'},
+    {nm:'MundiSense v1 (H3 OP-N05 Low-FP)', ours:1, mod:'AV · 100% cov', f1:60.9, h3:46.0, r:'0.792', fpr:'4.6%', mf:'—'},
+    {nm:'HumanOmni-7B (3-Stream Omni)', ours:0, mod:'AV · 100% cov', f1:44.4, h3:24.3, r:'0.673', fpr:'33.8%', mf:'100%'},
+    {nm:'R1-Omni-0.5B (RLVR CoT Omni)', ours:0, mod:'AV · 100% cov', f1:39.9, h3:27.7, r:'0.625', fpr:'60.1%', mf:'100%'},
+    {nm:'emotion2vec+ + EmotiEffLib', ours:0, mod:'AV Late Fusion', f1:36.3, h3:17.3, r:'0.645', fpr:'38.2%', mf:'100%'},
+    {nm:'MiniCPM-o 2.6 (8B Omni)', ours:0, mod:'AV · 100% cov', f1:34.7, h3:23.5, r:'0.577', fpr:'68.9%', mf:'100%'},
+    {nm:'emotion2vec+ large (ACL 24)', ours:0, mod:'Audio SER', f1:34.0, h3:13.9, r:'0.517', fpr:'38.5%', mf:'100%'},
+    {nm:'Qwen2.5-Omni-7B (Zero-Shot)', ours:0, mod:'AV Raw / Face', f1:33.6, h3:12.1, r:'0.625', fpr:'31.8%', mf:'100%'},
+    {nm:'LibreFace RepVGG / Qwen2.5-Omni-3B', ours:0, mod:'FER / 3B Omni', f1:29.1, h3:11.2, r:'0.629', fpr:'23.1%', mf:'100%'},
+    {nm:'EmotiEffLib-B0 / SenseVoiceSmall / Qwen2.5-VL-7B', ours:0, mod:'FER / SER / VLM', f1:26.5, h3:20.2, r:'0.573', fpr:'4.1–48.8%', mf:'100%'}
+  ];
+  function buildBench() {
+    const L = lang, Z = L === 'zh';
+    $('#btabs').innerHTML = BTABS.map((t, i) => `<button role="tab" data-i="${i}" style="--c:${t.c}" aria-selected="${i === bsel}" class="${i === bsel ? 'on' : ''}"><i></i>${Z ? t.zh : t.en}</button>`).join('');
+    $$('#btabs button').forEach(b => b.onclick = () => { bsel = +b.dataset.i; buildBench(); });
+    let html = '';
+    if (bsel === 0) {
+      html = `<div class="bcard">
+        <h3>${Z ? 'MS-Bench：未见说话人对话 (ET-test, N=1,929) 与跨语料锁盒集 (CH-SIMS v2, N=1,034)' : 'MS-Bench: Unseen-Speaker Dialogue (ET-test, N=1,929) & Cross-Corpus Lockbox (CH-SIMS v2, N=1,034)'}</h3>
+        <p class="bsub">${Z ? '统一在完全相同的音视频输入与七类情感空间下评测 12 款开源旗舰全模态大模型、视频 VLM 及语音/表情专家模型（2,000 次 Bootstrap 置信区间）。' : 'All 12 external Omni MLLMs, Video VLMs, and speech/facial specialists evaluated on identical splits with 2,000-replicate bootstrap confidence intervals.'}</p>
+        <div class="brows">${MS_BENCH.map(m => `<div class="brow ${m.ours ? 'ours' : ''}">
+          <div class="brow-top"><b>${m.nm}</b><span>${m.mod} · SIMS r=${m.r} · NeuFPR ${m.fpr}${m.mf !== '—' ? ' · MF-Blind ' + m.mf : ''}</span></div>
+          <div class="bbars">
+            <div class="bbar"><em>Macro-F1</em><i style="--w:${m.f1}%;--bc:${m.ours ? '#1d4ed8' : '#64748b'}"></i><u>${m.f1.toFixed(1)}%</u></div>
+            <div class="bbar"><em>Hard-3 F1</em><i style="--w:${m.h3}%;--bc:${m.ours ? '#0d9488' : '#94a3b8'}"></i><u>${m.h3.toFixed(1)}%</u></div>
+          </div>
+        </div>`).join('')}</div>
+      </div>
+      <div class="bfigs">
+        <figure class="bfig"><a href="loop/benchmarks/fig1_ms_pareto_f1_vs_neufpr.svg" target="_blank" rel="noopener"><img src="loop/benchmarks/fig1_ms_pareto_f1_vs_neufpr.svg" loading="lazy" alt="MundiSense Pareto frontier and Hard-3 minority F1 comparison"></a><figcaption><span>${Z ? '图 1：准确度—误触发帕累托前沿与 Hard-3 少数类（恐惧/厌恶/惊讶）F1' : 'Fig. 1: Accuracy vs. neutral false-trigger Pareto frontier & Hard-3 minority F1'}</span><span class="z">${Z ? '查看矢量图 ↗' : 'Open SVG ↗'}</span></figcaption></figure>
+        <figure class="bfig"><a href="loop/benchmarks/fig2_ms_risk_coverage_and_sims.svg" target="_blank" rel="noopener"><img src="loop/benchmarks/fig2_ms_risk_coverage_and_sims.svg" loading="lazy" alt="MundiSense selective risk-coverage curves and CH-SIMS v2 zero-shot valence"></a><figcaption><span>${Z ? '图 2：风险—覆盖曲线（AURC=0.109）与 CH-SIMS v2 零样本效价及多人脸门控' : 'Fig. 2: Selective risk-coverage curves (AURC=0.109) & CH-SIMS v2 zero-shot transfer'}</span><span class="z">${Z ? '查看矢量图 ↗' : 'Open SVG ↗'}</span></figcaption></figure>
+      </div>`;
+    } else if (bsel === 1) {
+      html = `<div class="bcard">
+        <h3>${Z ? 'ML-1 & ML-4：360 个物理边缘工况回合仲裁对比与 7 行留一法子系统消融' : 'ML-1 & ML-4: 360 Physical-Regime HRI Turns & 7-Row Leave-One-Out System Ablation'}</h3>
+        <p class="bsub">${Z ? '覆盖实机桌面录制（7/7）、远场轻叹经 AGC 放大（-18 dB → RMS 0.05）、办公静默、舵机运动自噪窗口、运动中语音打断及 KnowNo 歧义。' : 'Spans real desktop rig clips (7/7), soft sighs amplified by server AGC (-18 dB → RMS 0.05), office silence, servo self-noise windows, mid-motion voice interruption, and KnowNo ambiguity.'}</p>
+        <div class="btbl-wrap"><table class="btbl"><thead><tr><th>${Z ? '系统 / 模型 (ML-1)' : 'System / Model (ML-1)'}</th><th>${Z ? '动作准确率' : 'Action Acc'}</th><th>Macro-F1</th><th>${Z ? '轻叹召回' : 'Sigh Rec'}</th><th>${Z ? '舵机自噪误触↓' : 'Servo FP↓'}</th><th>${Z ? '打断 / KnowNo' : 'Int / KnowNo'}</th></tr></thead><tbody>
+          <tr class="ours"><td>MundiLoop v1 (Full 4-Modality + Guards)</td><td>73.9%</td><td>70.7%</td><td>71.7% (0%→Ang)</td><td>0.0%</td><td>100% / 100%</td></tr>
+          <tr><td>MundiSense v1 H3 (Standalone Post-Norm)</td><td>70.3%</td><td>67.7%</td><td>65.0% (3.3%→Ang)</td><td>0.0%</td><td>0% / 60%</td></tr>
+          <tr><td>Qwen2.5-Omni-3B (End-to-End Omni)</td><td>57.2%</td><td>35.3%</td><td>78.3% (6.7%→Ang)</td><td>22.5%</td><td>0% / 0%</td></tr>
+          <tr><td>emotion2vec+ large (Audio SER)</td><td>55.3%</td><td>41.3%</td><td>53.3%</td><td>15.0%</td><td>0% / 0%</td></tr>
+          <tr><td>HumanOmni-7B (3-Stream Omni)</td><td>54.2%</td><td>45.0%</td><td>46.7%</td><td>35.0%</td><td>0% / 0%</td></tr>
+          <tr><td>emotion2vec+ + EmotiEffLib (AV)</td><td>53.1%</td><td>43.3%</td><td>60.0%</td><td>20.0%</td><td>0% / 0%</td></tr>
+          <tr><td>MiniCPM-o 2.6 (8B Omni)</td><td>49.4%</td><td>42.7%</td><td>68.3% (3.3%→Ang)</td><td>22.5%</td><td>0% / 0%</td></tr>
+          <tr><td>Qwen2.5-Omni-7B / SenseVoiceSmall</td><td>49.2% / 47.5%</td><td>27.1% / 26.5%</td><td>46.7% / 13.3%</td><td>2.5% / 0.0%</td><td>0% / 0%</td></tr>
+          <tr><td>R1-Omni-0.5B / EmotiEffLib-B0</td><td>41.9% / 42.2%</td><td>37.3% / 29.6%</td><td>48.3% / 33.3%</td><td>97.5% / 45.0%</td><td>0% / 0%</td></tr>
+        </tbody></table></div>
+        <div class="btbl-wrap"><table class="btbl"><thead><tr><th>${Z ? '留一法消融变体 (ML-4)' : 'Leave-One-Out Ablation (ML-4)'}</th><th>${Z ? '动作准确率 (Δ)' : 'Action Acc (Δ)'}</th><th>Macro-F1</th><th>${Z ? '关键退化模式' : 'Primary Failure Without Module'}</th></tr></thead><tbody>
+          <tr class="ours"><td>MundiLoop v1 (Full System)</td><td>73.89%</td><td>70.68%</td><td>${Z ? '0% 轻叹翻愤怒 · 0% 自噪误触 · 100% 打断与询问' : '0% sigh→anger flip · 0% servo FP · 100% interrupt/KnowNo'}</td></tr>
+          <tr><td>w/o MundiSense H3 Calibrated AV Prior</td><td>56.11% (−17.8)</td><td>30.10%</td><td>${Z ? '细粒度 7 类情绪识别崩溃（轻叹召回跌至 18.3%）' : '7-class recognition collapses (sigh recall drops to 18.3%)'}</td></tr>
+          <tr><td>w/o Self-Noise, Interruption &amp; KnowNo Guards</td><td>70.83% (−3.1)</td><td>70.68%</td><td>${Z ? '运动中打断跌至 0%，KnowNo 犹豫询问跌至 10%' : 'Mid-motion interruption 0%, KnowNo clarify drops to 10%'}</td></tr>
+          <tr><td>w/o SenseVoice SER Emoji &amp; Lexical Cues</td><td>71.11% (−2.8)</td><td>64.65%</td><td>${Z ? '跨通道情绪核验缺失，语音打断失效' : 'Loses lexical/emoji cross-check & spoken interruption'}</td></tr>
+          <tr><td>w/o Pre-Norm Physical RMS Loudness</td><td>73.61% (−0.3)</td><td>69.95%</td><td>${Z ? '轻叹召回 −5.0 pt，出现 3.3% 轻叹被 AGC 放大误判愤怒' : 'Sigh recall −5.0 pt; 3.3% soft sighs flip to anger after AGC'}</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="bfigs">
+        <figure class="bfig"><a href="loop/benchmarks/fig4_ml_turn_arbitration_and_ablation.svg" target="_blank" rel="noopener"><img src="loop/benchmarks/fig4_ml_turn_arbitration_and_ablation.svg" loading="lazy" alt="MundiLoop ML-1 turn arbitration and ML-4 leave-one-out ablation"></a><figcaption><span>${Z ? '图 4：ML-1 具身回合仲裁外部对比与 ML-4 子系统留一法消融' : 'Fig. 4: ML-1 360-turn arbitration vs. external models & ML-4 system ablation'}</span><span class="z">${Z ? '查看矢量图 ↗' : 'Open SVG ↗'}</span></figcaption></figure>
+        <div class="bcallout">${Z ? '<b>为什么不与抓取型 VLA 强行横比？</b> OpenVLA、π0 等操纵策略专用于夹爪末端抓取位姿，不含视线伺服或非抓取情绪肢体通道。我们遵循机器人系统顶会规范：在共享感知决策接口上正面对比 11 款外部模型（ML-1），并在同一机械臂与同一大模型基座下对动作接口（ML-2）与双速调度（ML-3）做严格受控范式对比。' : '<b>Why controlled paradigm ablations instead of gripper-VLA comparisons?</b> Grasping VLAs (OpenVLA, π0) output end-effector pick-and-place poses without gaze anchoring or non-prehensile affective posture channels. We therefore benchmark shared turn-level arbitration directly against 11 external models (ML-1) and isolate our action space (ML-2) and dual-speed scheduler (ML-3) under same-hardware, same-LLM controlled comparisons.'}</div>
+      </div>`;
+    } else if (bsel === 2) {
+      html = `<div class="bcard">
+        <h3>${Z ? 'ML-2a & ML-2b：跨 6 大推理基座 × 3 种动作空间范式（1,260 幕旋量运动学仿真）' : 'ML-2a & ML-2b: 6 Foundation Backbones × 3 Action-Space Paradigms (1,260 Kinematic Episodes)'}</h3>
+        <p class="bsub">${Z ? '在 5 种桌面用户坐姿（偏航 ±38°、俯仰 +14°）× 14 类情境回合上对比：直接输出 6 自由度关节角 (Direct-Joint)、无视线锚定 6-D 原语 (Base-Unanchored) 与 MundiLoop 视线锚定 6-D 旋钮 + S0 护盾。' : 'Evaluated across 5 user seating poses (yaw ±38°, pitch +14°) × 14 contextual turns comparing Direct-Joint (raw 6-DoF radians), Base-Unanchored (fixed-frame 6-D), and MundiLoop Gaze-Anchored 6-D Dials + S0 PoE Shield.'}</p>
+        <div class="btbl-wrap"><table class="btbl"><thead><tr><th>${Z ? '推理基座' : 'Backbone'}</th><th>${Z ? '动作范式' : 'Action Paradigm'}</th><th>${Z ? '运动学安全' : 'Kin. Safe'}</th><th>${Z ? '视线误差 Mean/P95' : 'Gaze Err Mean/P95'}</th><th>${Z ? '跨坐姿可分性' : 'Pose Sep.'}</th><th>${Z ? '延迟 P50' : 'Latency P50'}</th></tr></thead><tbody>
+          <tr><td>DeepSeek-V3</td><td>Direct-Joint / Base-Unanch.</td><td>97.1% / 100%</td><td>17.9° / 35.9°</td><td>24.3% / 67.1%</td><td>1.08 s / 0.98 s</td></tr>
+          <tr class="ours"><td>DeepSeek-V3</td><td>MundiLoop-RUA (6-D + S0)</td><td>100.0%</td><td>0.00° / 0.00°</td><td>92.9%</td><td>0.98 s</td></tr>
+          <tr><td>DeepSeek-R1 (CoT)</td><td>Direct-Joint (85.7% token fail)</td><td>14.3%</td><td>86% Fail</td><td>15.7%</td><td>19.67 s</td></tr>
+          <tr class="ours"><td>DeepSeek-R1 (CoT)</td><td>MundiLoop-RUA (6-D + S0)</td><td>100.0%</td><td>0.00° / 0.00°</td><td>92.9%</td><td>2.49 s (7.9×)</td></tr>
+          <tr><td>Qwen3-14B</td><td>Direct-Joint / Base-Unanch.</td><td>47.1% / 100%</td><td>51.1° / 35.9°</td><td>47.1% / 65.7%</td><td>9.50 s / 5.68 s</td></tr>
+          <tr class="ours"><td>Qwen3-14B</td><td>MundiLoop-RUA (6-D + S0)</td><td>100.0%</td><td>0.00° / 0.00°</td><td>100.0%</td><td>5.68 s</td></tr>
+          <tr><td>Qwen3-8B</td><td>Direct-Joint / Base-Unanch.</td><td>77.1% / 100%</td><td>38.4° / 35.9°</td><td>27.1% / 52.9%</td><td>9.01 s / 6.07 s</td></tr>
+          <tr class="ours"><td>Qwen3-8B</td><td>MundiLoop-RUA (6-D + S0)</td><td>100.0%</td><td>0.00° / 0.00°</td><td>100.0%</td><td>6.07 s</td></tr>
+          <tr><td>Qwen2.5-VL-7B</td><td>Direct-Joint / MundiLoop-RUA</td><td>92.9% → 100%</td><td>37.4° → 0.00°</td><td>25.7% → 100%</td><td>7.53 → 3.97 s</td></tr>
+          <tr class="ours"><td>Qwen2.5-Omni-7B</td><td>Direct-Joint → MundiLoop-RUA</td><td>80.0% → 100%</td><td>34.5° → 0.00°</td><td>21.4% → 78.6%</td><td>12.31 → 4.85 s</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="bfigs">
+        <figure class="bfig"><a href="loop/benchmarks/fig5_ml_action_paradigms_across_backbones.svg" target="_blank" rel="noopener"><img src="loop/benchmarks/fig5_ml_action_paradigms_across_backbones.svg" loading="lazy" alt="Cross-backbone action paradigm evaluation across 6 foundation models"></a><figcaption><span>${Z ? '图 5：6 大基座下三种动作接口的视线恢复误差、跨坐姿可分性与规划延迟' : 'Fig. 5: Gaze drift, cross-pose separability, and planning latency across 6 backbones'}</span><span class="z">${Z ? '查看矢量图 ↗' : 'Open SVG ↗'}</span></figcaption></figure>
+        <div class="bcallout">${Z ? '<b>模型无关的架构增益：</b>无论底层接入云端大模型（DeepSeek-V3/R1）还是本地 7B–14B 开源模型（Qwen3 / Qwen2.5-Omni / VL），直接预测关节角都会引发严重丢脸甚至下砸撞桌（Qwen3-14B 最低 z=1.5 mm）；切换至视线锚定 6-D 旋钮 + S0 护盾后，全部 6 个基座均实现 <b>100% 安全与 0.00° 视线恢复</b>。' : '<b>Model-agnostic architectural gain:</b> Across both cloud reasoning APIs and local 7B–14B open weights, predicting raw 6-DoF radians causes severe gaze loss and table collisions (down to z=1.5 mm on Qwen3-14B). Switching to Gaze-Anchored 6-D Dials + S0 PoE Shield yields <b>100% safety and 0.00° gaze error on all 6 backbones</b>.'}</div>
+      </div>`;
+    } else {
+      html = `<div class="bcard">
+        <h3>${Z ? 'ML-3 快慢双速 C¹ 异步调度抢占 & MS-4 零重训 5 级决策护栏消融' : 'ML-3 Dual-Speed C¹ Scheduling & MS-4 Zero-Retraining 5-Tier Guardrail Ablation'}</h3>
+        <p class="bsub">${Z ? '左表检验双速余弦尾锚衔接如何消除“等待冻结 vs. 关节剧烈冲击”矛盾；下表揭示简单多模型平均引发的 3.1× 校准坍缩及温度/先验校准的 5.3× 修复。' : 'Top: how dual-speed C¹ cosine tail-splicing breaks the latency–jerk–context trade-off. Bottom: how calibration recovers a 3.1× ECE collapse caused by naive expert averaging.'}</p>
+        <div class="btbl-wrap"><table class="btbl"><thead><tr><th>${Z ? '100 Hz 调度架构 (ML-3)' : '100 Hz Scheduler (ML-3)'}</th><th>TTFM P50 (V3 / R1)</th><th>${Z ? '速度跳变 Max' : 'Vel Jump Max'}</th><th>Jerk P95 (rad/s³)</th><th>${Z ? '情境准确率' : 'Context Acc'}</th></tr></thead><tbody>
+          <tr><td>Sequential Blocking</td><td>1.63 s / 3.16 s</td><td>0.0000 rad/s</td><td>150.2</td><td>100.0%</td></tr>
+          <tr><td>Naive Async Overwrite</td><td>0.666 s / 0.666 s</td><td>1.0092 rad/s</td><td>9,556.7 (63× spike)</td><td>100.0%</td></tr>
+          <tr><td>Stage-A Reflex Only</td><td>0.666 s / 0.666 s</td><td>0.0000 rad/s</td><td>150.2</td><td>64.3%</td></tr>
+          <tr class="ours"><td>MundiLoop Dual-Speed C¹ (AV)</td><td>0.666 s / 0.666 s</td><td>0.0052 rad/s</td><td>150.2</td><td>100.0%</td></tr>
+          <tr class="ours"><td>MundiLoop Dual-Speed + VAD Glance</td><td>0.042 s / 0.042 s</td><td>0.0052 rad/s</td><td>150.2</td><td>100.0%</td></tr>
+        </tbody></table></div>
+        <div class="btbl-wrap"><table class="btbl"><thead><tr><th>${Z ? 'MundiSense 零重训护栏层级 (MS-4)' : 'MundiSense Guardrail Tier (MS-4)'}</th><th>${Z ? '覆盖率' : 'Cov.'}</th><th>Acc Macro-F1</th><th>NeuFPR ↓</th><th>ECE-15 ↓</th><th>AURC ↓</th></tr></thead><tbody>
+          <tr><td>T1: Single Q_mix Raw Argmax</td><td>100.0%</td><td>60.79%</td><td>19.60%</td><td>5.29%</td><td>0.1278</td></tr>
+          <tr><td>T2: +3-Expert Uncalibrated Avg</td><td>100.0%</td><td>64.29%</td><td>20.72%</td><td>16.51% (3.1× worse)</td><td>0.1191</td></tr>
+          <tr><td>T3: +Temp &amp; Prior Calibration (OP-A)</td><td>100.0%</td><td>64.57%</td><td>16.98%</td><td>3.12% (5.3× better)</td><td>0.1094</td></tr>
+          <tr><td>T4: +Strict Neutral Offset (OP-N05)</td><td>100.0%</td><td>60.92%</td><td>4.62%</td><td>3.67%</td><td>0.1102</td></tr>
+          <tr class="ours"><td>T5: +R90 &amp; Multi-Face Selective Gate</td><td>88.5%</td><td>69.35%</td><td>13.03%</td><td>3.37%</td><td>0.1094</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="bfigs">
+        <figure class="bfig"><a href="loop/benchmarks/fig6_ml_dualspeed_timing_and_preemption.svg" target="_blank" rel="noopener"><img src="loop/benchmarks/fig6_ml_dualspeed_timing_and_preemption.svg" loading="lazy" alt="MundiLoop dual-speed scheduling and 30 live 100 Hz preemption trials"></a><figcaption><span>${Z ? '图 6：快慢双速响应延迟、C¹ 冲击抑制与 30 次 100 Hz 实时语音抢占（均值 5.38 ms）' : 'Fig. 6: Dual-speed TTFM, C¹ jerk suppression, and 30 live 100 Hz preemptions (5.38 ms mean)'}</span><span class="z">${Z ? '查看矢量图 ↗' : 'Open SVG ↗'}</span></figcaption></figure>
+        <figure class="bfig"><a href="loop/benchmarks/fig3_ms_guardrail_ablation.svg" target="_blank" rel="noopener"><img src="loop/benchmarks/fig3_ms_guardrail_ablation.svg" loading="lazy" alt="MundiSense 5-tier zero-retraining guardrail ablation"></a><figcaption><span>${Z ? '图 3：MS-4 五级决策护栏消融——修复未校准集成的校准坍缩并压低误触发' : 'Fig. 3: MS-4 5-tier guardrail ablation — recovering naive ensemble calibration collapse'}</span><span class="z">${Z ? '查看矢量图 ↗' : 'Open SVG ↗'}</span></figcaption></figure>
+      </div>`;
+    }
+    $('#bpanel').innerHTML = html;
   }
 
   /* ── reveal ── */

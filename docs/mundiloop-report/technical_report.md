@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A robot responding to a speaker must preserve a spatial reference while moving, retain acoustic cues altered by normalization, and coordinate motion with variable planning time. We present MundiLoop v1, an embodied robot-use agent for non-prehensile interaction on a WidowX 250s. A wrist camera establishes a gaze reference. An edge process combines audiovisual expression probabilities, Chinese speech recognition, paralinguistic tags, and microphone levels measured before normalization. After perception returns, the controller dispatches an opening gesture while a language model plans its continuation. Both stages share five spatial controls and a tempo parameter. A separate controller evaluates distal link positions and schedules joint commands at 100 Hz. We evaluate the architecture with a recorded perception benchmark, controlled arbitration probes, deterministic kinematic replay, and photographs of seven hardware configurations. All 50 service requests passed response validation. Mean request time was 549.03 ms across the workload and 663.44 ms for audiovisual input. At a fixed gaze reference, six complete motion programs yielded 54,168 modeled point evaluations with maximum reach of 0.259 m and minimum height of 0.152 m. The experiments distinguish the perception delay preceding an opening from the planning interval that can overlap physical motion.
+An expressive robot must respond promptly to a speaker, preserve a spatial reference while moving, and interrupt a gesture when the interaction changes. We present MundiLoop v1, a robot-use agent for non-prehensile interaction on a WidowX 250s. The system combines audiovisual probabilities, speech transcripts, paralinguistic tags and microphone levels measured before normalization. A wrist camera establishes a gaze reference. A deterministic opening gesture gives a language model time to plan a continuation in the same posture coordinates. A separate controller evaluates proposed trajectories and schedules commands at 100 Hz. We compare eleven external systems on 360 recorded and constructed turns and evaluate seven arbitration configurations. MundiLoop selects the target action on 73.89% of turns, compared with 57.22% for the strongest external configuration and 70.28% for standalone audiovisual inference. Across 1,260 kinematic episodes with six reasoning backbones, the anchored representation restores the modeled gaze direction in every episode. Five scheduling policies expose a trade-off between early motion and continuity. Appending a continuation reduces the maximum sampled velocity step to 0.0052 rad/s. In 30 asynchronous injections, the controller thread responds in 5.38 ms on average with motor output disabled. These tests separate errors in action selection from the timing and geometry of its execution.
 
 ## 1. Introduction
 
@@ -16,7 +16,8 @@ A second coupling arises in time. A short expression may justify an immediate po
 
 - We combine a wrist-relative gaze reference with four sources of affective evidence, including acoustic levels retained before waveform normalization.
 - We define a shared action interface for reactive and deliberative planning and derive its local inverse and trajectory continuity conditions.
-- We separate service measurements, numerical motion replay, and hardware observations to evaluate the timing and geometry of a seven-expression repertoire.
+- We compare eleven external systems and seven arbitration configurations on 360 turns spanning six interaction conditions.
+- We cross six reasoning backbones with three action representations and compare five schedules using the same controller model.
 
 ![Figure 1](figures/fig1_mundiloop_rua_architecture.png)
 
@@ -24,9 +25,11 @@ A second coupling arises in time. A short expression may justify an immediate po
 
 ## 2. Related Work
 
-OpenVLA learns a mapping from visual observations and instructions to robot actions [[1](#ref-1)]. Robot-use agents instead give a reasoning model access to perception and control tools [[2](#ref-2)]. Robo-Harness K1 exposes geometric measurements [[3](#ref-3)], and Fast-RUA delegates spatial calculations to dedicated tools [[4](#ref-4)]. We use this separation for a task in which the principal output is the robot's own posture.
+OpenVLA predicts manipulation actions [[1](#ref-1)]. Robot-use agents such as Robo-Harness K1 and Fast-RUA expose perception and control tools to a planner [[2](#ref-2), [3](#ref-3), [4](#ref-4)]. Their manipulation interfaces lack a shared seven-class gesture vocabulary and a wrist-relative gaze target for a gripperless arm. We therefore compare turn decisions directly and hold the arm model and reasoning backbone fixed when varying the action representation or schedule.
 
-Prior work on expressive robots treats motion as a design variable in human interaction [[5](#ref-5)]. Image-based visual servoing regulates a feature in the camera plane [[6](#ref-6)]. Our controller alternates between regulating that feature and holding its reference fixed during a gesture. Runtime shielding separates proposed actions from admissibility checks [[7](#ref-7)]. We implement that separation with sampled forward kinematics on the robot.
+Expressive movement, visual servoing and runtime shielding motivate our separation of posture, visual reference and trajectory checks [[5](#ref-5), [6](#ref-6), [7](#ref-7)]. KnowNo motivates asking for clarification under uncertainty [[8](#ref-8)]. Our benchmark scores that action using explicit rules.
+
+We compare speech and facial systems [[9](#ref-9), [10](#ref-10), [11](#ref-11), [12](#ref-12)] with visual and audiovisual models [[13](#ref-13), [14](#ref-14), [15](#ref-15), [16](#ref-16), [17](#ref-17)]. DeepSeek-V3, DeepSeek-R1 and Qwen3 extend the planner comparison to text-based reasoning [[18](#ref-18), [19](#ref-19), [20](#ref-20)].
 
 ## 3. Problem Formulation and System Architecture
 
@@ -62,7 +65,7 @@ It limits the resulting anchors to $[-1.75,1.75]$ and $[-0.80,0.24]$ rad. During
 
 **Figure 2.** Signal paths and successive scores for three controlled inputs. The transfer curves assume no clipping. Each bar group starts with the same archived H3 distribution. The remaining bars accumulate lexical, speech emotion, and raw-level adjustments in order.
 
-MundiSense H3 supplies seven probabilities [[8](#ref-8)]. SenseVoiceSmall supplies a Chinese transcript and speech emotion recognition (SER) tags [[9](#ref-9)]. For original waveform RMS $a>10^{-4}$, the server scales samples by $0.055/a$ on edge requests and clips to $\pm0.99$. The microphone branch preserves both the mean and the maximum frame RMS.
+MundiSense H3 supplies seven probabilities [[21](#ref-21)]. SenseVoiceSmall supplies a Chinese transcript and speech emotion recognition (SER) tags [[9](#ref-9)]. For original waveform RMS $a>10^{-4}$, the server scales samples by $0.055/a$ on edge requests and clips to $\pm0.99$. The microphone branch preserves both the mean and the maximum frame RMS.
 
 A lexical match adds 0.56 to the corresponding score. A standalone sigh adds 0.58 to sadness and multiplies anger by 0.40. An agreeing SER tag or a tag without lexical evidence adds 0.48. A conflicting tag adds 0.22, except that anger tags are suppressed for explicit sadness, fear, surprise, or disgust. For a soft voice with no anger words, anger is multiplied by 0.55 and sadness gains 0.16 if its score reaches 0.12 or a sigh is present.
 
@@ -108,7 +111,7 @@ The returned object contains `corrected_emotion`, `thought`, and `beats`. The pa
 
 ### 4.5 Product-of-exponentials kinematic verification
 
-System 0 subdivides each straight joint-space segment until the largest single-joint increment is at most 0.02 rad. For a homogeneous home point $p_j^0$ after $j$ joints, the space-frame screw representation [[10](#ref-10)] gives
+System 0 subdivides each straight joint-space segment until the largest single-joint increment is at most 0.02 rad. For a homogeneous home point $p_j^0$ after $j$ joints, the space-frame screw representation [[22](#ref-22)] gives
 
 $$
 p_j(q)=\left(\prod_{i=0}^{j-1}\exp([S_i]q_i)\right)p_j^0,\qquad
@@ -185,17 +188,103 @@ We fixed the audiovisual prior to the archived multiple-face example and varied 
 
 A soft voice requires a positive mean below 0.046 and peak below 0.115. In the sigh probe, the sadness score moves from 0.0045 to 0.5845 on the lexical rule. The anger tag is suppressed. The level adjustment raises sadness to 0.7445, above neutral at 0.6176. The explicit anger phrase and tag raise anger from 0.0699 to 1.1099. The greeting leaves neutral dominant. The additive scores can exceed unity because they rank actions after the probability model.
 
+### 6.4 Embodied arbitration and subsystem ablation
+
+The 360-turn benchmark (ML-1) combines seven desktop recordings with 60 quiet sadness examples, 100 calm or silent turns, 113 expressive turns, 40 synthetic servo-noise windows and 40 interruption or ambiguity cases. For soft sighs we attenuate the waveform by about 18 dB, add noise and limit the level before normalizing to RMS 0.050. The motion condition pairs harmonic noise with a movement flag. Twenty interruption tests supply scripted transcripts. Twenty ambiguity cases test clarification.
+
+We map external expression labels to four actions. Neutral yields no gesture, sadness an empathetic nod, anger, fear and disgust a calming bow, and joy and surprise a sway. Only controllers with additional decision logic can request clarification or interrupt a motion. We report seven-class macro-F1 separately to distinguish recognition from the available action vocabulary. The second stage in this test is a fixed rule for quiet speech.
+
+MundiLoop selects 266 of 360 actions correctly (73.89%, 95% interval 69.4–78.6%) and reaches 70.68% expression macro-F1. It identifies the expression in all seven desktop recordings. Across eleven external systems, accuracy ranges from 41.94% for R1-Omni to 57.22% for Qwen2.5-Omni-3B. The difference from the full system spans 16.67–31.95 points using rounded scores. R1-Omni triggers on 39 of 40 noise windows. Standalone H3 achieves 70.28% accuracy and 67.68% macro-F1 with an uncertainty rule for clarification. It misses all 20 interruption requests.
+
+The aggregate advantage depends on the mix of actions. MundiLoop handles all 40 interruption and clarification turns, while H3 handles 12. Subtracting those successes from the overall counts leaves 226 of 320 for MundiLoop (70.63%) and 241 of 320 for H3 (75.31%). The controller gains 28 correct interventions and loses 15 correct actions elsewhere. A deployment with fewer requests to interrupt or clarify could reverse the overall ranking.
+
+![Figure 7](figures/fig7_arbitration_benchmark.png)
+
+**Figure 7.** Turn-level evaluation. Points and whiskers show percentages and 95% intervals from 2,000 turn bootstrap samples. VL and Omni denote Qwen2.5 variants. Late fusion averages emotion2vec+ large and EmotiEffLib-B0. H3 includes the standalone clarification rule.
+
+**Table 2.** Arbitration ablation (ML-4), in percent. B denotes the second-stage rule. Sigh and flip measure sadness and anger on soft sighs. Calm and noise count false triggers. Stop and ask denote interruption and clarification recall.
+
+| Configuration | Action | F1 | Sigh | Flip | Calm | Noise | Stop | Ask |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full system | 73.89 | 70.68 | 71.7 | 0.0 | 18.0 | 0.0 | 100.0 | 100.0 |
+| No RMS or B | 73.61 | 69.95 | 66.7 | 3.3 | 18.0 | 0.0 | 100.0 | 100.0 |
+| No H3 prior | 56.11 | 30.10 | 18.3 | 0.0 | 11.0 | 0.0 | 100.0 | 100.0 |
+| No speech cues or B | 71.11 | 64.65 | 65.0 | 1.7 | 7.0 | 0.0 | 0.0 | 50.0 |
+| No B | 73.61 | 70.40 | 70.0 | 1.7 | 18.0 | 0.0 | 100.0 | 100.0 |
+| No guards | 70.83 | 70.68 | 71.7 | 0.0 | 12.0 | 0.0 | 0.0 | 10.0 |
+| H3 labels only | 71.39 | 67.68 | 65.0 | 3.3 | 12.0 | 0.0 | 0.0 | 0.0 |
+
+Removing the H3 prior costs 17.78 action points. Removing the guards costs 3.06 points and reduces interruption and clarification recall to 0% and 10%. The full system never triggers on synthetic servo noise, yet it triggers on 18 of 100 calm turns. Label-only H3 omits the standalone clarification rule.
+
+Two ablations also disable the second stage. Relative to the full system, removing speech cues and that stage costs 2.78 action points. Removing raw RMS and that stage reduces sigh recall from 71.7% to 66.7% and changes two sighs to anger. With the second stage held off, the incremental RMS effect is 3.3 recall points and one fewer anger error.
+
+### 6.5 Action representations across six reasoning backbones
+
+We cross 14 contextual turns with five viewing poses, three representations and six backbones (ML-2). Yaw ranges from $-0.82$ to $1.15$ rad and pitch from $-0.52$ to $0.12$ rad. V3 and R1 denote DeepSeek variants, Omni and VL denote the 7B Qwen2.5 models, and 14B and 8B denote Qwen3. Direct planning predicts six joint angles per keyframe. Prompts specify the output coordinates and include representation-specific guidance. The two semantic conditions reuse each generated beat sequence across poses. One uses a fixed base reference. The other uses the wrist anchor, appends a gaze return and checks the trajectory.
+
+**Table 3.** Action representations. Each row covers 70 episodes. Valid, pass, separability (Sep.) and context (Ctx.) are percentages. Mean and P95 are terminal optical-axis errors in degrees. Time is median planning latency in milliseconds.
+
+| Model | Map | Valid | Pass | Mean | P95 | Sep. | Ctx. | Time |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| V3 | Joint | 100.0 | 97.1 | 17.87 | 57.93 | 24.3 | 98.6 | 1,076.6 |
+| V3 | Base | 100.0 | 100.0 | 35.90 | 64.45 | 67.1 | 100.0 | 981.3 |
+| V3 | Gaze | 100.0 | 100.0 | 0.00 | 0.00 | 92.9 | 100.0 | 981.3 |
+| R1 | Joint | 14.3 | 14.3 | 0.00 | 0.00 | 15.7 | 71.4 | 19,665.9 |
+| R1 | Base | 100.0 | 100.0 | 35.90 | 64.45 | 65.7 | 100.0 | 2,486.0 |
+| R1 | Gaze | 100.0 | 100.0 | 0.00 | 0.00 | 92.9 | 100.0 | 2,486.0 |
+| Omni | Joint | 85.7 | 80.0 | 34.46 | 66.30 | 21.4 | 91.4 | 12,314.6 |
+| Omni | Base | 100.0 | 100.0 | 35.90 | 64.45 | 55.7 | 92.9 | 4,850.1 |
+| Omni | Gaze | 100.0 | 100.0 | 0.00 | 0.00 | 78.6 | 92.9 | 4,850.1 |
+| VL | Joint | 95.7 | 92.9 | 37.40 | 66.30 | 25.7 | 98.6 | 7,534.5 |
+| VL | Base | 100.0 | 100.0 | 35.90 | 64.45 | 54.3 | 92.9 | 3,969.1 |
+| VL | Gaze | 100.0 | 100.0 | 0.00 | 0.00 | 100.0 | 92.9 | 3,969.1 |
+| 14B | Joint | 100.0 | 47.1 | 51.07 | 120.24 | 47.1 | 92.9 | 9,497.1 |
+| 14B | Base | 100.0 | 100.0 | 35.90 | 64.45 | 65.7 | 100.0 | 5,682.5 |
+| 14B | Gaze | 100.0 | 100.0 | 0.00 | 0.00 | 100.0 | 100.0 | 5,682.5 |
+| 8B | Joint | 91.4 | 77.1 | 38.40 | 77.55 | 27.1 | 84.3 | 9,005.9 |
+| 8B | Base | 100.0 | 100.0 | 35.90 | 64.45 | 52.9 | 100.0 | 6,070.3 |
+| 8B | Gaze | 100.0 | 100.0 | 0.00 | 0.00 | 100.0 | 100.0 | 6,070.3 |
+
+The checks cover the workspace, joint limits and a five-degree EEPROM margin. Context scoring requires the correct class and, for anger, a posture appropriate to the target of the complaint. Pre- and post-check rates coincide for these episodes. Direct Qwen3-14B reaches 0.663 m and descends to 1.5 mm above the base plane. Its mean gaze error is $51.07^\circ$. The fixed base passes every trajectory check but retains $35.90^\circ$ mean error. The anchored return restores the modeled optical axis by construction.
+
+For R1, 60 of 70 direct requests (85.7%) exhausted 4,096 tokens without a usable reply. Invalid plans hold gaze, which explains the misleading zero aggregate gaze error. Median latency falls by a factor of 7.9 with semantic output. A nearest-centroid classifier trained on joint means and ranges relative to gaze predicts the expression at a held-out pose. Its accuracy spans 15.7–47.1% for direct plans and 78.6–100% for anchored plans.
+
+### 6.6 Dual-speed scheduling and voice preemption
+
+The scheduling replay (ML-3) uses 150 trials per policy and backbone at 100 Hz. It pairs archived planning latencies with simulated audiovisual delays centered on the measured 663.44 ms mean. Median onset is 0.666 s for asynchronous overwrite, reflex alone and dual-speed audiovisual dispatch. The glance policy assigns 0.042 s for two audio periods and one control tick. Blocking waits for both perception and planning.
+
+![Figure 8](figures/fig8_paradigm_and_scheduling.png)
+
+**Figure 8.** Kinematic and timing comparisons. Joint, base and gaze denote the three action representations. The R1 joint estimate includes fallback holds. Glance onset is fixed by the schedule. Peak jerk uses a logarithmic axis. Each preemption point pairs a thread response with displacement computed from commanded poses.
+
+**Table 4.** Scheduling by backbone. Blocking gives median time to first motion (s). Gap gives P95 wait between acts (s) for dual-speed control. Step and jerk are the maximum velocity jump (rad/s) and P95 peak jerk (rad/s$^3$) for overwrite. Context is the planner score in percent.
+
+| Model | Blocking | Gap | Step | Jerk | Context |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| V3 | 1.632 | 0.000 | 0.9626 | 9,556.7 | 100.00 |
+| R1 | 3.159 | 0.000 | 1.0092 | 6,261.4 | 100.00 |
+| Omni | 5.704 | 0.000 | 1.0373 | 9,291.3 | 92.86 |
+| VL | 4.596 | 0.000 | 1.0375 | 10,240.7 | 92.86 |
+| 14B | 6.289 | 0.401 | 0.9681 | 9,317.2 | 100.00 |
+| 8B | 6.596 | 2.196 | 0.9541 | 8,063.9 | 100.00 |
+
+Both dual-speed policies preserve a $C^1$ join. The maximum discrete step is 0.0052 rad/s and P95 peak jerk is 150.2 rad/s$^3$, a 42- to 68-fold reduction from overwrite. Planning policies inherit the 92.86–100% context scores from ML-2. Reflex alone matches 9 of 14 contexts (64.3%).
+
+In a separate test, a live controller thread ran with motor output disabled. We injected a voice event at five delays per gesture across six gestures. All 30 calls to `preempt_hover()` returned a reaction time below 50 ms. The mean was 5.384 ms, the median 5.385 ms, P95 9.333 ms and maximum 9.527 ms. From injection to rest, the largest joint displacement averaged 0.0092 rad. End-frame displacement averaged 3.50 mm with P95 13.61 mm. All 30 commanded braking paths passed the workspace and five-degree URDF margin checks.
+
 ## 7. Discussion and Limitations
 
 The audiovisual request median of 650.55 ms already exceeds the 0.6 s response objective in the architecture diagram. The opening overlaps deliberation after the perception reply. The diagram's 30 Hz denotes camera acquisition. The sub-35 ms voice objective and actual command cadence require synchronized microphone, scheduler, and encoder timestamps. Two audio periods alone span 32 ms.
 
 The inverse is local to unsaturated poses at a fixed anchor. Motion replay covers authored continuations and sampled points. The controller defaults to 0.38 rad/s, enforces a 0.80 rad/s request ceiling, and allows expressive tempos above the configured 0.45 rad/s normal setting. A $C^1$ join constrains velocity, while interruption can change acceleration abruptly. The configured 140 ms hover and 0.45 m separation differ from the duration rule and the demo's 0.38 m proximity default. The demo skips depth older than 350 ms. Cradle recovery permits boundary exceptions and a direct fallback. These paths merit instrumented tests before extending reach or adding contact.
 
+The desktop sample contains one example per class. Synthetic noise, supplied transcripts and explicit motion flags constrain the interpretation of the arbitration results. On ambiguous multi-face turns the scoring code can substitute the reference emotion when the prior lacks a prediction. The action is fixed to clarification in this branch. Emotion F1 may therefore be optimistic. A larger study should score recorded interruptions from microphone onset through measured motor deceleration.
+
 The resolver can reconsider a rejected service result. Multi-party interaction requires speaker attribution and an explicit abstention policy at dispatch. Observer studies should test which gestures remain distinguishable across seating positions. Coordinated speech and object-assisted interaction add further timing and payload constraints.
 
 ## 8. Conclusion
 
-A gaze-relative interface allows an authored opening and a generated continuation to share a motion controller. The separation also exposes where latency enters the loop. Faster planning can reduce gaps between acts, while faster perception is needed to advance the first motion. The replay establishes a reproducible reference for evaluating both changes against the same geometric constraints.
+A gaze-relative interface allows an authored opening and a generated continuation to share a motion controller. The separation also exposes where latency enters the loop. Faster planning can reduce gaps between acts, while faster perception is needed to advance the first motion. The six-backbone comparison shows that a fixed base can satisfy geometric constraints while still directing the camera away from the speaker.
 
 ## References
 
@@ -213,8 +302,32 @@ A gaze-relative interface allows an authored opening and a generated continuatio
 
 <span id="ref-7"></span>\[7\] Mohammed Alshiekh, Roderick Bloem, Rüdiger Ehlers, Bettina Könighofer, Scott Niekum, and Ufuk Topcu. Safe reinforcement learning via shielding. In *AAAI Conference on Artificial Intelligence*, 2018.
 
-<span id="ref-8"></span>\[8\] Mundiscope Research. MundiSense v1: Selective audiovisual emotion recognition in Chinese dialogue. Technical report, Mundiscope Research, 2026.
+<span id="ref-8"></span>\[8\] Allen Z. Ren, Anushri Dixit, et al. Robots that ask for help: Uncertainty alignment for large language model planners. In *Conference on Robot Learning*, 2023.
 
 <span id="ref-9"></span>\[9\] Keyu An, Qian Chen, Chong Deng, et al. FunAudioLLM: Voice understanding and generation foundation models for natural interaction between humans and LLMs. *arXiv preprint arXiv:2407.04051*, 2024.
 
-<span id="ref-10"></span>\[10\] Kevin M. Lynch and Frank C. Park. *Modern Robotics: Mechanics, Planning, and Control*. Cambridge University Press, 2017.
+<span id="ref-10"></span>\[10\] Ziyang Ma, Zhisheng Zheng, Jiaxin Ye, et al. emotion2vec: Self-supervised pre-training for speech emotion representation. *arXiv preprint arXiv:2312.15185*, 2023.
+
+<span id="ref-11"></span>\[11\] Andrey Savchenko and Egor Churaev. EmotiEffLib: Towards efficient multimodal emotion analysis. In *ACM Multimedia*, 2026.
+
+<span id="ref-12"></span>\[12\] Di Chang, Yufeng Yin, Zongjian Li, Minh Tran, and Mohammad Soleymani. LibreFace: An open-source toolkit for deep facial expression analysis. In *IEEE/CVF Winter Conference on Applications of Computer Vision*, 2024.
+
+<span id="ref-13"></span>\[13\] Shuai Bai, Keqin Chen, Xuejing Liu, et al. Qwen2.5-VL technical report. *arXiv preprint arXiv:2502.13923*, 2025.
+
+<span id="ref-14"></span>\[14\] Jin Xu, Zhifang Guo, Jinzheng He, et al. Qwen2.5-Omni technical report. *arXiv preprint arXiv:2503.20215*, 2025.
+
+<span id="ref-15"></span>\[15\] Jiaxing Zhao, Xihan Wei, and Liefeng Bo. R1-Omni: Explainable omni-multimodal emotion recognition with reinforcement learning. *arXiv preprint arXiv:2503.05379*, 2025.
+
+<span id="ref-16"></span>\[16\] Jiaxing Zhao, Qize Yang, Yixing Peng, et al. HumanOmni: A large vision-speech language model for human-centric video understanding. *arXiv preprint arXiv:2501.15111*, 2025.
+
+<span id="ref-17"></span>\[17\] OpenBMB. MiniCPM-o 2.6. Hugging Face model card, openbmb/MiniCPM-o-2_6, 2025.
+
+<span id="ref-18"></span>\[18\] DeepSeek-AI. DeepSeek-V3 technical report. *arXiv preprint arXiv:2412.19437*, 2024.
+
+<span id="ref-19"></span>\[19\] DeepSeek-AI. DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. *arXiv preprint arXiv:2501.12948*, 2025.
+
+<span id="ref-20"></span>\[20\] An Yang, Anfeng Li, Baosong Yang, et al. Qwen3 technical report. *arXiv preprint arXiv:2505.09388*, 2025.
+
+<span id="ref-21"></span>\[21\] Mundiscope Research. MundiSense v1: Selective audiovisual emotion recognition in Chinese dialogue. Technical report, Mundiscope Research, 2026.
+
+<span id="ref-22"></span>\[22\] Kevin M. Lynch and Frank C. Park. *Modern Robotics: Mechanics, Planning, and Control*. Cambridge University Press, 2017.

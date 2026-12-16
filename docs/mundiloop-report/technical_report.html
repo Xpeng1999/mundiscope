@@ -24,12 +24,14 @@ td,th{padding:.25em .45em}
 code{font-size:.84em}
 @media(max-width:660px){body{font-size:16px}article{padding:0 .85em}.abstract{margin:1em .2em}table{font-size:.8em}td,th{padding:.2em}h1{font-size:1.52em}.display{font-size:.84em}}
 @media print{article{margin:auto;font-size:11pt}table,figure,.display{break-inside:avoid}header a{display:none}h2,h3{break-after:avoid}}
+
+@media(max-width:850px){table{display:block;overflow-x:auto;white-space:nowrap}caption{white-space:normal;max-width:85vw}header{font-size:.73em}}
 </style></head>
-<body><article><header><a href="../" style="float:none;margin-right:.9em">← Mundiscope</a>Mundiscope Technical Report · Preprint<a href="MundiLoop_v1_Technical_Report.pdf">Download PDF</a><a href="../report/technical_report.html" style="margin-right:1.1em">MundiSense Report</a></header>
+<body><article><header><a href="../" style="float:none;margin-right:.9em">← Mundiscope</a>Mundiscope Technical Report · Preprint<a href="MundiLoop_v1_Technical_Report.pdf">PDF</a></header>
 <h1 id="mundiloop-v1-a-dual-speed-robot-use-agent-for-gaze-anchored-affective-interaction">MundiLoop v1: A Dual-Speed Robot-Use Agent for Gaze-Anchored Affective Interaction</h1>
 <p><strong>Mundiscope Research</strong></p>
 <section class="abstract"><h2 id="abstract">Abstract</h2>
-<p>A robot responding to a speaker must preserve a spatial reference while moving, retain acoustic cues altered by normalization, and coordinate motion with variable planning time. We present MundiLoop v1, an embodied robot-use agent for non-prehensile interaction on a WidowX 250s. A wrist camera establishes a gaze reference. An edge process combines audiovisual expression probabilities, Chinese speech recognition, paralinguistic tags, and microphone levels measured before normalization. After perception returns, the controller dispatches an opening gesture while a language model plans its continuation. Both stages share five spatial controls and a tempo parameter. A separate controller evaluates distal link positions and schedules joint commands at 100 Hz. We evaluate the architecture with a recorded perception benchmark, controlled arbitration probes, deterministic kinematic replay, and photographs of seven hardware configurations. All 50 service requests passed response validation. Mean request time was 549.03 ms across the workload and 663.44 ms for audiovisual input. At a fixed gaze reference, six complete motion programs yielded 54,168 modeled point evaluations with maximum reach of 0.259 m and minimum height of 0.152 m. The experiments distinguish the perception delay preceding an opening from the planning interval that can overlap physical motion.</p>
+<p>An expressive robot must respond promptly to a speaker, preserve a spatial reference while moving, and interrupt a gesture when the interaction changes. We present MundiLoop v1, a robot-use agent for non-prehensile interaction on a WidowX 250s. The system combines audiovisual probabilities, speech transcripts, paralinguistic tags and microphone levels measured before normalization. A wrist camera establishes a gaze reference. A deterministic opening gesture gives a language model time to plan a continuation in the same posture coordinates. A separate controller evaluates proposed trajectories and schedules commands at 100 Hz. We compare eleven external systems on 360 recorded and constructed turns and evaluate seven arbitration configurations. MundiLoop selects the target action on 73.89% of turns, compared with 57.22% for the strongest external configuration and 70.28% for standalone audiovisual inference. Across 1,260 kinematic episodes with six reasoning backbones, the anchored representation restores the modeled gaze direction in every episode. Five scheduling policies expose a trade-off between early motion and continuity. Appending a continuation reduces the maximum sampled velocity step to 0.0052 rad/s. In 30 asynchronous injections, the controller thread responds in 5.38 ms on average with motor output disabled. These tests separate errors in action selection from the timing and geometry of its execution.</p>
 </section><h2 id="introduction">1. Introduction</h2>
 <p>A bow is a relative movement. A robot must first locate the speaker, then depart from that reference and recover it. If gaze stabilization remains active throughout the bow, it opposes the intended gesture. If the reference is discarded, a subsequent turn toward the speaker requires reacquisition. This coupling between perception and action motivates a posture representation anchored to the last visual observation.</p>
 <p>A second coupling arises in time. A short expression may justify an immediate posture change while the appropriate continuation still depends on the words and conversational history. MundiLoop separates these decisions. The opening uses a deterministic mapping from turn evidence to beats. The continuation can revise the initial interpretation while the robot is moving. A local controller owns the geometric checks and the joint command schedule.</p>
@@ -37,12 +39,14 @@ code{font-size:.84em}
 <ul>
 <li>We combine a wrist-relative gaze reference with four sources of affective evidence, including acoustic levels retained before waveform normalization.</li>
 <li>We define a shared action interface for reactive and deliberative planning and derive its local inverse and trajectory continuity conditions.</li>
-<li>We separate service measurements, numerical motion replay, and hardware observations to evaluate the timing and geometry of a seven-expression repertoire.</li>
+<li>We compare eleven external systems and seven arbitration configurations on 360 turns spanning six interaction conditions.</li>
+<li>We cross six reasoning backbones with three action representations and compare five schedules using the same controller model.</li>
 </ul>
 <figure><img src="figures/fig1_mundiloop_rua_architecture.png" alt="Figure 1" /><figcaption><strong>Figure 1.</strong> The affective robot-use agent. Wrist sensing establishes a reference for expressive motion. The two planning stages share a posture interface, and the local controller feeds joint state and the changing wrist view back to the next turn.</figcaption></figure>
 <h2 id="related-work">2. Related Work</h2>
-<p>OpenVLA learns a mapping from visual observations and instructions to robot actions [<a href="#ref-1">1</a>]. Robot-use agents instead give a reasoning model access to perception and control tools [<a href="#ref-2">2</a>]. Robo-Harness K1 exposes geometric measurements [<a href="#ref-3">3</a>], and Fast-RUA delegates spatial calculations to dedicated tools [<a href="#ref-4">4</a>]. We use this separation for a task in which the principal output is the robot's own posture.</p>
-<p>Prior work on expressive robots treats motion as a design variable in human interaction [<a href="#ref-5">5</a>]. Image-based visual servoing regulates a feature in the camera plane [<a href="#ref-6">6</a>]. Our controller alternates between regulating that feature and holding its reference fixed during a gesture. Runtime shielding separates proposed actions from admissibility checks [<a href="#ref-7">7</a>]. We implement that separation with sampled forward kinematics on the robot.</p>
+<p>OpenVLA predicts manipulation actions [<a href="#ref-1">1</a>]. Robot-use agents such as Robo-Harness K1 and Fast-RUA expose perception and control tools to a planner [<a href="#ref-2">2</a>, <a href="#ref-3">3</a>, <a href="#ref-4">4</a>]. Their manipulation interfaces lack a shared seven-class gesture vocabulary and a wrist-relative gaze target for a gripperless arm. We therefore compare turn decisions directly and hold the arm model and reasoning backbone fixed when varying the action representation or schedule.</p>
+<p>Expressive movement, visual servoing and runtime shielding motivate our separation of posture, visual reference and trajectory checks [<a href="#ref-5">5</a>, <a href="#ref-6">6</a>, <a href="#ref-7">7</a>]. KnowNo motivates asking for clarification under uncertainty [<a href="#ref-8">8</a>]. Our benchmark scores that action using explicit rules.</p>
+<p>We compare speech and facial systems [<a href="#ref-9">9</a>, <a href="#ref-10">10</a>, <a href="#ref-11">11</a>, <a href="#ref-12">12</a>] with visual and audiovisual models [<a href="#ref-13">13</a>, <a href="#ref-14">14</a>, <a href="#ref-15">15</a>, <a href="#ref-16">16</a>, <a href="#ref-17">17</a>]. DeepSeek-V3, DeepSeek-R1 and Qwen3 extend the planner comparison to text-based reasoning [<a href="#ref-18">18</a>, <a href="#ref-19">19</a>, <a href="#ref-20">20</a>].</p>
 <h2 id="problem-formulation-and-system-architecture">3. Problem Formulation and System Architecture</h2>
 <p>An interaction turn provides a gaze anchor, a class distribution, a transcript with speech emotion tags, and acoustic levels. The agent selects neutral gaze or a sequence of semantic beats. Each beat describes a target posture relative to the anchor, a tempo, and a hold. The edge process converts beats into joint targets and admits a path to the queue after rehearsal.</p>
 <p>A completed utterance triggers a remote request. An idle robot can also query a silent face. The opening depends on the reply, while the continuation also uses dialogue history.</p>
@@ -61,7 +65,7 @@ e_x=\operatorname{atan2}(x+0.5w-c_x,\max(1,f_x)),\quad
 <p>It limits the resulting anchors to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1.75</mn><mo>,</mo><mn>1.75</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1.75,1.75]</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.80</mn><mo>,</mo><mn>0.24</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.80,0.24]</annotation></semantics></math> rad. During a gesture the anchor stays fixed. When the queue empties, gaze control resumes. After 2.5 s without a face, the idle robot can search at 0.22 rad/s while speech is absent.</p>
 <h3 id="pre-normalization-acoustic-energy-and-affective-arbitration">4.2 Pre-normalization acoustic energy and affective arbitration</h3>
 <figure><img src="figures/fig2_arbitration.png" alt="Figure 2" /><figcaption><strong>Figure 2.</strong> Signal paths and successive scores for three controlled inputs. The transfer curves assume no clipping. Each bar group starts with the same archived H3 distribution. The remaining bars accumulate lexical, speech emotion, and raw-level adjustments in order.</figcaption></figure>
-<p>MundiSense H3 supplies seven probabilities [<a href="#ref-8">8</a>]. SenseVoiceSmall supplies a Chinese transcript and speech emotion recognition (SER) tags [<a href="#ref-9">9</a>]. For original waveform RMS <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">a&gt;10^{-4}</annotation></semantics></math>, the server scales samples by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.055</mn><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">0.055/a</annotation></semantics></math> on edge requests and clips to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>0.99</mn></mrow><annotation encoding="application/x-tex">\pm0.99</annotation></semantics></math>. The microphone branch preserves both the mean and the maximum frame RMS.</p>
+<p>MundiSense H3 supplies seven probabilities [<a href="#ref-21">21</a>]. SenseVoiceSmall supplies a Chinese transcript and speech emotion recognition (SER) tags [<a href="#ref-9">9</a>]. For original waveform RMS <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">a&gt;10^{-4}</annotation></semantics></math>, the server scales samples by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.055</mn><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">0.055/a</annotation></semantics></math> on edge requests and clips to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>0.99</mn></mrow><annotation encoding="application/x-tex">\pm0.99</annotation></semantics></math>. The microphone branch preserves both the mean and the maximum frame RMS.</p>
 <p>A lexical match adds 0.56 to the corresponding score. A standalone sigh adds 0.58 to sadness and multiplies anger by 0.40. An agreeing SER tag or a tag without lexical evidence adds 0.48. A conflicting tag adds 0.22, except that anger tags are suppressed for explicit sadness, fear, surprise, or disgust. For a soft voice with no anger words, anger is multiplied by 0.55 and sadness gains 0.16 if its score reaches 0.12 or a sigh is present.</p>
 <h3 id="gaze-anchored-expressive-posture-mapping">4.3 Gaze-anchored expressive posture mapping</h3>
 <p>For a speech turn, the leading expressive score normally must reach 0.32 and lie at most 0.04 below neutral. Silent input requires 0.46 and a margin of 0.10. Agreement with an active coarse label bypasses this test when lexical cues are absent.</p>
@@ -85,7 +89,7 @@ v(\tau)=0.33+\begin{cases}0.15\tau&amp;-1\leq\tau&lt;0,\\0.29\tau&amp;0\leq\tau\
 <p>After admission of the opening, the edge process logs the trigger, transcript, primitive, and pre-action valence in SQLite. Stage B runs GPT-6.3-Astra asynchronously with the turn evidence and up to four recent exchanges from an in-memory history. A generation counter excludes continuations superseded by a newer dispatch.</p>
 <p>The returned object contains <code>corrected_emotion</code>, <code>thought</code>, and <code>beats</code>. The parser retains up to three generated beats. It bounds lean, height, and tempo by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm1</annotation></semantics></math>, pitch by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><msup><mn>45</mn><mo>∘</mo></msup><mo>,</mo><msup><mn>35</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-45^\circ,35^\circ]</annotation></semantics></math>, tilt by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><msup><mn>38</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm38^\circ</annotation></semantics></math>, gaze offset by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><msup><mn>32</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm32^\circ</annotation></semantics></math>, and holds by 0.04–1.10 s. A failed generation selects a deterministic continuation. A final beat restores the gaze posture. The append operation starts from the queue tail or the current command when idle.</p>
 <h3 id="product-of-exponentials-kinematic-verification">4.5 Product-of-exponentials kinematic verification</h3>
-<p>System 0 subdivides each straight joint-space segment until the largest single-joint increment is at most 0.02 rad. For a homogeneous home point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>p</mi><mi>j</mi><mn>0</mn></msubsup><annotation encoding="application/x-tex">p_j^0</annotation></semantics></math> after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> joints, the space-frame screw representation [<a href="#ref-10">10</a>] gives</p>
+<p>System 0 subdivides each straight joint-space segment until the largest single-joint increment is at most 0.02 rad. For a homogeneous home point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>p</mi><mi>j</mi><mn>0</mn></msubsup><annotation encoding="application/x-tex">p_j^0</annotation></semantics></math> after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> joints, the space-frame screw representation [<a href="#ref-22">22</a>] gives</p>
 <div class="display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi mathvariant="normal">exp</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>S</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">]</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>p</mi><mi>j</mi><mn>0</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msqrt><mrow><msubsup><mi>x</mi><mi>j</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>y</mi><mi>j</mi><mn>2</mn></msubsup></mrow></msqrt><mo>≤</mo><mn>0.350</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>0.035</mn><mo>≤</mo><msub><mi>z</mi><mi>j</mi></msub><mo>≤</mo><mn>0.520</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 p_j(q)=\left(\prod_{i=0}^{j-1}\exp([S_i]q_i)\right)p_j^0,\qquad
  \sqrt{x_j^2+y_j^2}\leq0.350,\quad 0.035\leq z_j\leq0.520 .
@@ -188,12 +192,402 @@ T_0=\max\left(0.18,\frac{\pi\|\Delta q\|_\infty}{2v}\right),\quad
 <h3 id="controlled-arbitration-probes">6.3 Controlled arbitration probes</h3>
 <p>We fixed the audiovisual prior to the archived multiple-face example and varied only the edge inputs to the resolver. The three probes use mean and peak RMS pairs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.014</mn><mo>,</mo><mn>0.052</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.014,0.052)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.110</mn><mo>,</mo><mn>0.115</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.110,0.115)</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.052</mn><mo>,</mo><mn>0.110</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.052,0.110)</annotation></semantics></math> for a sigh, an anger phrase, and a greeting. The first two include an anger tag. These inputs are deterministic test cases.</p>
 <p>A soft voice requires a positive mean below 0.046 and peak below 0.115. In the sigh probe, the sadness score moves from 0.0045 to 0.5845 on the lexical rule. The anger tag is suppressed. The level adjustment raises sadness to 0.7445, above neutral at 0.6176. The explicit anger phrase and tag raise anger from 0.0699 to 1.1099. The greeting leaves neutral dominant. The additive scores can exceed unity because they rank actions after the probability model.</p>
+<h3 id="embodied-arbitration-and-subsystem-ablation">6.4 Embodied arbitration and subsystem ablation</h3>
+<p>The 360-turn benchmark (ML-1) combines seven desktop recordings with 60 quiet sadness examples, 100 calm or silent turns, 113 expressive turns, 40 synthetic servo-noise windows and 40 interruption or ambiguity cases. For soft sighs we attenuate the waveform by about 18 dB, add noise and limit the level before normalizing to RMS 0.050. The motion condition pairs harmonic noise with a movement flag. Twenty interruption tests supply scripted transcripts. Twenty ambiguity cases test clarification.</p>
+<p>We map external expression labels to four actions. Neutral yields no gesture, sadness an empathetic nod, anger, fear and disgust a calming bow, and joy and surprise a sway. Only controllers with additional decision logic can request clarification or interrupt a motion. We report seven-class macro-F1 separately to distinguish recognition from the available action vocabulary. The second stage in this test is a fixed rule for quiet speech.</p>
+<p>MundiLoop selects 266 of 360 actions correctly (73.89%, 95% interval 69.4–78.6%) and reaches 70.68% expression macro-F1. It identifies the expression in all seven desktop recordings. Across eleven external systems, accuracy ranges from 41.94% for R1-Omni to 57.22% for Qwen2.5-Omni-3B. The difference from the full system spans 16.67–31.95 points using rounded scores. R1-Omni triggers on 39 of 40 noise windows. Standalone H3 achieves 70.28% accuracy and 67.68% macro-F1 with an uncertainty rule for clarification. It misses all 20 interruption requests.</p>
+<p>The aggregate advantage depends on the mix of actions. MundiLoop handles all 40 interruption and clarification turns, while H3 handles 12. Subtracting those successes from the overall counts leaves 226 of 320 for MundiLoop (70.63%) and 241 of 320 for H3 (75.31%). The controller gains 28 correct interventions and loses 15 correct actions elsewhere. A deployment with fewer requests to interrupt or clarify could reverse the overall ranking.</p>
+<figure><img src="figures/fig7_arbitration_benchmark.png" alt="Figure 7" /><figcaption><strong>Figure 7.</strong> Turn-level evaluation. Points and whiskers show percentages and 95% intervals from 2,000 turn bootstrap samples. VL and Omni denote Qwen2.5 variants. Late fusion averages emotion2vec+ large and EmotiEffLib-B0. H3 includes the standalone clarification rule.</figcaption></figure>
+<table><caption><strong>Table 2.</strong> Arbitration ablation (ML-4), in percent. B denotes the second-stage rule. Sigh and flip measure sadness and anger on soft sighs. Calm and noise count false triggers. Stop and ask denote interruption and clarification recall.</caption>
+
+<thead>
+<tr>
+<th style="text-align: left;">Configuration</th>
+<th style="text-align: right;">Action</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Sigh</th>
+<th style="text-align: right;">Flip</th>
+<th style="text-align: right;">Calm</th>
+<th style="text-align: right;">Noise</th>
+<th style="text-align: right;">Stop</th>
+<th style="text-align: right;">Ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Full system</td>
+<td style="text-align: right;">73.89</td>
+<td style="text-align: right;">70.68</td>
+<td style="text-align: right;">71.7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">18.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">No RMS or B</td>
+<td style="text-align: right;">73.61</td>
+<td style="text-align: right;">69.95</td>
+<td style="text-align: right;">66.7</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">18.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">No H3 prior</td>
+<td style="text-align: right;">56.11</td>
+<td style="text-align: right;">30.10</td>
+<td style="text-align: right;">18.3</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">11.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">No speech cues or B</td>
+<td style="text-align: right;">71.11</td>
+<td style="text-align: right;">64.65</td>
+<td style="text-align: right;">65.0</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">7.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">50.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">No B</td>
+<td style="text-align: right;">73.61</td>
+<td style="text-align: right;">70.40</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">18.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">No guards</td>
+<td style="text-align: right;">70.83</td>
+<td style="text-align: right;">70.68</td>
+<td style="text-align: right;">71.7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">H3 labels only</td>
+<td style="text-align: right;">71.39</td>
+<td style="text-align: right;">67.68</td>
+<td style="text-align: right;">65.0</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+<p>Removing the H3 prior costs 17.78 action points. Removing the guards costs 3.06 points and reduces interruption and clarification recall to 0% and 10%. The full system never triggers on synthetic servo noise, yet it triggers on 18 of 100 calm turns. Label-only H3 omits the standalone clarification rule.</p>
+<p>Two ablations also disable the second stage. Relative to the full system, removing speech cues and that stage costs 2.78 action points. Removing raw RMS and that stage reduces sigh recall from 71.7% to 66.7% and changes two sighs to anger. With the second stage held off, the incremental RMS effect is 3.3 recall points and one fewer anger error.</p>
+<h3 id="action-representations-across-six-reasoning-backbones">6.5 Action representations across six reasoning backbones</h3>
+<p>We cross 14 contextual turns with five viewing poses, three representations and six backbones (ML-2). Yaw ranges from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.82</mn></mrow><annotation encoding="application/x-tex">-0.82</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.15</mn><annotation encoding="application/x-tex">1.15</annotation></semantics></math> rad and pitch from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.52</mn></mrow><annotation encoding="application/x-tex">-0.52</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.12</mn><annotation encoding="application/x-tex">0.12</annotation></semantics></math> rad. V3 and R1 denote DeepSeek variants, Omni and VL denote the 7B Qwen2.5 models, and 14B and 8B denote Qwen3. Direct planning predicts six joint angles per keyframe. Prompts specify the output coordinates and include representation-specific guidance. The two semantic conditions reuse each generated beat sequence across poses. One uses a fixed base reference. The other uses the wrist anchor, appends a gaze return and checks the trajectory.</p>
+<table><caption><strong>Table 3.</strong> Action representations. Each row covers 70 episodes. Valid, pass, separability (Sep.) and context (Ctx.) are percentages. Mean and P95 are terminal optical-axis errors in degrees. Time is median planning latency in milliseconds.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Map</th>
+<th style="text-align: right;">Valid</th>
+<th style="text-align: right;">Pass</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">P95</th>
+<th style="text-align: right;">Sep.</th>
+<th style="text-align: right;">Ctx.</th>
+<th style="text-align: right;">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">V3</td>
+<td style="text-align: right;">Joint</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">97.1</td>
+<td style="text-align: right;">17.87</td>
+<td style="text-align: right;">57.93</td>
+<td style="text-align: right;">24.3</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">1,076.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">V3</td>
+<td style="text-align: right;">Base</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">35.90</td>
+<td style="text-align: right;">64.45</td>
+<td style="text-align: right;">67.1</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">981.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">V3</td>
+<td style="text-align: right;">Gaze</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">981.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">R1</td>
+<td style="text-align: right;">Joint</td>
+<td style="text-align: right;">14.3</td>
+<td style="text-align: right;">14.3</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">15.7</td>
+<td style="text-align: right;">71.4</td>
+<td style="text-align: right;">19,665.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">R1</td>
+<td style="text-align: right;">Base</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">35.90</td>
+<td style="text-align: right;">64.45</td>
+<td style="text-align: right;">65.7</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">2,486.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">R1</td>
+<td style="text-align: right;">Gaze</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">2,486.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Omni</td>
+<td style="text-align: right;">Joint</td>
+<td style="text-align: right;">85.7</td>
+<td style="text-align: right;">80.0</td>
+<td style="text-align: right;">34.46</td>
+<td style="text-align: right;">66.30</td>
+<td style="text-align: right;">21.4</td>
+<td style="text-align: right;">91.4</td>
+<td style="text-align: right;">12,314.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Omni</td>
+<td style="text-align: right;">Base</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">35.90</td>
+<td style="text-align: right;">64.45</td>
+<td style="text-align: right;">55.7</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">4,850.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Omni</td>
+<td style="text-align: right;">Gaze</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">78.6</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">4,850.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">VL</td>
+<td style="text-align: right;">Joint</td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">37.40</td>
+<td style="text-align: right;">66.30</td>
+<td style="text-align: right;">25.7</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">7,534.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">VL</td>
+<td style="text-align: right;">Base</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">35.90</td>
+<td style="text-align: right;">64.45</td>
+<td style="text-align: right;">54.3</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">3,969.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">VL</td>
+<td style="text-align: right;">Gaze</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">3,969.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">14B</td>
+<td style="text-align: right;">Joint</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">47.1</td>
+<td style="text-align: right;">51.07</td>
+<td style="text-align: right;">120.24</td>
+<td style="text-align: right;">47.1</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">9,497.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">14B</td>
+<td style="text-align: right;">Base</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">35.90</td>
+<td style="text-align: right;">64.45</td>
+<td style="text-align: right;">65.7</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">5,682.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">14B</td>
+<td style="text-align: right;">Gaze</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">5,682.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">8B</td>
+<td style="text-align: right;">Joint</td>
+<td style="text-align: right;">91.4</td>
+<td style="text-align: right;">77.1</td>
+<td style="text-align: right;">38.40</td>
+<td style="text-align: right;">77.55</td>
+<td style="text-align: right;">27.1</td>
+<td style="text-align: right;">84.3</td>
+<td style="text-align: right;">9,005.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">8B</td>
+<td style="text-align: right;">Base</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">35.90</td>
+<td style="text-align: right;">64.45</td>
+<td style="text-align: right;">52.9</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">6,070.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">8B</td>
+<td style="text-align: right;">Gaze</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">6,070.3</td>
+</tr>
+</tbody>
+</table>
+<p>The checks cover the workspace, joint limits and a five-degree EEPROM margin. Context scoring requires the correct class and, for anger, a posture appropriate to the target of the complaint. Pre- and post-check rates coincide for these episodes. Direct Qwen3-14B reaches 0.663 m and descends to 1.5 mm above the base plane. Its mean gaze error is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>51.07</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">51.07^\circ</annotation></semantics></math>. The fixed base passes every trajectory check but retains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>35.90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">35.90^\circ</annotation></semantics></math> mean error. The anchored return restores the modeled optical axis by construction.</p>
+<p>For R1, 60 of 70 direct requests (85.7%) exhausted 4,096 tokens without a usable reply. Invalid plans hold gaze, which explains the misleading zero aggregate gaze error. Median latency falls by a factor of 7.9 with semantic output. A nearest-centroid classifier trained on joint means and ranges relative to gaze predicts the expression at a held-out pose. Its accuracy spans 15.7–47.1% for direct plans and 78.6–100% for anchored plans.</p>
+<h3 id="dual-speed-scheduling-and-voice-preemption">6.6 Dual-speed scheduling and voice preemption</h3>
+<p>The scheduling replay (ML-3) uses 150 trials per policy and backbone at 100 Hz. It pairs archived planning latencies with simulated audiovisual delays centered on the measured 663.44 ms mean. Median onset is 0.666 s for asynchronous overwrite, reflex alone and dual-speed audiovisual dispatch. The glance policy assigns 0.042 s for two audio periods and one control tick. Blocking waits for both perception and planning.</p>
+<figure><img src="figures/fig8_paradigm_and_scheduling.png" alt="Figure 8" /><figcaption><strong>Figure 8.</strong> Kinematic and timing comparisons. Joint, base and gaze denote the three action representations. The R1 joint estimate includes fallback holds. Glance onset is fixed by the schedule. Peak jerk uses a logarithmic axis. Each preemption point pairs a thread response with displacement computed from commanded poses.</figcaption></figure>
+<table><caption><strong>Table 4.</strong> Scheduling by backbone. Blocking gives median time to first motion (s). Gap gives P95 wait between acts (s) for dual-speed control. Step and jerk are the maximum velocity jump (rad/s) and P95 peak jerk (rad/s<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>3</mn></msup><annotation encoding="application/x-tex">^3</annotation></semantics></math>) for overwrite. Context is the planner score in percent.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Blocking</th>
+<th style="text-align: right;">Gap</th>
+<th style="text-align: right;">Step</th>
+<th style="text-align: right;">Jerk</th>
+<th style="text-align: right;">Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">V3</td>
+<td style="text-align: right;">1.632</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.9626</td>
+<td style="text-align: right;">9,556.7</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">R1</td>
+<td style="text-align: right;">3.159</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.0092</td>
+<td style="text-align: right;">6,261.4</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Omni</td>
+<td style="text-align: right;">5.704</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.0373</td>
+<td style="text-align: right;">9,291.3</td>
+<td style="text-align: right;">92.86</td>
+</tr>
+<tr>
+<td style="text-align: left;">VL</td>
+<td style="text-align: right;">4.596</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.0375</td>
+<td style="text-align: right;">10,240.7</td>
+<td style="text-align: right;">92.86</td>
+</tr>
+<tr>
+<td style="text-align: left;">14B</td>
+<td style="text-align: right;">6.289</td>
+<td style="text-align: right;">0.401</td>
+<td style="text-align: right;">0.9681</td>
+<td style="text-align: right;">9,317.2</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">8B</td>
+<td style="text-align: right;">6.596</td>
+<td style="text-align: right;">2.196</td>
+<td style="text-align: right;">0.9541</td>
+<td style="text-align: right;">8,063.9</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+</tbody>
+</table>
+<p>Both dual-speed policies preserve a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>C</mi><mn>1</mn></msup><annotation encoding="application/x-tex">C^1</annotation></semantics></math> join. The maximum discrete step is 0.0052 rad/s and P95 peak jerk is 150.2 rad/s<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>3</mn></msup><annotation encoding="application/x-tex">^3</annotation></semantics></math>, a 42- to 68-fold reduction from overwrite. Planning policies inherit the 92.86–100% context scores from ML-2. Reflex alone matches 9 of 14 contexts (64.3%).</p>
+<p>In a separate test, a live controller thread ran with motor output disabled. We injected a voice event at five delays per gesture across six gestures. All 30 calls to <code>preempt_hover()</code> returned a reaction time below 50 ms. The mean was 5.384 ms, the median 5.385 ms, P95 9.333 ms and maximum 9.527 ms. From injection to rest, the largest joint displacement averaged 0.0092 rad. End-frame displacement averaged 3.50 mm with P95 13.61 mm. All 30 commanded braking paths passed the workspace and five-degree URDF margin checks.</p>
 <h2 id="discussion-and-limitations">7. Discussion and Limitations</h2>
 <p>The audiovisual request median of 650.55 ms already exceeds the 0.6 s response objective in the architecture diagram. The opening overlaps deliberation after the perception reply. The diagram's 30 Hz denotes camera acquisition. The sub-35 ms voice objective and actual command cadence require synchronized microphone, scheduler, and encoder timestamps. Two audio periods alone span 32 ms.</p>
 <p>The inverse is local to unsaturated poses at a fixed anchor. Motion replay covers authored continuations and sampled points. The controller defaults to 0.38 rad/s, enforces a 0.80 rad/s request ceiling, and allows expressive tempos above the configured 0.45 rad/s normal setting. A <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>C</mi><mn>1</mn></msup><annotation encoding="application/x-tex">C^1</annotation></semantics></math> join constrains velocity, while interruption can change acceleration abruptly. The configured 140 ms hover and 0.45 m separation differ from the duration rule and the demo's 0.38 m proximity default. The demo skips depth older than 350 ms. Cradle recovery permits boundary exceptions and a direct fallback. These paths merit instrumented tests before extending reach or adding contact.</p>
+<p>The desktop sample contains one example per class. Synthetic noise, supplied transcripts and explicit motion flags constrain the interpretation of the arbitration results. On ambiguous multi-face turns the scoring code can substitute the reference emotion when the prior lacks a prediction. The action is fixed to clarification in this branch. Emotion F1 may therefore be optimistic. A larger study should score recorded interruptions from microphone onset through measured motor deceleration.</p>
 <p>The resolver can reconsider a rejected service result. Multi-party interaction requires speaker attribution and an explicit abstention policy at dispatch. Observer studies should test which gestures remain distinguishable across seating positions. Coordinated speech and object-assisted interaction add further timing and payload constraints.</p>
 <h2 id="conclusion">8. Conclusion</h2>
-<p>A gaze-relative interface allows an authored opening and a generated continuation to share a motion controller. The separation also exposes where latency enters the loop. Faster planning can reduce gaps between acts, while faster perception is needed to advance the first motion. The replay establishes a reproducible reference for evaluating both changes against the same geometric constraints.</p>
+<p>A gaze-relative interface allows an authored opening and a generated continuation to share a motion controller. The separation also exposes where latency enters the loop. Faster planning can reduce gaps between acts, while faster perception is needed to advance the first motion. The six-backbone comparison shows that a fixed base can satisfy geometric constraints while still directing the camera away from the speaker.</p>
 <h2 id="references">References</h2>
 <p><span id="ref-1"></span>[1] Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, et al. OpenVLA: An open-source vision-language-action model. <em>arXiv preprint arXiv:2406.09246</em>, 2024.</p>
 <p><span id="ref-2"></span>[2] Grid Robotics. Envisioning agentic robotics: A new era of robotic systems. <em>arXiv preprint arXiv:2611.18359v1</em>, 2026.</p>
@@ -202,7 +596,19 @@ T_0=\max\left(0.18,\frac{\pi\|\Delta q\|_\infty}{2v}\right),\quad
 <p><span id="ref-5"></span>[5] Guy Hoffman and Wendy Ju. Designing robots with movement in mind. <em>Journal of Human-Robot Interaction</em>, 3(1):91–122, 2014.</p>
 <p><span id="ref-6"></span>[6] François Chaumette and Seth Hutchinson. Visual servo control. Part I: Basic approaches. <em>IEEE Robotics and Automation Magazine</em>, 13(4):82–90, 2006.</p>
 <p><span id="ref-7"></span>[7] Mohammed Alshiekh, Roderick Bloem, Rüdiger Ehlers, Bettina Könighofer, Scott Niekum, and Ufuk Topcu. Safe reinforcement learning via shielding. In <em>AAAI Conference on Artificial Intelligence</em>, 2018.</p>
-<p><span id="ref-8"></span>[8] Mundiscope Research. MundiSense v1: Selective audiovisual emotion recognition in Chinese dialogue. Technical report, Mundiscope Research, 2026.</p>
+<p><span id="ref-8"></span>[8] Allen Z. Ren, Anushri Dixit, et al. Robots that ask for help: Uncertainty alignment for large language model planners. In <em>Conference on Robot Learning</em>, 2023.</p>
 <p><span id="ref-9"></span>[9] Keyu An, Qian Chen, Chong Deng, et al. FunAudioLLM: Voice understanding and generation foundation models for natural interaction between humans and LLMs. <em>arXiv preprint arXiv:2407.04051</em>, 2024.</p>
-<p><span id="ref-10"></span>[10] Kevin M. Lynch and Frank C. Park. <em>Modern Robotics: Mechanics, Planning, and Control</em>. Cambridge University Press, 2017.</p>
+<p><span id="ref-10"></span>[10] Ziyang Ma, Zhisheng Zheng, Jiaxin Ye, et al. emotion2vec: Self-supervised pre-training for speech emotion representation. <em>arXiv preprint arXiv:2312.15185</em>, 2023.</p>
+<p><span id="ref-11"></span>[11] Andrey Savchenko and Egor Churaev. EmotiEffLib: Towards efficient multimodal emotion analysis. In <em>ACM Multimedia</em>, 2026.</p>
+<p><span id="ref-12"></span>[12] Di Chang, Yufeng Yin, Zongjian Li, Minh Tran, and Mohammad Soleymani. LibreFace: An open-source toolkit for deep facial expression analysis. In <em>IEEE/CVF Winter Conference on Applications of Computer Vision</em>, 2024.</p>
+<p><span id="ref-13"></span>[13] Shuai Bai, Keqin Chen, Xuejing Liu, et al. Qwen2.5-VL technical report. <em>arXiv preprint arXiv:2502.13923</em>, 2025.</p>
+<p><span id="ref-14"></span>[14] Jin Xu, Zhifang Guo, Jinzheng He, et al. Qwen2.5-Omni technical report. <em>arXiv preprint arXiv:2503.20215</em>, 2025.</p>
+<p><span id="ref-15"></span>[15] Jiaxing Zhao, Xihan Wei, and Liefeng Bo. R1-Omni: Explainable omni-multimodal emotion recognition with reinforcement learning. <em>arXiv preprint arXiv:2503.05379</em>, 2025.</p>
+<p><span id="ref-16"></span>[16] Jiaxing Zhao, Qize Yang, Yixing Peng, et al. HumanOmni: A large vision-speech language model for human-centric video understanding. <em>arXiv preprint arXiv:2501.15111</em>, 2025.</p>
+<p><span id="ref-17"></span>[17] OpenBMB. MiniCPM-o 2.6. Hugging Face model card, openbmb/MiniCPM-o-2_6, 2025.</p>
+<p><span id="ref-18"></span>[18] DeepSeek-AI. DeepSeek-V3 technical report. <em>arXiv preprint arXiv:2412.19437</em>, 2024.</p>
+<p><span id="ref-19"></span>[19] DeepSeek-AI. DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. <em>arXiv preprint arXiv:2501.12948</em>, 2025.</p>
+<p><span id="ref-20"></span>[20] An Yang, Anfeng Li, Baosong Yang, et al. Qwen3 technical report. <em>arXiv preprint arXiv:2505.09388</em>, 2025.</p>
+<p><span id="ref-21"></span>[21] Mundiscope Research. MundiSense v1: Selective audiovisual emotion recognition in Chinese dialogue. Technical report, Mundiscope Research, 2026.</p>
+<p><span id="ref-22"></span>[22] Kevin M. Lynch and Frank C. Park. <em>Modern Robotics: Mechanics, Planning, and Control</em>. Cambridge University Press, 2017.</p>
 </article></body></html>

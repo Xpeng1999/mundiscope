@@ -24,3 +24,5 @@ td,th{padding:.25em .45em}
 code{font-size:.84em}
 @media(max-width:660px){body{font-size:16px}article{padding:0 .85em}.abstract{margin:1em .2em}table{font-size:.8em}td,th{padding:.2em}h1{font-size:1.52em}.display{font-size:.84em}}
 @media print{article{margin:auto;font-size:11pt}table,figure,.display{break-inside:avoid}header a{display:none}h2,h3{break-after:avoid}}
+
+@media(max-width:850px){table{display:block;overflow-x:auto;white-space:nowrap}caption{white-space:normal;max-width:85vw}header{font-size:.73em}}

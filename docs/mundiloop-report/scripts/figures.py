@@ -178,3 +178,63 @@ out['counterfactual_scores']={k:dict(order=list(labels),scores=v.tolist()) for k
 out['hover']={'steps':len(stop),'event_s':float((250+np.argmax(abs(v[250:cut,5]))+1)/hz)}
 (D/'replay.json').write_text(json.dumps(out,indent=2)+'\n')
 
+
+# Archived model comparisons. All drawings below are vector artists.
+def archive(name):
+ return json.loads((D.parents[2]/'benchmark_suite_v1/results'/(name+'.json')).read_text())
+turns=archive('ml1_turn_arbitration')
+ablate=archive('ml4_system_ablation')
+models=['SenseVoiceSmall','emotion2vec+ L','EmotiEffLib-B0','LibreFace','Late fusion','VL-7B','Omni-3B','Omni-7B','R1-Omni','HumanOmni','MiniCPM-o','H3','MundiLoop']
+items=sorted(zip(models,turns.values()),key=lambda t:-t[1]['overall_action_acc'])
+fig(4.32)
+for j,(col,name) in enumerate([('overall_action_acc','(a)   Action accuracy'),('overall_macro_f1','(b)   Expression recognition')]):
+ panel(.004 if j==0 else .617,.955,name)
+ a=axis(.222 if not j else .62,.123,.307,.76)
+ a.set(ylim=(12.6,-.6),yticks=range(13),yticklabels=[t[0] for t in items] if not j else [],xlim=(32,83) if not j else (18,83),xticks=[40,60,80] if not j else [20,40,60,80],xlabel=['Accuracy (%)','Macro-F1 (%)'][j])
+ a.grid(axis='x',c='#dddddd',lw=.55)
+ for i,(key,rec) in enumerate(items):
+  v=rec[col]*100;lo,hi=np.array(rec[col+'_ci95'])*100
+  c=[blue,teal,gray][min(i,2)]
+  a.errorbar(v,i,xerr=[[v-lo],[hi-v]],c=c,fmt=['D','s','o'][min(i,2)],ms=4,capsize=2,lw=1.1)
+  a.text(1.01,i,f'{v:.2f}',ha='left',va='center',transform=a.get_yaxis_transform(),fontsize=8,color=ink)
+save('fig7_arbitration_benchmark')
+
+runs=archive('ml2_summary_all')
+sched=archive('ml3_scheduling_and_preemption')
+names=['DeepSeek_V3','DeepSeek_R1','Qwen25_Omni_7B','Qwen25_VL_7B','Qwen3_14B','Qwen3_8B']
+codes=['V3','R1','Omni','VL','14B','8B']
+fig(4.05)
+panel(.002,.954,'(a)   Terminal gaze error')
+panel(.514,.954,'(b)   First motion')
+a=axis(.094,.583,.361,.297)
+b=axis(.612,.583,.364,.297)
+for ax in [a,b]:
+ ax.set(yticks=range(6),yticklabels=codes,ylim=(5.55,-.55))
+ ax.grid(axis='x',c='#dddddd',lw=.5)
+for j,(variant,col,sym,title) in enumerate([('direct_joint',red,'o','Joint'),('base_unanchored',gray,'s','Base'),('mundiloop_rua',blue,'D','Gaze')]):
+ points=[next(r['gaze_error_mean_deg'] for r in runs if r['backbone']==m and r['paradigm']==variant) for m in names]
+ a.plot(points,np.arange(6)+(j-1)*.2,marker=sym,ls='none',color=col,ms=4,label=title)
+a.set(xlim=(-3,57),xticks=[0,15,30,45],xlabel='Mean error (°)')
+a.legend(loc='lower center',bbox_to_anchor=(.5,.99),ncol=3,handlelength=.7,columnspacing=.7,handletextpad=.3,borderaxespad=0,fontsize=8)
+times=[next(r['ttfm_p50_s'] for r in sched['scheduling_comparison'] if r['backbone']==m and r['scheduler']=='Sequential_Blocking') for m in names]
+for i,val in enumerate(times):
+ b.plot([.666,val],[i,i],c=gray,lw=1)
+for vals,c,m,s in [(times,red,'o','Blocking'),([.666]*6,blue,'D','AV'),([.042]*6,teal,'s','Glance')]:
+ b.plot(vals,range(6),marker=m,ls='none',color=c,ms=4,label=s)
+b.set(xlim=(-.28,7),xlabel='Median onset (s)',xticks=[0,2,4,6])
+b.legend(loc='lower center',bbox_to_anchor=(.5,.99),ncol=3,handlelength=.7,columnspacing=.7,handletextpad=.3,borderaxespad=0,fontsize=8)
+panel(.002,.404,'(c)   Peak jerk at 100 Hz')
+panel(.514,.404,'(d)   Thread preemption')
+a=axis(.095,.139,.36,.217)
+for key,marker,col,title in [('Naive_Async_Overwrite','o',red,'Overwrite'),('MundiLoop_DualSpeed_AV','D',blue,'Dual')]:
+ v=[next(r['peak_jerk_p95_rad_s3'] for r in sched['scheduling_comparison'] if r['backbone']==m and r['scheduler']==key) for m in names]
+ a.plot(range(6),v,ls='none',marker=marker,ms=4,c=col,label=title)
+a.set(yscale='log',yticks=[100,1000,10000],ylim=(90,17000),ylabel='P95 (rad/s³)',xticks=range(6),xticklabels=codes,xlim=(-.4,5.4))
+a.tick_params(axis='x',labelsize=7.9)
+a.legend(loc='center',ncol=2,handlelength=.7,columnspacing=.75,handletextpad=.35)
+b=axis(.612,.139,.364,.217)
+pts=sched['live_100hz_preemption']['trials']
+b.scatter([r['reaction_latency_ms'] for r in pts],[r['cartesian_slip_mm'] for r in pts],s=14,facecolor='white',edgecolor=blue,lw=1)
+b.set(xlim=(0,10),ylim=(-.5,16),yticks=[0,5,10,15],xlabel='Reaction time (ms)',ylabel='Slip (mm)')
+save('fig8_paradigm_and_scheduling')
+

@@ -11,7 +11,8 @@ manifest = root/'source_manifest.json'
 inputs = json.loads((root/'scripts/inputs.json').read_text())
 approved = inputs['approved_assets']
 loop = bool(approved)
-nfig, ntbl, neq, pages = (6,1,6,10) if loop else (5,3,4,8)
+nfig, ntbl, neq, pages = (8,4,6,14) if loop else (6,5,4,11)
+nrefs=22 if loop else 17
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def check(p):
@@ -25,7 +26,7 @@ if loop:
     assert len(approved)==9
     replay=json.loads((root/'replay.json').read_text())
     assert replay['samples']*6==54168 and round(replay['eeprom_margin'],2)==18.14
-    service=json.loads((root.parents[1]/'remote_perception/benchmark_50_report.json').read_text())
+    service=json.loads((projects/'mundiloop_v1/remote_perception/benchmark_50_report.json').read_text())
     assert service['total_requests']==service['valid_json_responses']==50
 else:
     clip=json.loads((root/'evidence/E04.json').read_text())['data']
@@ -33,6 +34,21 @@ else:
     assert round(clip['op_n']['new_macro_f1'],4)==.6451
     vad=json.loads((root/'evidence/E05.json').read_text())['data']
     assert [x['n'] for x in list(vad['groups'].values())[1:]]==[1270,297,235,127]
+def benchmark(name):
+    return json.loads((projects/'benchmark_suite_v1/results'/(name+'.json')).read_text())
+if loop:
+    a=benchmark('ml1_turn_arbitration')
+    b=benchmark('ml4_system_ablation')
+    c=benchmark('ml2_summary_all')
+    s=benchmark('ml3_scheduling_and_preemption')
+    assert len(a)==13 and len(b)==7 and a['mundiloop_v1_full']['overall_action_acc']==.7389
+    assert all(x['n_turns']==360 for x in [*a.values(),*b.values()])
+    assert len(c)==18 and sum(x['n_episodes'] for x in c)==1260
+    assert len(s['scheduling_comparison'])==30 and s['live_100hz_preemption']['n_live_preemptions']==30
+else:
+    a=benchmark('ms_bench_metrics')
+    assert a['multiface_count_sims']==257 and a['sims_test']['mundisense_h3_selective']['n_accepted']==645
+    assert a['et_test']['ablation_5_h3_r90_multiface']['macro_f1_accepted']==.6935
 figs=root/'figures'
 assert len(list(figs.iterdir()))==3*nfig
 for i in range(1,nfig+1):
@@ -54,11 +70,11 @@ tex=(root/'latex/main.tex').read_text()
 assert html.count('<figure>')==md.count('![Figure ')==tex.count(r'\includegraphics')==nfig
 assert html.count('<table>')==md.count('**Table ')==tex.count(r'\toprule')==ntbl
 assert html.count('class="eqno"')==md.count(r'\tag{')==tex.count(r'\begin{equation}')==neq
-assert html.count('id="ref-')==10
-for i in range(1,11):
+assert html.count('id="ref-')==nrefs
+for i in range(1,nrefs+1):
     assert f'href="#ref-{i}"' in html and f'(#ref-{i})' in md
 for key in re.findall(r'(?:href|src)="([^"]+)"',html):
-    assert ('id="'+key[1:]+'"' in html if key.startswith('#') else (root/key).is_file()), key
+    assert ('id="'+key[1:]+'"' in html if key.startswith('#') else ((root/key).is_dir() if key=='../' else (root/key).is_file())), key
 pdf,=root.glob('*.pdf')
 with fitz.open(pdf) as f:
     assert len(f)==pages and all(x in f[0].get_text() for x in ['Introduction','Abstract','Preprint'])

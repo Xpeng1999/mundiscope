@@ -10,3 +10,5 @@ Run these commands from the report directory in the original project tree. Use P
 The audit checks document structure, embedded raster counts, input assets, local links, selected numerical invariants, text hygiene and file hashes. Asset review also requires visual inspection.
 
 The calibration, isolated-clip and stream evaluations use separate protocols. Figure 3 shows the development risk curve separately from the two ET-test operating points. Figure 5 distinguishes queue lag from time to the last overlapping result. The evidence directory contains archived records with local machine paths removed. The original copies remain in the dated backup.
+
+The benchmark figures read the archived aggregate JSON files in benchmark_suite_v1/results. The input list also records the scoring code. No new model requests or device connections are needed. Review table values against these records before updating a manifest.

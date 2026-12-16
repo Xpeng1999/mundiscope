@@ -33,7 +33,21 @@
     "mundiloop_v1/remote_perception/scripts/benchmark_50.py",
     "papers/2609.29389v1.pdf",
     "papers/2611.18359v1.pdf",
-    "papers/2612.06021v1.pdf"
+    "papers/2612.06021v1.pdf",
+    "benchmark_suite_v1/results/ml1_turn_arbitration.json",
+    "benchmark_suite_v1/results/ml4_system_ablation.json",
+    "benchmark_suite_v1/results/ml2_summary_all.json",
+    "benchmark_suite_v1/results/ml3_scheduling_and_preemption.json",
+    "benchmark_suite_v1/remote/run_ml1_ml4_benchmark.py",
+    "benchmark_suite_v1/scripts/ml2_cross_backbone_and_paradigms.py",
+    "benchmark_suite_v1/scripts/ml3_dual_speed_and_preemption.py",
+    "benchmark_suite_v1/results/ml2_raw_DeepSeek_R1.json",
+    "benchmark_suite_v1/results/ml2_episodes_DeepSeek_R1.json",
+    "benchmark_suite_v1/results/ml2_episodes_DeepSeek_V3.json",
+    "benchmark_suite_v1/results/ml2_episodes_Qwen25_Omni_7B.json",
+    "benchmark_suite_v1/results/ml2_episodes_Qwen25_VL_7B.json",
+    "benchmark_suite_v1/results/ml2_episodes_Qwen3_14B.json",
+    "benchmark_suite_v1/results/ml2_episodes_Qwen3_8B.json"
   ],
   "approved_assets": {
     "assets/mundiloop_real_frames/robot_01_neutral.jpg": "8d0a4a7f3828abc31628afa4935be55a39eaddf9a8cda12e6b86fda1197e8eb0",

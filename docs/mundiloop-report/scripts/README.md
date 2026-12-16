@@ -10,3 +10,5 @@ Run these commands from the report directory in the original project tree. Use P
 The audit checks document structure, embedded raster counts, input assets, local links, selected numerical invariants, text hygiene and file hashes. Asset review also requires visual inspection.
 
 The numerical replay keeps the planner disabled. The three resolver probes use a fixed archived audiovisual prior and controlled transcript, tag and level inputs. The pose photographs are contextual illustrations. The roll and pitch traces are normalized numerical trajectories. The original architecture PNG and SVG remain byte-identical to the approved files. Only the seven listed robot photographs are used in the repertoire figure.
+
+The benchmark figures read the archived aggregate JSON files in benchmark_suite_v1/results. The input list also records the scoring code. No new model requests or device connections are needed. Review table values against these records before updating a manifest.

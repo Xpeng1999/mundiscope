@@ -110,3 +110,50 @@ b.legend([Line2D([],[],c=c,marker=m,ls='') for c,m in [(blue,'o'),(red,'D')]],['
 save('fig5_transfer')
 print(np.round(rows,4))
 
+
+# Figure 6. External evaluation on fixed test sets.
+bench=load(D.parents[2]/'benchmark_suite_v1/results/ms_bench_metrics.json')
+et=bench['et_test']
+sim=bench['sims_test']
+ext=[k for k in et if not k.startswith(('ablation','mundisense')) and ('rawclip' not in k or '_av_' in k)]
+tiers=[k for k in et if k.startswith('ablation')]
+assert len(ext)==12 and len(tiers)==6
+opA,opN,strict,gate=tiers[2:]
+human='human_omni_7b'
+late='ots_e2v_emotiefflib_fusion'
+e2v='emotion2vec_plus_large'
+fig(4.43)
+panel(.004,.964,'(a)   Accuracy and neutral errors')
+panel(.52,.964,'(b)   Hard-3 recognition')
+a=axis(.103,.619,.35,.281)
+pairs=sorted((100*et[k]['neutral_fpr_accepted'],100*et[k]['wa']) for k in ext+tiers[2:])
+u,v=np.array(pairs).T
+a.step([*u,72],[*np.maximum.accumulate(v),max(v)],where='post',ls=':',c=gray,lw=1)
+for group,c,m in [(ext,gray,'o'),(tiers[2:],blue,'D')]:
+ for k in group:
+  x,y=100*et[k]['neutral_fpr_accepted'],100*et[k]['wa']
+  a.plot(x,y,marker=m,c=c,ms=4)
+a.text(29,66,'H3 settings',color=blue)
+a.text(28,59,'HumanOmni',size=8)
+a.set(xticks=[0,20,40,60],xlim=(-1,73),ylim=(30,78),yticks=[30,45,60,75],xlabel='Neutral FP (%)',ylabel='Accuracy (%)')
+keys=[opA,gate,human,'r1_omni_0_5b',late,e2v]
+b=axis(.727,.619,.25,.281)
+b.barh(range(6),[100*et[k]['hard3_f1'] for k in keys],height=.63,color=[blue,blue,gray,gray,gray,gray])
+b.set(yticks=range(6),yticklabels=['H3 OP-A','H3 R90','HumanOmni','R1-Omni','Late fusion','emotion2vec+'],xlabel='Macro-F1 (%)',xlim=(0,55),xticks=[0,25,50])
+b.invert_yaxis()
+panel(.004,.459,'(c)   Selective risk')
+panel(.52,.459,'(d)   Valence transfer')
+c=axis(.103,.12,.35,.28)
+for k,title,col,ls in [(late,'Late fusion',red,':'),(human,'HumanOmni',teal,'--'),(opN,'H3 OP-N',blue,'-')]:
+ curve=et[k]['rc_curve']
+ c.plot([100*t['coverage'] for t in curve],[100*t['risk'] for t in curve],ls,c=col,label=title)
+c.set(xlim=(0,100),ylim=(0,59),yticks=[0,20,40],xlabel='Coverage (%)',ylabel='Error (%)')
+c.legend(loc='upper left',fontsize=7.8,borderaxespad=.1,handlelength=1.35,handletextpad=.4,labelspacing=.22)
+a=axis(.727,.12,.25,.28)
+for i,k in enumerate(['mundisense_h3_selective','mundisense_h3_all',human,'r1_omni_0_5b',late,e2v]):
+ x=sim[k];r=x['pearson_accepted']
+ lo,hi=x['pearson_ci95_video']
+ a.errorbar(r,i,xerr=[[r-lo],[hi-r]] if i else None,fmt='D' if i<2 else 'o',c=blue if i<2 else gray,capsize=2,ms=4)
+a.set(yticks=range(6),yticklabels=['H3 selective','H3 available','HumanOmni','R1-Omni','Late fusion','emotion2vec+'],xlabel='Pearson r',xticks=[.5,.65,.8],xlim=(.42,.86),ylim=(5.5,-.5))
+save('fig6_external_baselines')
+

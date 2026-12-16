@@ -24,12 +24,14 @@ td,th{padding:.25em .45em}
 code{font-size:.84em}
 @media(max-width:660px){body{font-size:16px}article{padding:0 .85em}.abstract{margin:1em .2em}table{font-size:.8em}td,th{padding:.2em}h1{font-size:1.52em}.display{font-size:.84em}}
 @media print{article{margin:auto;font-size:11pt}table,figure,.display{break-inside:avoid}header a{display:none}h2,h3{break-after:avoid}}
+
+@media(max-width:850px){table{display:block;overflow-x:auto;white-space:nowrap}caption{white-space:normal;max-width:85vw}header{font-size:.73em}}
 </style></head>
-<body><article><header><a href="../" style="float:none;margin-right:.9em">← Mundiscope</a>Mundiscope Technical Report · Preprint<a href="MundiSense_v1_Technical_Report.pdf">Download PDF</a><a href="../mundiloop-report/technical_report.html" style="margin-right:1.1em">MundiLoop Report</a></header>
+<body><article><header><a href="../" style="float:none;margin-right:.9em">← Mundiscope</a>Mundiscope Technical Report · Preprint<a href="MundiSense_v1_Technical_Report.pdf">PDF</a></header>
 <h1 id="mundisense-v1-selective-audiovisual-emotion-recognition-in-chinese-dialogue">MundiSense v1: Selective Audiovisual Emotion Recognition in Chinese Dialogue</h1>
 <p><strong>Mundiscope Research</strong></p>
 <section class="abstract"><h2 id="abstract">Abstract</h2>
-<p>An audiovisual emotion recognizer deployed on continuous dialogue must select a modality route, decide when evidence supports a label, and determine which speech interval the label describes. We present MundiSense v1, a seven-class system for Chinese dialogue that combines an adapted multimodal language model with two temporal specialists. A log-linear decision layer fuses class probabilities and separates the neutral operating point from the confidence threshold for abstention. We examine these decisions through speaker-disjoint development, a held-out test of 1,929 EmotionTalk utterances, a cross-corpus sentiment test, and a continuous replay. With reference clips, the system obtains a macro-F1 of 0.6451. The selective operating point retains 88.49% of inputs and scores 0.6418 when rejections count as missed labels. On a dialogue-timed stream, replacing reference boundaries with voice activity detection reduces macro-F1 from 0.6487 to 0.6240. Sadness exhibits the largest class-specific decline. A fixed valence projection achieves a Pearson correlation of 0.7923 on 976 available CH-SIMS v2 clips. During a three-hour stress replay, the 95th percentile of input lag is 1.00 s, whereas utterance completion reaches 11.02 s at the same percentile. These results distinguish the effects of evidence selection, speech segmentation, and scheduling on the reliability of a turn-level prediction.</p>
+<p>An audiovisual emotion recognizer must determine which signals to combine, when to withhold a prediction, and which speech interval a label describes. We present MundiSense v1, a seven-class system for Chinese dialogue that combines an adapted multimodal language model with temporal speech and face specialists. A log-linear decision layer separates the neutral operating point from the confidence threshold for abstention. We compare twelve external configurations on 1,929 EmotionTalk utterances from four unseen speakers and evaluate sentiment transfer on the 1,034-clip CH-SIMS v2 test set. At full coverage, the deployed neutral operating point achieves 64.51% macro-F1. The strongest external configuration reaches 44.43%. A five-tier ablation with frozen predictions shows that probability averaging improves recognition while increasing calibration error from 5.29% to 16.51%. Calibrated fusion reduces this error to 3.12%. Selective prediction retains 88.49% of turns and attains 69.35% macro-F1 on accepted turns. A fixed valence projection correlates with sentiment at 0.7923 across 976 available clips. In continuous dialogue, automatic segmentation reduces macro-F1 from 0.6487 to 0.6240. During a three-hour replay, the 95th percentile of input lag is 1.00 s, while completion takes 11.02 s at the same percentile. These results distinguish decision errors from delays introduced by segment boundaries.</p>
 </section><h2 id="introduction">1. Introduction</h2>
 <p>A brief negative response can occur between two neutral turns. A detector that merges the three intervals presents a classifier with a different task from the one defined by the annotation. A detector that splits the response can separate facial movement from the stressed syllable. Both errors persist even when the classifier processes every incoming frame on time.</p>
 <p>MundiSense treats the input interval and the decision to emit a label as explicit parts of audiovisual inference. A general multimodal model captures joint evidence from speech and face motion. Specialist encoders retain separate estimates for each signal. Their common output space permits a direct comparison between adding an expert, changing the neutral decision threshold, and withholding an uncertain response.</p>
@@ -37,20 +39,21 @@ code{font-size:.84em}
 <h3 id="summary-of-contributions">Summary of contributions</h3>
 <ul>
 <li>We construct a modality-adaptive ensemble with a shared probability interface and separate operating rules for label selection and abstention.</li>
+<li>We compare twelve external configurations on held-out dialogue and examine five decision tiers without retraining the experts.</li>
 <li>We isolate the effects of expert composition, selective prediction, and automatic segmentation through matched comparisons.</li>
 <li>We evaluate a frozen sentiment projection across corpora and decompose streaming delay into input lag, post-endpoint processing, and utterance completion.</li>
 </ul>
 <h2 id="related-work">2. Related Work</h2>
-<p>Multimodal emotion recognition draws on lexical, prosodic, and facial signals at different time scales. EmotionTalk assigns a joint label to each utterance. CH-SIMS v2 annotates sentiment, including cases in which verbal and visual evidence differ [<a href="#ref-1">1</a>, <a href="#ref-2">2</a>]. These targets motivate separate categorical and continuous evaluations.</p>
-<p>Qwen2.5-Omni provides a common model for audiovisual inputs [<a href="#ref-3">3</a>]. R1-Omni studies explainable emotion recognition with reinforcement learning [<a href="#ref-4">4</a>]. Our use of a multimodal model centers on its class distribution. We combine this distribution with predictions from HuBERT speech features [<a href="#ref-5">5</a>] and CLIP visual features [<a href="#ref-6">6</a>]. The specialist heads pool evidence over time while retaining the original feature encoders.</p>
-<p>Confidence calibration concerns the relationship between predicted probability and empirical correctness [<a href="#ref-7">7</a>]. Selective classification trades coverage for lower risk on accepted inputs [<a href="#ref-8">8</a>]. In our setting, a decision bias can change the selected class. We therefore evaluate the probability of the selected label and report both accepted coverage and missed labels over the full cohort.</p>
+<p>EmotionTalk provides joint expression labels, while CH-SIMS v2 measures sentiment even when modalities disagree [<a href="#ref-1">1</a>, <a href="#ref-2">2</a>]. Speech specialists such as SenseVoiceSmall and emotion2vec+ [<a href="#ref-3">3</a>, <a href="#ref-4">4</a>] and facial models from EmotiEffLib and LibreFace [<a href="#ref-5">5</a>, <a href="#ref-6">6</a>] provide separate estimates. We test whether averaging their outputs recovers the performance of a jointly trained system.</p>
+<p>Qwen2.5-VL models visual context [<a href="#ref-7">7</a>]. Qwen2.5-Omni, R1-Omni, HumanOmni and MiniCPM-o can also use speech [<a href="#ref-8">8</a>, <a href="#ref-9">9</a>, <a href="#ref-10">10</a>, <a href="#ref-11">11</a>]. Our approach combines an adapted audiovisual query with temporal heads on frozen HuBERT and CLIP features [<a href="#ref-12">12</a>, <a href="#ref-13">13</a>].</p>
+<p>Calibration measures agreement between confidence and correctness [<a href="#ref-14">14</a>]. Selective classification trades coverage for lower risk on accepted inputs [<a href="#ref-15">15</a>]. We assess confidence at the selected class and count missed labels over the full cohort.</p>
 <h2 id="problem-formulation-and-system-architecture">3. Problem Formulation and System Architecture</h2>
 <p>For a target interval, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> denote mono speech, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> a tracked sequence of face crops, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> the set of neutral, joy, sadness, anger, fear, disgust, and surprise. The system returns a distribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math>, the active route, and a decision in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒞</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>⊥</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{C}\cup\{\bot\}</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⊥</mi><annotation encoding="application/x-tex">\bot</annotation></semantics></math> denotes abstention. The annotation target is the multimodal expression assigned to the interval.</p>
 <figure><img src="figures/fig1_architecture.png" alt="Figure 1" /><figcaption><strong>Figure 1.</strong> Full-input and fallback inference. Each expert returns seven probabilities. The available signals select one of three fitted fusion rules. A neutral offset determines the candidate label before the confidence gate selects an output.</figcaption></figure>
 <p>The audiovisual route H3 uses one audiovisual query and two specialists. The speech route <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>A</mi></msub><annotation encoding="application/x-tex">H_A</annotation></semantics></math> evaluates an audio query and A3. The visual route <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>V</mi></msub><annotation encoding="application/x-tex">H_V</annotation></semantics></math> combines a visual query, V2, and the auxiliary facial expert V1. The system abstains when both inputs are absent or when the second track score reaches half the leading score. This last rule isolates ambiguity about the target from uncertainty about its expression.</p>
 <h2 id="methodology">4. Methodology</h2>
 <h3 id="parameter-efficient-adaptation-and-temporal-pooling">4.1 Parameter-efficient adaptation and temporal pooling</h3>
-<p>We adapt Qwen2.5-Omni-7B with low-rank updates to the language attention and visual blocks [<a href="#ref-9">9</a>, <a href="#ref-10">10</a>]. The base uses NF4 double quantization with BF16 computation. We freeze the audio tower. Training alternates audiovisual, audio-only, and silent visual examples so the same adapter, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi></mrow></msub><annotation encoding="application/x-tex">Q_{\mathrm{mix}}</annotation></semantics></math>, can serve all three routes.</p>
+<p>We adapt Qwen2.5-Omni-7B with low-rank updates to the language attention and visual blocks [<a href="#ref-16">16</a>, <a href="#ref-17">17</a>]. The base uses NF4 double quantization with BF16 computation. We freeze the audio tower. Training alternates audiovisual, audio-only, and silent visual examples so the same adapter, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi></mrow></msub><annotation encoding="application/x-tex">Q_{\mathrm{mix}}</annotation></semantics></math>, can serve all three routes.</p>
 <p>The training corpora have different label sets. MER2026 includes worried and omits fear and disgust. For its first label token <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, we restrict the softmax to the six native label tokens <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℳ</mi><annotation encoding="application/x-tex">\mathcal{M}</annotation></semantics></math>. With token logits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>, the loss for this position is</p>
 <div class="display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>,</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>−</mi><msub><mi>u</mi><mi>y</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><mi mathvariant="script">ℳ</mi></mrow></munder><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \ell_{\mathrm{MER},1}=-u_y+\log\sum_{k\in\mathcal{M}}\exp(u_k).
@@ -206,21 +209,299 @@ s=p_{\mathrm{joy}}-p_{\mathrm{anger}}-p_{\mathrm{disgust}}-p_{\mathrm{fear}}-p_{
 </tr>
 </tbody>
 </table>
+<h3 id="external-multimodal-and-specialist-baselines">6.5 External multimodal and specialist baselines</h3>
+<p>We evaluate twelve external configurations on the same four unseen speakers. Two use speech, two use facial expressions, and one averages emotion2vec+ large and EmotiEffLib-B0. LibreFace uses RepVGG. The video model is Qwen2.5-VL-7B-Instruct. Audiovisual comparisons include Qwen2.5-Omni at 3B and 7B, R1-Omni-0.5B, HumanOmni-7B and MiniCPM-o 2.6 (8B). The two 7B Omni rows vary the input crop. We use the face-matched configuration for transfer.</p>
+<p>Hard-3 averages F1 over fear, disgust and surprise. Neutral FP uses accepted neutral turns as its denominator. We bin confidence into 15 equal intervals for ECE and average the error rates of all confidence-ranked prefixes for AURC. These two diagnostics use scores before abstention.</p>
+<table><caption><strong>Table 4.</strong> External comparison. F1, Hard-3, neutral false positives (FP) and calibration error (ECE) are percentages. Intervals use 2,000 utterance bootstrap samples. The final column reports Pearson correlation on accepted CH-SIMS v2 clips.</caption>
+
+<thead>
+<tr>
+<th style="text-align: left;">System</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">95% CI</th>
+<th style="text-align: right;">Hard-3</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">ECE</th>
+<th style="text-align: right;">AURC</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">SenseVoiceSmall</td>
+<td style="text-align: right;">24.56</td>
+<td style="text-align: right;">[22.8, 26.4]</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">4.12</td>
+<td style="text-align: right;">37.22</td>
+<td style="text-align: right;">0.3546</td>
+<td style="text-align: right;">0.4246</td>
+</tr>
+<tr>
+<td style="text-align: left;">emotion2vec+ L</td>
+<td style="text-align: right;">34.01</td>
+<td style="text-align: right;">[31.8, 36.2]</td>
+<td style="text-align: right;">13.88</td>
+<td style="text-align: right;">38.45</td>
+<td style="text-align: right;">36.27</td>
+<td style="text-align: right;">0.3626</td>
+<td style="text-align: right;">0.5169</td>
+</tr>
+<tr>
+<td style="text-align: left;">EmotiEffLib-B0</td>
+<td style="text-align: right;">26.45</td>
+<td style="text-align: right;">[24.5, 28.3]</td>
+<td style="text-align: right;">20.17</td>
+<td style="text-align: right;">48.81</td>
+<td style="text-align: right;">16.22</td>
+<td style="text-align: right;">0.6912</td>
+<td style="text-align: right;">0.5732</td>
+</tr>
+<tr>
+<td style="text-align: left;">LibreFace</td>
+<td style="text-align: right;">29.09</td>
+<td style="text-align: right;">[27.4, 30.7]</td>
+<td style="text-align: right;">10.25</td>
+<td style="text-align: right;">23.10</td>
+<td style="text-align: right;">10.74</td>
+<td style="text-align: right;">0.4798</td>
+<td style="text-align: right;">0.5581</td>
+</tr>
+<tr>
+<td style="text-align: left;">Late fusion</td>
+<td style="text-align: right;">36.26</td>
+<td style="text-align: right;">[33.9, 38.6]</td>
+<td style="text-align: right;">17.29</td>
+<td style="text-align: right;">38.20</td>
+<td style="text-align: right;">6.97</td>
+<td style="text-align: right;">0.3380</td>
+<td style="text-align: right;">0.6452</td>
+</tr>
+<tr>
+<td style="text-align: left;">VL-7B</td>
+<td style="text-align: right;">22.30</td>
+<td style="text-align: right;">[20.4, 24.0]</td>
+<td style="text-align: right;">9.60</td>
+<td style="text-align: right;">7.74</td>
+<td style="text-align: right;">31.39</td>
+<td style="text-align: right;">0.4362</td>
+<td style="text-align: right;">0.5609</td>
+</tr>
+<tr>
+<td style="text-align: left;">Omni-3B</td>
+<td style="text-align: right;">28.58</td>
+<td style="text-align: right;">[26.6, 30.5]</td>
+<td style="text-align: right;">11.22</td>
+<td style="text-align: right;">26.47</td>
+<td style="text-align: right;">4.22</td>
+<td style="text-align: right;">0.3717</td>
+<td style="text-align: right;">0.6287</td>
+</tr>
+<tr>
+<td style="text-align: left;">Omni-7B raw</td>
+<td style="text-align: right;">33.56</td>
+<td style="text-align: right;">[32.2, 35.0]</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">31.84</td>
+<td style="text-align: right;">12.63</td>
+<td style="text-align: right;">0.3127</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td style="text-align: left;">Omni-7B face</td>
+<td style="text-align: right;">21.96</td>
+<td style="text-align: right;">[19.7, 24.0]</td>
+<td style="text-align: right;">12.05</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">28.87</td>
+<td style="text-align: right;">0.3491</td>
+<td style="text-align: right;">0.6252</td>
+</tr>
+<tr>
+<td style="text-align: left;">R1-Omni</td>
+<td style="text-align: right;">39.92</td>
+<td style="text-align: right;">[37.6, 42.2]</td>
+<td style="text-align: right;">27.73</td>
+<td style="text-align: right;">60.05</td>
+<td style="text-align: right;">28.75</td>
+<td style="text-align: right;">0.4479</td>
+<td style="text-align: right;">0.6245</td>
+</tr>
+<tr>
+<td style="text-align: left;">HumanOmni</td>
+<td style="text-align: right;">44.43</td>
+<td style="text-align: right;">[42.3, 46.6]</td>
+<td style="text-align: right;">24.27</td>
+<td style="text-align: right;">33.83</td>
+<td style="text-align: right;">23.20</td>
+<td style="text-align: right;">0.2615</td>
+<td style="text-align: right;">0.6728</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniCPM-o</td>
+<td style="text-align: right;">34.73</td>
+<td style="text-align: right;">[32.4, 37.0]</td>
+<td style="text-align: right;">23.49</td>
+<td style="text-align: right;">68.91</td>
+<td style="text-align: right;">17.41</td>
+<td style="text-align: right;">0.4762</td>
+<td style="text-align: right;">0.5768</td>
+</tr>
+<tr>
+<td style="text-align: left;">H3 OP-A</td>
+<td style="text-align: right;">64.57</td>
+<td style="text-align: right;">[62.0, 67.1]</td>
+<td style="text-align: right;">51.66</td>
+<td style="text-align: right;">16.98</td>
+<td style="text-align: right;">3.12</td>
+<td style="text-align: right;">0.1094</td>
+<td style="text-align: right;">0.7923</td>
+</tr>
+<tr>
+<td style="text-align: left;">H3 OP-N</td>
+<td style="text-align: right;">64.51</td>
+<td style="text-align: right;">[61.9, 67.0]</td>
+<td style="text-align: right;">51.45</td>
+<td style="text-align: right;">17.60</td>
+<td style="text-align: right;">3.37</td>
+<td style="text-align: right;">0.1094</td>
+<td style="text-align: right;">0.7923</td>
+</tr>
+<tr>
+<td style="text-align: left;">H3 OP-N05</td>
+<td style="text-align: right;">60.92</td>
+<td style="text-align: right;">[58.1, 63.6]</td>
+<td style="text-align: right;">46.02</td>
+<td style="text-align: right;">4.62</td>
+<td style="text-align: right;">3.67</td>
+<td style="text-align: right;">0.1102</td>
+<td style="text-align: right;">0.7923</td>
+</tr>
+<tr>
+<td style="text-align: left;">H3 R90</td>
+<td style="text-align: right;">64.18</td>
+<td style="text-align: right;">[61.4, 66.7]</td>
+<td style="text-align: right;">50.32</td>
+<td style="text-align: right;">13.03</td>
+<td style="text-align: right;">3.37</td>
+<td style="text-align: right;">0.1094</td>
+<td style="text-align: right;">0.8100</td>
+</tr>
+</tbody>
+</table>
+<p>HumanOmni leads the external systems in macro-F1. The paired OP-N advantage is 20.09 percentage points (95% interval 17.25 to 22.75). The largest external Hard-3 score comes from R1-Omni, which also assigns expressive labels to 60.05% of neutral turns. Cropping the 7B Omni input reduces neutral errors by 30.09 points and increases Hard-3 F1 by 12.05 points, yet lowers overall macro-F1 by 11.60 points.</p>
+<p>On CH-SIMS v2, all eleven external configurations with transfer results emit a label on every one of the 257 competing-face clips. The selective system withholds all 257. Its correlation of 0.8100 uses 645 accepted clips. The comparison at full media availability is 0.7923 for H3 and 0.6728 for HumanOmni. Selection changes the population on which correlation is measured.</p>
+<figure><img src="figures/fig6_external_baselines.png" alt="Figure 6" /><figcaption><strong>Figure 6.</strong> External evaluation. The dotted frontier maximizes full-cohort accuracy at a given accepted-neutral error budget. Hard-3 averages three class scores. Curves show errors among the most confident turns. Transfer intervals resample source videos on available clips. The selective point uses the accepted subset.</figcaption></figure>
+<h3 id="decision-layer-guardrail-ablation">6.6 Decision-layer guardrail ablation</h3>
+<p>We hold expert predictions fixed across five tiers. Starting from the mixed-corpus query, an equal average with A3 and V2 gains 3.50 points of macro-F1. Its ECE increases by a factor of 3.1. Log-linear fusion with fitted weights and class biases reduces ECE by a factor of 5.3 while adding 0.28 points of F1. The deployed temperature remains one.</p>
+<table><caption><strong>Table 5.</strong> Decision layers on 1,929 turns. Full and kept denote macro-F1 on all and accepted turns. The first six metrics are percentages. Lower Brier scores and smaller areas under the risk–coverage curve indicate better predictions.</caption>
+
+<thead>
+<tr>
+<th style="text-align: left;">Tier</th>
+<th style="text-align: right;">Cov.</th>
+<th style="text-align: right;">Full</th>
+<th style="text-align: right;">Kept</th>
+<th style="text-align: right;">Hard-3</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">ECE</th>
+<th style="text-align: right;">Brier</th>
+<th style="text-align: right;">AURC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1 Single query</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">60.79</td>
+<td style="text-align: right;">60.79</td>
+<td style="text-align: right;">46.08</td>
+<td style="text-align: right;">19.60</td>
+<td style="text-align: right;">5.29</td>
+<td style="text-align: right;">0.4026</td>
+<td style="text-align: right;">0.1278</td>
+</tr>
+<tr>
+<td style="text-align: left;">2 Mean</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">64.29</td>
+<td style="text-align: right;">64.29</td>
+<td style="text-align: right;">51.58</td>
+<td style="text-align: right;">20.72</td>
+<td style="text-align: right;">16.51</td>
+<td style="text-align: right;">0.4342</td>
+<td style="text-align: right;">0.1191</td>
+</tr>
+<tr>
+<td style="text-align: left;">3 OP-A</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">64.57</td>
+<td style="text-align: right;">64.57</td>
+<td style="text-align: right;">51.66</td>
+<td style="text-align: right;">16.98</td>
+<td style="text-align: right;">3.12</td>
+<td style="text-align: right;">0.3721</td>
+<td style="text-align: right;">0.1094</td>
+</tr>
+<tr>
+<td style="text-align: left;">4a OP-N</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">64.51</td>
+<td style="text-align: right;">64.51</td>
+<td style="text-align: right;">51.45</td>
+<td style="text-align: right;">17.60</td>
+<td style="text-align: right;">3.37</td>
+<td style="text-align: right;">0.3721</td>
+<td style="text-align: right;">0.1094</td>
+</tr>
+<tr>
+<td style="text-align: left;">4b OP-N05</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">60.92</td>
+<td style="text-align: right;">60.92</td>
+<td style="text-align: right;">46.02</td>
+<td style="text-align: right;">4.62</td>
+<td style="text-align: right;">3.67</td>
+<td style="text-align: right;">0.3721</td>
+<td style="text-align: right;">0.1102</td>
+</tr>
+<tr>
+<td style="text-align: left;">5 R90</td>
+<td style="text-align: right;">88.49</td>
+<td style="text-align: right;">64.18</td>
+<td style="text-align: right;">69.35</td>
+<td style="text-align: right;">50.32</td>
+<td style="text-align: right;">13.03</td>
+<td style="text-align: right;">3.37</td>
+<td style="text-align: right;">0.3721</td>
+<td style="text-align: right;">0.1094</td>
+</tr>
+</tbody>
+</table>
+<p>OP-N05 cuts neutral FP to 4.62% at a cost of 3.59 F1 points relative to OP-N. Applying R90 to OP-N yields a false positive rate of 13.03% among accepted neutral turns and 11.86% over all neutral turns.</p>
 <h2 id="discussion-and-limitations">7. Discussion and Limitations</h2>
 <p>The architecture comparison covers 15 development speakers and the final expression test covers four. Speaker resampling preserves repeated observations within a speaker, but uncertainty about new recording environments remains substantial. FMH contributes to checkpoint selection and calibration. Its scores characterize development choices. The earlier comparison of recipes used CH-SIMS validation, and validation and test share some source videos. The transfer experiment measures a fixed decision rule on held-out clips.</p>
+<p>The external comparison measures performance under each release configuration. H3 uses target-domain supervision, whereas the external systems run without adaptation. The utterance intervals condition on the four test speakers. They quantify variation across turns within this test set and cannot resolve uncertainty across new speakers. Figures 5 and 6 report separate video bootstrap runs from the original transfer evaluation and the external comparison, respectively.</p>
 <p>The stream construction excludes competing voices. A second face is a cue to ambiguity, while speaker attribution requires an audiovisual association test. A natural recording study should vary microphone distance, overlapping speech, and off-axis views, with errors reported separately for attribution and expression.</p>
 <p>The replay met the backlog criterion and missed the original wall-time, scheduled-latency, and memory-growth thresholds. A practical next experiment would compare incremental outputs against the final segment decision. Measuring the frequency and duration of subsequent revisions would quantify the latency cost of waiting for a stable label.</p>
 <h2 id="conclusion">8. Conclusion</h2>
-<p>H3 retains most of the development performance of a five-component ensemble while using one multimodal query. The stream experiments identify two separate costs of merging. It alters the evidence used for recognition and delays completion of earlier turns. Evaluating both effects gives a more informative account of interaction latency than inference time alone.</p>
+<p>Calibrated fusion reduces the error in confidence estimates that accompanies simple averaging. H3 retains most of the development performance of a five-component ensemble while using one multimodal query. The stream experiments identify two separate costs of merging. It alters the evidence used for recognition and delays completion of earlier turns. Evaluating both effects gives a more informative account of interaction latency than inference time alone.</p>
 <h2 id="references">References</h2>
 <p><span id="ref-1"></span>[1] Haoqin Sun, Xuechen Wang, Jinghua Zhao, et al. EmotionTalk: An interactive Chinese multimodal emotion dataset with rich annotations. <em>arXiv preprint arXiv:2505.23018</em>, 2025.</p>
 <p><span id="ref-2"></span>[2] Y. Liu et al. Make acoustic and visual cues matter: CH-SIMS v2.0 dataset and AV-Mixup consistent module. In <em>International Conference on Multimodal Interaction</em>, 2022.</p>
-<p><span id="ref-3"></span>[3] Jin Xu, Zhifang Guo, Jinzheng He, et al. Qwen2.5-Omni technical report. <em>arXiv preprint arXiv:2503.20215</em>, 2025.</p>
-<p><span id="ref-4"></span>[4] Jiaxing Zhao, Xihan Wei, and Liefeng Bo. R1-Omni: Explainable omni-multimodal emotion recognition with reinforcement learning. <em>arXiv preprint arXiv:2503.05379</em>, 2025.</p>
-<p><span id="ref-5"></span>[5] Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov, and Abdelrahman Mohamed. HuBERT: Self-supervised speech representation learning by masked prediction of hidden units. <em>IEEE/ACM Transactions on Audio, Speech, and Language Processing</em>, 29:3451–3460, 2021.</p>
-<p><span id="ref-6"></span>[6] Alec Radford, Jong Wook Kim, Chris Hallacy, et al. Learning transferable visual models from natural language supervision. In <em>International Conference on Machine Learning</em>, 2021.</p>
-<p><span id="ref-7"></span>[7] Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. On calibration of modern neural networks. In <em>International Conference on Machine Learning</em>, 2017.</p>
-<p><span id="ref-8"></span>[8] Yonatan Geifman and Ran El-Yaniv. Selective classification for deep neural networks. In <em>Advances in Neural Information Processing Systems</em>, 2017.</p>
-<p><span id="ref-9"></span>[9] Edward J. Hu, Yelong Shen, Phillip Wallis, et al. LoRA: Low-rank adaptation of large language models. In <em>International Conference on Learning Representations</em>, 2022.</p>
-<p><span id="ref-10"></span>[10] Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. QLoRA: Efficient finetuning of quantized LLMs. In <em>Advances in Neural Information Processing Systems</em>, 2023.</p>
+<p><span id="ref-3"></span>[3] Keyu An, Qian Chen, Chong Deng, et al. FunAudioLLM: Voice understanding and generation foundation models for natural interaction between humans and LLMs. <em>arXiv preprint arXiv:2407.04051</em>, 2024.</p>
+<p><span id="ref-4"></span>[4] Ziyang Ma, Zhisheng Zheng, Jiaxin Ye, et al. emotion2vec: Self-supervised pre-training for speech emotion representation. <em>arXiv preprint arXiv:2312.15185</em>, 2023.</p>
+<p><span id="ref-5"></span>[5] Andrey Savchenko and Egor Churaev. EmotiEffLib: Towards efficient multimodal emotion analysis. In <em>ACM Multimedia</em>, 2026.</p>
+<p><span id="ref-6"></span>[6] Di Chang, Yufeng Yin, Zongjian Li, Minh Tran, and Mohammad Soleymani. LibreFace: An open-source toolkit for deep facial expression analysis. In <em>IEEE/CVF Winter Conference on Applications of Computer Vision</em>, 2024.</p>
+<p><span id="ref-7"></span>[7] Shuai Bai, Keqin Chen, Xuejing Liu, et al. Qwen2.5-VL technical report. <em>arXiv preprint arXiv:2502.13923</em>, 2025.</p>
+<p><span id="ref-8"></span>[8] Jin Xu, Zhifang Guo, Jinzheng He, et al. Qwen2.5-Omni technical report. <em>arXiv preprint arXiv:2503.20215</em>, 2025.</p>
+<p><span id="ref-9"></span>[9] Jiaxing Zhao, Xihan Wei, and Liefeng Bo. R1-Omni: Explainable omni-multimodal emotion recognition with reinforcement learning. <em>arXiv preprint arXiv:2503.05379</em>, 2025.</p>
+<p><span id="ref-10"></span>[10] Jiaxing Zhao, Qize Yang, Yixing Peng, et al. HumanOmni: A large vision-speech language model for human-centric video understanding. <em>arXiv preprint arXiv:2501.15111</em>, 2025.</p>
+<p><span id="ref-11"></span>[11] OpenBMB. MiniCPM-o 2.6. Hugging Face model card, openbmb/MiniCPM-o-2_6, 2025.</p>
+<p><span id="ref-12"></span>[12] Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov, and Abdelrahman Mohamed. HuBERT: Self-supervised speech representation learning by masked prediction of hidden units. <em>IEEE/ACM Transactions on Audio, Speech, and Language Processing</em>, 29:3451–3460, 2021.</p>
+<p><span id="ref-13"></span>[13] Alec Radford, Jong Wook Kim, Chris Hallacy, et al. Learning transferable visual models from natural language supervision. In <em>International Conference on Machine Learning</em>, 2021.</p>
+<p><span id="ref-14"></span>[14] Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. On calibration of modern neural networks. In <em>International Conference on Machine Learning</em>, 2017.</p>
+<p><span id="ref-15"></span>[15] Yonatan Geifman and Ran El-Yaniv. Selective classification for deep neural networks. In <em>Advances in Neural Information Processing Systems</em>, 2017.</p>
+<p><span id="ref-16"></span>[16] Edward J. Hu, Yelong Shen, Phillip Wallis, et al. LoRA: Low-rank adaptation of large language models. In <em>International Conference on Learning Representations</em>, 2022.</p>
+<p><span id="ref-17"></span>[17] Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. QLoRA: Efficient finetuning of quantized LLMs. In <em>Advances in Neural Information Processing Systems</em>, 2023.</p>
 </article></body></html>

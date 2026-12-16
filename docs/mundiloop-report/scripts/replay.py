@@ -10,7 +10,7 @@ from matplotlib import pyplot as plt
 from matplotlib.patches import Rectangle
 from PIL import Image
 D=Path(__file__).resolve().parents[1]
-P=D.parents[1]
+P=D.parents[2]/'mundiloop_v1'
 E=P/'edge_laptop/mundisense_edge'
 R=P/'remote_perception'
 A=P.parent/'assets'
