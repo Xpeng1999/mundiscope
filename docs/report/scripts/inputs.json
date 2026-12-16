@@ -16,7 +16,10 @@
     "MundiSense_v1_release/experiments/X06b_realtime/results/r5.json",
     "benchmark_suite_v1/results/ms_bench_metrics.json",
     "benchmark_suite_v1/remote/compute_ms_metrics.py",
-    "benchmark_suite_v1/remote/collect_frozen_mundisense.py"
+    "benchmark_suite_v1/remote/collect_frozen_mundisense.py",
+    "assets/mundisense_selective_av_architecture_en_2026-12-16.pdf",
+    "assets/mundisense_selective_av_architecture_en_2026-12-16.svg",
+    "assets/mundisense_selective_av_architecture_en_2026-12-16.png"
   ],
   "approved_assets": {}
 }

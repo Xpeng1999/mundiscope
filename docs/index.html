@@ -303,6 +303,14 @@ table.btbl tr.ours td{background:#eff6ff;font-weight:680;color:#1e3a8a}
 .tile small{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;font-weight:500}
 .tile.dark{background:var(--ink);color:#fff}.tile.dark small{color:rgba(255,255,255,.55)}
 .tile .new{display:inline-block;font-size:11px;font-weight:760;letter-spacing:.05em;padding:3px 8px;border-radius:99px;background:#53e08a;color:var(--ink);margin-left:6px;vertical-align:2px}
+.carch{margin-top:20px;border-radius:28px;padding:20px 22px 18px;background:#fff;box-shadow:0 28px 70px -42px rgba(90,60,0,.38),inset 0 0 0 1px rgba(18,17,22,.07)}
+.carch>a{display:block;border-radius:18px;overflow:hidden;background:#fbfcff}
+.carch img{width:100%;height:auto;display:block}
+.carch figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(18,17,22,.07)}
+.carch figcaption b{display:block;font-size:15px;letter-spacing:-.01em;color:var(--ink)}
+.carch figcaption span{display:block;font-size:13px;color:var(--mute);margin-top:3px;line-height:1.48;max-width:860px}
+.carch-open{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:680;padding:8px 14px;border-radius:99px;background:var(--butter);color:var(--ink);white-space:nowrap;transition:transform .25s var(--spring)}
+.carch-open:hover{transform:translateY(-2px)}
 details{margin-top:22px}
 summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:640;padding:10px 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--ink)}
 summary::-webkit-details-marker{display:none}
@@ -374,7 +382,7 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
   .dl{grid-template-columns:1fr 1fr}
   .tl .mk{width:88px;font-size:11px;left:var(--xm)}.tl .mk b{font-size:12px}.tl .sp{height:110px}
   .four{grid-template-columns:1fr}.sc{min-height:0}
-  .tiles{grid-template-columns:1fr 1fr}.tile{min-height:130px;padding:18px}
+  .tiles{grid-template-columns:1fr 1fr}.tile{min-height:130px;padding:18px}.carch{padding:14px;border-radius:22px}
   .road{padding:90px 0}.arr{display:none}
   .end{padding-top:96px}.foot{margin-top:70px}.foot a{margin:0 16px 0 0}
 }
@@ -520,6 +528,18 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
       <div class="tile dark" style="--tc:#53e08a" data-rv><div class="big num">0.68<u>s</u></div><div><h3><span data-t="n4">Live service round-trip</span><span class="new">NEW</span></h3><small data-t="n4s">P95 · 50 requests from the robot laptop</small></div></div>
     </div>
   </div>
+  <figure class="carch" id="sense-arch" data-rv>
+    <a id="carch-link" href="assets/architecture/mundisense_mllm_architecture_en.svg" target="_blank" rel="noopener">
+      <img id="carch-img" src="assets/architecture/mundisense_mllm_architecture_en.svg" width="1280" height="736" loading="lazy" alt="MundiSense v1 Modality-Adaptive Omni-MLLM Architecture">
+    </a>
+    <figcaption>
+      <div>
+        <b data-t="ca_h">MundiSense v1 · Modality-Adaptive Omni-MLLM Architecture</b>
+        <span data-t="ca_p">NF4/LoRA-adapted Qwen2.5-Omni-7B fused with temporal Chinese HuBERT-L (A3) and CLIP ViT-L/14 (V2) specialists via calibrated log-linear routing, decoupled R90 / multi-face abstention, and zero-shot valence projection.</span>
+      </div>
+      <a class="carch-open" id="carch-btn" href="assets/architecture/mundisense_mllm_architecture_en.svg" target="_blank" rel="noopener" data-t="ca_z">Open vector SVG ↗</a>
+    </figcaption>
+  </figure>
   <details><summary data-t="nt_s">Every number keeps its denominator</summary><div class="notes">
     <p data-t="nt1"><b>Model.</b> H3 = Q_AV (Qwen2.5-Omni-7B + LoRA) + A3 (Chinese HuBERT) + V2 (CLIP ViT-L/14), frozen fusion and calibration (bundle v1.1). MundiLoop uses the same frozen weights; only a local neutral bias and rejection threshold were re-anchored for the desk.</p>
     <p data-t="nt2"><b>CH-SIMS v2.</b> Sentiment labels, not seven emotions. Test n = 1,034; 976 with media. Pearson r 0.792, cluster-bootstrap 95% CI [0.756, 0.829].</p>
@@ -660,6 +680,9 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
     bk4h:'100 Hz 实时语音抢占与 63× 平滑衔接',bk4s:'P95 9.33 ms（100% < 50 ms，滑移 3.50 mm）· 0.042 s 微倾听 / 0.666 s 本能首动，峰值冲击 150.2 vs 9,557 rad/s³',
     c_lab:'07 · 感知内核',c_h:'建立在 MundiSense v1 之上。',c_p:'负责“读懂你”的这一部分，在装上机器人之前，已经先在公开基准上、在它从未见过的人身上测过了。',
     fc1:'MundiSense v1 影片 · 八个案例 · 1:44',fc2:'技术报告 →',
+    ca_h:'MundiSense v1 · 模态自适应全模态大模型（Omni-MLLM）架构',
+    ca_p:'NF4/LoRA 微调 Qwen2.5-Omni-7B 与中文 HuBERT-L（A3）、CLIP ViT-L/14（V2）时序注意专家经温度/先验对数线性融合，解耦输出 R90 / 多脸选择性拒识与零样本连续效价投影。',
+    ca_z:'查看高清矢量图 ↗',
     n1:'与人工情绪倾向评分的一致程度',n1s:'Pearson r · CH-SIMS v2 · 976 段未见片段',n2:'七类情绪 macro-F1',n2s:'EmotionTalk · 4 位未见说话人 · 1,929 句',n3:'实时运行，连续三小时',n3s:'录制流回放 · 单张 RTX 5090',n4:'实机服务往返延迟',n4s:'P95 · 机器人笔记本发起 50 次请求',
     nt_s:'每个数字，都带着分母',
     nt1:'<b>模型。</b>H3 = Q_AV（Qwen2.5-Omni-7B + LoRA）+ A3（中文 HuBERT）+ V2（CLIP ViT-L/14），融合与校准（v1.1）均已冻结。MundiLoop 使用同一套冻结权重，只针对桌面场景重新锚定了本地中性偏置与拒识阈值。',
@@ -686,6 +709,8 @@ html[lang=zh] .end h2{letter-spacing:-.01em;line-height:1.08}
     document.title = l === 'zh' ? 'MundiLoop「知微」— 洞悉尘世' : 'MundiLoop — Mundiscope';
     try { localStorage.setItem('ms-lang', l); } catch (e) {}
     buildPills(); placeHero(true); buildTabs(); showInfo(sel); buildMatrix(); buildBench();
+    const archSvg = l === 'zh' ? 'assets/architecture/mundisense_mllm_architecture_zh.svg' : 'assets/architecture/mundisense_mllm_architecture_en.svg';
+    if ($('#carch-img')) { $('#carch-img').src = archSvg; $('#carch-link').href = archSvg; $('#carch-btn').href = archSvg; }
   };
   $('#l-en').onclick = () => setLang('en'); $('#l-zh').onclick = () => setLang('zh');
   const nm = e => e[lang];

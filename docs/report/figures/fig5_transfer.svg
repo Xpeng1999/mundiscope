@@ -9,7 +9,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -49,7 +49,7 @@ L 0 3
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="64.559055" y="138.524141" transform="rotate(-0 64.559055 138.524141)">0.6</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="64.559055" y="138.524141" transform="rotate(-0 64.559055 138.524141)">0.6</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -59,7 +59,7 @@ L 0 3
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="107.503937" y="138.524141" transform="rotate(-0 107.503937 138.524141)">0.7</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="107.503937" y="138.524141" transform="rotate(-0 107.503937 138.524141)">0.7</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -69,11 +69,11 @@ L 0 3
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="150.448819" y="138.524141" transform="rotate(-0 150.448819 138.524141)">0.8</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="150.448819" y="138.524141" transform="rotate(-0 150.448819 138.524141)">0.8</text>
      </g>
     </g>
     <g id="text_4">
-     <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="111.798425" y="148.40125" transform="rotate(-0 111.798425 148.40125)">Pearson r (95% CI)</text>
+     <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="111.798425" y="148.40125" transform="rotate(-0 111.798425 148.40125)">Pearson r (95% CI)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -89,7 +89,7 @@ L -3 0
       </g>
      </g>
      <g id="text_5">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="38.086614" y="116.672408" transform="rotate(-0 38.086614 116.672408)">H-V</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="38.086614" y="116.672408" transform="rotate(-0 38.086614 116.672408)">H-V</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -99,7 +99,7 @@ L -3 0
       </g>
      </g>
      <g id="text_6">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="38.086614" y="85.98427" transform="rotate(-0 38.086614 85.98427)">H-A</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="38.086614" y="85.98427" transform="rotate(-0 38.086614 85.98427)">H-A</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -109,7 +109,7 @@ L -3 0
       </g>
      </g>
      <g id="text_7">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="38.086614" y="55.296132" transform="rotate(-0 38.086614 55.296132)">H3</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="38.086614" y="55.296132" transform="rotate(-0 38.086614 55.296132)">H3</text>
      </g>
     </g>
    </g>
@@ -240,7 +240,7 @@ z
       </g>
      </g>
      <g id="text_8">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="311.576995" y="182.278541" transform="rotate(-0 311.576995 182.278541)">0</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="311.576995" y="182.278541" transform="rotate(-0 311.576995 182.278541)">0</text>
      </g>
     </g>
     <g id="xtick_5">
@@ -250,7 +250,7 @@ z
       </g>
      </g>
      <g id="text_9">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="343.25246" y="182.278541" transform="rotate(-0 343.25246 182.278541)">3</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="343.25246" y="182.278541" transform="rotate(-0 343.25246 182.278541)">3</text>
      </g>
     </g>
     <g id="xtick_6">
@@ -260,7 +260,7 @@ z
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="374.927924" y="182.278541" transform="rotate(-0 374.927924 182.278541)">6</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="374.927924" y="182.278541" transform="rotate(-0 374.927924 182.278541)">6</text>
      </g>
     </g>
     <g id="xtick_7">
@@ -270,7 +270,7 @@ z
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="406.603389" y="182.278541" transform="rotate(-0 406.603389 182.278541)">9</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="406.603389" y="182.278541" transform="rotate(-0 406.603389 182.278541)">9</text>
      </g>
     </g>
     <g id="xtick_8">
@@ -280,11 +280,11 @@ z
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="438.278854" y="182.278541" transform="rotate(-0 438.278854 182.278541)">12</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="438.278854" y="182.278541" transform="rotate(-0 438.278854 182.278541)">12</text>
      </g>
     </g>
     <g id="text_13">
-     <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="374.4" y="192.15565" transform="rotate(-0 374.4 192.15565)">Time (s)</text>
+     <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: middle" x="374.4" y="192.15565" transform="rotate(-0 374.4 192.15565)">Time (s)</text>
     </g>
    </g>
    <g id="matplotlib.axis_4">
@@ -295,7 +295,7 @@ z
       </g>
      </g>
      <g id="text_14">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="163.511211" transform="rotate(-0 303.409449 163.511211)">Lag · half 2</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="163.511211" transform="rotate(-0 303.409449 163.511211)">Lag · half 2</text>
      </g>
     </g>
     <g id="ytick_5">
@@ -305,7 +305,7 @@ z
       </g>
      </g>
      <g id="text_15">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="143.916563" transform="rotate(-0 303.409449 143.916563)">Lag · half 1</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="143.916563" transform="rotate(-0 303.409449 143.916563)">Lag · half 1</text>
      </g>
     </g>
     <g id="ytick_6">
@@ -315,7 +315,7 @@ z
       </g>
      </g>
      <g id="text_16">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="124.270118" transform="rotate(-0 303.409449 124.270118)">Input lag</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="124.270118" transform="rotate(-0 303.409449 124.270118)">Input lag</text>
      </g>
     </g>
     <g id="ytick_7">
@@ -325,7 +325,7 @@ z
       </g>
      </g>
      <g id="text_17">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="104.67547" transform="rotate(-0 303.409449 104.67547)">1-to-1 end</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="104.67547" transform="rotate(-0 303.409449 104.67547)">1-to-1 end</text>
      </g>
     </g>
     <g id="ytick_8">
@@ -335,7 +335,7 @@ z
       </g>
      </g>
      <g id="text_18">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="85.080822" transform="rotate(-0 303.409449 85.080822)">All ends</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="85.080822" transform="rotate(-0 303.409449 85.080822)">All ends</text>
      </g>
     </g>
     <g id="ytick_9">
@@ -345,7 +345,7 @@ z
       </g>
      </g>
      <g id="text_19">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="65.486175" transform="rotate(-0 303.409449 65.486175)">Scheduled VAD</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="65.486175" transform="rotate(-0 303.409449 65.486175)">Scheduled VAD</text>
      </g>
     </g>
     <g id="ytick_10">
@@ -355,7 +355,7 @@ z
       </g>
      </g>
      <g id="text_20">
-      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="45.891527" transform="rotate(-0 303.409449 45.891527)">Actual VAD</text>
+      <text style="font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: end" x="303.409449" y="45.891527" transform="rotate(-0 303.409449 45.891527)">Actual VAD</text>
      </g>
     </g>
    </g>
@@ -520,7 +520,7 @@ z
      </g>
     </g>
     <g id="text_21">
-     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start; fill: #272727" x="418.956801" y="151.08815" transform="rotate(-0 418.956801 151.08815)">P50</text>
+     <text style="fill: #272727; font: 8px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start" x="418.956801" y="151.08815" transform="rotate(-0 418.956801 151.08815)">P50</text>
     </g>
     <g id="line2d_51">
      <defs>
@@ -536,21 +536,21 @@ z
      </g>
     </g>
     <g id="text_22">
-     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start; fill: #272727" x="418.956801" y="162.4044" transform="rotate(-0 418.956801 162.4044)">P95</text>
+     <text style="fill: #272727; font: 8px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start" x="418.956801" y="162.4044" transform="rotate(-0 418.956801 162.4044)">P95</text>
     </g>
    </g>
   </g>
   <g id="text_23">
-   <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start; fill: #272727" x="2.72126" y="13.715325" transform="rotate(-0 2.72126 13.715325)">(a)   CH-SIMS v2 transfer</text>
+   <text style="fill: #272727; font: 700 9.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start" x="2.72126" y="13.715325" transform="rotate(-0 2.72126 13.715325)">(a)   CH-SIMS v2 transfer</text>
   </g>
   <g id="text_24">
-   <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start; fill: #0f4d92" x="4.535433" y="182.312583" transform="rotate(-0 4.535433 182.312583)">H3    r = 0.792   [0.756, 0.829]</text>
+   <text style="fill: #0f4d92; font: 700 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start" x="4.535433" y="182.312583" transform="rotate(-0 4.535433 182.312583)">H3    r = 0.792   [0.756, 0.829]</text>
   </g>
   <g id="text_25">
-   <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start; fill: #272727" x="4.535433" y="202.704975" transform="rotate(-0 4.535433 202.704975)">Acc-2 = 81.89%   (n = 911)</text>
+   <text style="fill: #272727; font: 8.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start" x="4.535433" y="202.704975" transform="rotate(-0 4.535433 202.704975)">Acc-2 = 81.89%   (n = 911)</text>
   </g>
   <g id="text_26">
-   <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start; fill: #272727" x="217.700787" y="13.715325" transform="rotate(-0 217.700787 13.715325)">(b)   Streaming latency and backlog</text>
+   <text style="fill: #272727; font: 700 9.5px 'Arial', 'Helvetica', 'DejaVu Sans'; text-anchor: start" x="217.700787" y="13.715325" transform="rotate(-0 217.700787 13.715325)">(b)   Streaming latency and backlog</text>
   </g>
  </g>
  <defs>

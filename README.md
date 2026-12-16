@@ -47,7 +47,7 @@ A frozen decision layer fuses and calibrates the component probabilities, applie
 
 The label space is **neutral, joy, sadness, anger, fear, disgust and surprise**. Outputs describe evidence in the recording, not private thoughts, intentions or a medical diagnosis.
 
-[![MundiSense v1 H3 architecture](docs/report/figures/fig1_architecture.png)](docs/report/figures/fig1_architecture.png)
+[![MundiSense v1 Modality-Adaptive Omni-MLLM Architecture](docs/report/figures/fig1_architecture.png)](docs/report/figures/fig1_architecture.png)
 
 ## Results, with their denominators
 

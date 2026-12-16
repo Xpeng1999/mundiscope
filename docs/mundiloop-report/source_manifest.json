@@ -5,7 +5,7 @@
   "tables": 4,
   "equations": 6,
   "inputs_relative_to_projects": {
-    "MundiSense_v1_release/docs/report/latex/main.tex": "0307d49ec5e87a7b3a591e532a5a333ca4c330d7f1e78d28b7d7833483581a9e",
+    "MundiSense_v1_release/docs/report/latex/main.tex": "57a457f7639bfaa6314e712c7303f4c1c186c529b29b15f94edf9dfc2a351c6b",
     "assets/mundiloop_affective_rua_architecture_en_2026-12-13.png": "7d226a51ca9eb5f1784e29af68f8b9a25902046fe58b11bf5ec1e55920747ef1",
     "assets/mundiloop_affective_rua_architecture_en_2026-12-13.svg": "c622bac66f363f1f5f139b669146ebd9c58c4c1f744e378685a90bc6e344bd50",
     "assets/mundiloop_real_frames/robot_01_neutral.jpg": "8d0a4a7f3828abc31628afa4935be55a39eaddf9a8cda12e6b86fda1197e8eb0",

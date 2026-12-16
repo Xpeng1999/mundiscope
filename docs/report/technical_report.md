@@ -35,7 +35,7 @@ For a target interval, let $A$ denote mono speech, $V$ a tracked sequence of fac
 
 ![Figure 1](figures/fig1_architecture.png)
 
-**Figure 1.** Full-input and fallback inference. Each expert returns seven probabilities. The available signals select one of three fitted fusion rules. A neutral offset determines the candidate label before the confidence gate selects an output.
+**Figure 1.** MundiSense v1 multimodal architecture and selective inference. Speech and tracked face crops feed an NF4/LoRA-adapted Qwen2.5-Omni-7B backbone alongside temporal HuBERT-Large (A3) and CLIP ViT-L/14 (V2) specialists, whose seven-class probabilities pass through route-selected calibrated log-linear fusion into a decoupled neutral-offset abstention gate and a parameter-free valence projection.
 
 The audiovisual route H3 uses one audiovisual query and two specialists. The speech route $H_A$ evaluates an audio query and A3. The visual route $H_V$ combines a visual query, V2, and the auxiliary facial expert V1. The system abstains when both inputs are absent or when the second track score reaches half the leading score. This last rule isolates ambiguity about the target from uncertainty about its expression.
 

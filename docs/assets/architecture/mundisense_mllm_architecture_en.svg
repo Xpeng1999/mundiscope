@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="sense-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 736" width="1280" height="736">
+      <defs>
+        <style>
+          .f-sans { font-family: "Inter", -apple-system, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+          .f-mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+        </style>
+        <filter id="heroGlow" x="-5%" y="-6%" width="110%" height="114%">
+          <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#3730A3" flood-opacity="0.11"/>
+        </filter>
+        <filter id="cardSoft" x="-4%" y="-4%" width="108%" height="110%">
+          <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.045"/>
+        </filter>
+        <linearGradient id="omniCardBg" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%" stop-color="#FFFBEB"/>
+          <stop offset="45%" stop-color="#F6F8FF"/>
+          <stop offset="100%" stop-color="#EEF2FF"/>
+        </linearGradient>
+        <linearGradient id="valenceBar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#F87171"/>
+          <stop offset="50%" stop-color="#E2E8F0"/>
+          <stop offset="100%" stop-color="#10B981"/>
+        </linearGradient>
+        <marker id="a-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#0284C7"/>
+        </marker>
+        <marker id="a-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+          <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#4F46E5"/>
+        </marker>
+        <marker id="a-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#7C3AED"/>
+        </marker>
+        <marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+          <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#2563EB"/>
+        </marker>
+        <marker id="a-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#E11D48"/>
+        </marker>
+        <marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#0D9488"/>
+        </marker>
+        <marker id="a-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#64748B"/>
+        </marker>
+
+        <!-- Snowflake Icon (Frozen) -->
+        <g id="ic-freeze">
+          <circle cx="0" cy="0" r="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.1"/>
+          <line x1="0" y1="-4.8" x2="0" y2="4.8" stroke="#0369A1" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="-4.2" y1="-2.4" x2="4.2" y2="2.4" stroke="#0369A1" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="-4.2" y1="2.4" x2="4.2" y2="-2.4" stroke="#0369A1" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+        <!-- Flame Icon (Trainable LoRA / Attn) -->
+        <g id="ic-train">
+          <circle cx="0" cy="0" r="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.1"/>
+          <path d="M 0 -5 C 2.6 -2.4, 3.8 -0.4, 3.4 2 C 3.1 3.9, 1.6 4.8, 0 4.8 C -2 4.8, -3.5 3.4, -3.4 1.4 C -3.3 -0.2, -2 -1.3, -1.3 -2 C -1.2 -0.6, -0.3 -0.3, 0.2 -1.3 C 0.8 -2.3, 0.4 -3.6, 0 -5 Z" fill="#EA580C"/>
+        </g>
+        <!-- Calibration Icon -->
+        <g id="ic-calib">
+          <circle cx="0" cy="0" r="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.1"/>
+          <line x1="-4.2" y1="4.2" x2="4.2" y2="-4.2" stroke="#93C5FD" stroke-width="1.1" stroke-dasharray="1.6,1.2"/>
+          <path d="M -4.2 4.2 Q -0.6 -2.4 4.2 -4.2" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+        </g>
+      </defs>
+
+      <!-- White Background -->
+      <rect id="canvas-bg" x="0" y="0" width="1280" height="736" fill="#FFFFFF"/>
+
+      <!-- =================================================================== -->
+      <!-- TOP BAR: CLEAN TITLE + 3 MINIMALIST MLLM PARAMETER PILLS            -->
+      <!-- =================================================================== -->
+      <text x="36" y="42" class="f-sans i18n" font-size="19" font-weight="800" fill="#0F172A" data-zh="MundiSense v1：模态自适应全模态大模型架构" data-en="MundiSense v1: Modality-Adaptive Omni-MLLM Architecture">MundiSense v1: Modality-Adaptive Omni-MLLM Architecture</text>
+
+      <g transform="translate(734, 18)">
+        <rect x="0" y="0" width="156" height="30" rx="15" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+        <use href="#ic-freeze" x="18" y="15"/>
+        <text x="33" y="19.5" class="f-sans i18n" font-size="11.6" font-weight="700" fill="#334155" data-zh="冻结预训练主干" data-en="Frozen Backbone">Frozen Backbone</text>
+
+        <rect x="166" y="0" width="184" height="30" rx="15" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.3"/>
+        <use href="#ic-train" x="184" y="15"/>
+        <text x="199" y="19.5" class="f-sans i18n" font-size="11.6" font-weight="700" fill="#9A3412" data-zh="LoRA 与时序注意力" data-en="LoRA &amp; Attn Heads">LoRA &amp; Attn Heads</text>
+
+        <rect x="360" y="0" width="150" height="30" rx="15" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.3"/>
+        <use href="#ic-calib" x="378" y="15"/>
+        <text x="393" y="19.5" class="f-sans i18n" font-size="11.6" font-weight="700" fill="#1E40AF" data-zh="校准融合与门控" data-en="Calibrated Gate">Calibrated Gate</text>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- ZONE 1 (LEFT, x=36..216): CLEAN VISUAL MULTIMODAL INPUTS            -->
+      <!-- =================================================================== -->
+      <!-- Audio Tile (y=76..226) -->
+      <g filter="url(#cardSoft)">
+        <rect x="36" y="76" width="180" height="146" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="126" y="102" text-anchor="middle" class="f-sans i18n" font-size="13.5" font-weight="800" fill="#0F172A" data-zh="语音流 (16 kHz)" data-en="Speech (16 kHz)">Speech (16 kHz)</text>
+        <rect x="52" y="114" width="148" height="72" rx="10" fill="#0F172A"/>
+        <!-- Clean Mel-bands + Waveform -->
+        <g opacity="0.9">
+          <rect x="62" y="122" width="22" height="7" rx="2" fill="#312E81"/><rect x="88" y="122" width="28" height="7" rx="2" fill="#7C3AED"/><rect x="120" y="122" width="32" height="7" rx="2" fill="#EC4899"/><rect x="156" y="122" width="32" height="7" rx="2" fill="#4C1D95"/>
+          <rect x="62" y="132" width="22" height="7" rx="2" fill="#6D28D9"/><rect x="88" y="132" width="28" height="7" rx="2" fill="#F97316"/><rect x="120" y="132" width="32" height="7" rx="2" fill="#FACC15"/><rect x="156" y="132" width="32" height="7" rx="2" fill="#DB2777"/>
+          <rect x="62" y="142" width="22" height="7" rx="2" fill="#9333EA"/><rect x="88" y="142" width="28" height="7" rx="2" fill="#FDE047"/><rect x="120" y="142" width="32" height="7" rx="2" fill="#FEF08A"/><rect x="156" y="142" width="32" height="7" rx="2" fill="#F59E0B"/>
+        </g>
+        <path d="M 60 168 L 72 168 L 78 159 L 84 176 L 91 155 L 98 179 L 105 153 L 112 180 L 119 161 L 126 175 L 133 154 L 140 179 L 147 157 L 154 176 L 161 163 L 169 171 L 180 168 L 192 168" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
+        <text x="126" y="206" text-anchor="middle" class="f-sans i18n" font-size="11.2" font-weight="600" fill="#64748B" data-zh="FSMN-VAD 语句切分" data-en="FSMN-VAD Turn Slice">FSMN-VAD Turn Slice</text>
+      </g>
+
+      <!-- Face Track Tile (y=238..424) -->
+      <g filter="url(#cardSoft)">
+        <rect x="36" y="238" width="180" height="182" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="126" y="264" text-anchor="middle" class="f-sans i18n" font-size="13.5" font-weight="800" fill="#0F172A" data-zh="人脸帧序列 (5 fps)" data-en="Face Crops (5 fps)">Face Crops (5 fps)</text>
+        <!-- Clean 3D Cascaded Frames -->
+        <rect x="58" y="278" width="84" height="76" rx="10" fill="#334155" stroke="#94A3B8" stroke-width="1.1"/>
+        <rect x="74" y="288" width="84" height="76" rx="10" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.1"/>
+        <rect x="90" y="298" width="88" height="78" rx="10" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
+        <circle cx="134" cy="330" r="14" fill="none" stroke="#FDE68A" stroke-width="1.6"/>
+        <circle cx="129" cy="327" r="1.6" fill="#FBBF24"/>
+        <circle cx="139" cy="327" r="1.6" fill="#FBBF24"/>
+        <path d="M 128 335 Q 134 340 140 335" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 116 364 C 119 351, 149 351, 152 364" fill="none" stroke="#FDE68A" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="66" y="292" class="f-mono" font-size="8.5" font-weight="700" fill="#E2E8F0">t₁</text>
+        <text x="170" y="312" text-anchor="end" class="f-mono" font-size="8.8" font-weight="800" fill="#FCD34D">t₈</text>
+        <text x="126" y="402" text-anchor="middle" class="f-sans i18n" font-size="11.2" font-weight="600" fill="#64748B" data-zh="YuNet 追踪 · 多人脸检测" data-en="YuNet Track · Multi-Face Check">YuNet Track · Multi-Face Check</text>
+      </g>
+
+      <!-- Prompt Tokens Tile (y=436..552) -->
+      <g filter="url(#cardSoft)">
+        <rect x="36" y="436" width="180" height="116" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="126" y="463" text-anchor="middle" class="f-sans i18n" font-size="13.5" font-weight="800" fill="#0F172A" data-zh="路由指令 Token" data-en="Route Prompt">Route Prompt</text>
+        <g transform="translate(50, 478)">
+          <rect x="0" y="0" width="46" height="28" rx="7" fill="#EDE9FE" stroke="#A78BFA" stroke-width="1.2"/>
+          <text x="23" y="18" text-anchor="middle" class="f-mono" font-size="9.5" font-weight="700" fill="#5B21B6">&lt;BOS&gt;</text>
+          <rect x="52" y="0" width="52" height="28" rx="7" fill="#EDE9FE" stroke="#A78BFA" stroke-width="1.2"/>
+          <text x="78" y="18" text-anchor="middle" class="f-mono" font-size="9.5" font-weight="700" fill="#5B21B6">[AV/A/V]</text>
+          <rect x="110" y="0" width="42" height="28" rx="7" fill="#F3E8FF" stroke="#C084FC" stroke-width="1.2"/>
+          <text x="131" y="18" text-anchor="middle" class="f-mono" font-size="9.5" font-weight="700" fill="#6B21A8">[Emo]</text>
+        </g>
+        <text x="126" y="532" text-anchor="middle" class="f-sans i18n" font-size="11" font-weight="600" fill="#64748B" data-zh="按可用模态动态切换模板" data-en="Adapts to active modalities">Adapts to active modalities</text>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- ZONE 2 (CENTER, x=256..776): PARALLEL TRI-STREAM MLLM BACKBONE      -->
+      <!-- =================================================================== -->
+
+      <!-- ── TOP STREAM: A3 Speech Temporal Specialist (y=76..186) ── -->
+      <g filter="url(#cardSoft)">
+        <rect x="256" y="76" width="520" height="110" rx="18" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.7"/>
+        <text x="276" y="101" class="f-sans i18n" font-size="12.5" font-weight="800" fill="#0369A1" data-zh="语音时序专家支路 (A3)" data-en="Speech Specialist Stream (A3)">Speech Specialist Stream (A3)</text>
+
+        <!-- Frozen HuBERT -->
+        <rect x="276" y="113" width="176" height="58" rx="11" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.4"/>
+        <use href="#ic-freeze" x="436" y="128"/>
+        <text x="290" y="137" class="f-sans" font-size="12.5" font-weight="800" fill="#0F172A">Chinese HuBERT-L</text>
+        <text x="290" y="156" class="f-sans i18n" font-size="10.8" font-weight="600" fill="#64748B" data-zh="24 层预训练声学特征" data-en="Pretrained speech layers">Pretrained speech layers</text>
+
+        <line x1="452" y1="142" x2="476" y2="142" stroke="#0284C7" stroke-width="2" marker-end="url(#a-sky)"/>
+
+        <!-- Trainable Temporal Attention -->
+        <rect x="478" y="113" width="184" height="58" rx="11" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+        <use href="#ic-train" x="646" y="128"/>
+        <text x="492" y="136" class="f-sans i18n" font-size="12.2" font-weight="800" fill="#9A3412" data-zh="时序注意力池化" data-en="Temporal Attention">Temporal Attention</text>
+        <path d="M 494 160 Q 524 159 542 149 T 572 145 T 604 156 T 644 160" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+
+        <line x1="662" y1="142" x2="682" y2="142" stroke="#0284C7" stroke-width="2" marker-end="url(#a-sky)"/>
+
+        <!-- Output Pill p_A -->
+        <rect x="684" y="122" width="76" height="40" rx="10" fill="#0284C7"/>
+        <text x="722" y="147" text-anchor="middle" class="f-mono" font-size="13" font-weight="800" fill="#FFFFFF">p_A3</text>
+      </g>
+
+      <!-- ── CENTER HERO STREAM: Q_mix Qwen2.5-Omni-7B MLLM (y=202..426) ── -->
+      <g filter="url(#heroGlow)">
+        <rect x="256" y="202" width="520" height="224" rx="20" fill="url(#omniCardBg)" stroke="#4F46E5" stroke-width="2.3"/>
+        <rect x="276" y="215" width="256" height="24" rx="8" fill="#4F46E5"/>
+        <text x="404" y="231" text-anchor="middle" class="f-sans i18n" font-size="11.5" font-weight="800" fill="#FFFFFF" data-zh="★ 核心全模态主干 Q_mix · Qwen2.5-Omni-7B" data-en="★ Core Omni-MLLM · Qwen2.5-Omni-7B">★ Core Omni-MLLM · Qwen2.5-Omni-7B</text>
+        <text x="758" y="231" text-anchor="end" class="f-sans i18n" font-size="11" font-weight="700" fill="#4338CA" data-zh="单适配器共享 AV / 纯音 / 纯视" data-en="Shared across AV / Audio / Visual">Shared across AV / Audio / Visual</text>
+
+        <!-- Dual Modality Towers (Left, x=276..412) -->
+        <rect x="276" y="250" width="136" height="72" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+        <use href="#ic-freeze" x="396" y="266"/>
+        <text x="288" y="274" class="f-sans i18n" font-size="12" font-weight="800" fill="#0F172A" data-zh="音频编码塔" data-en="Audio Encoder">Audio Encoder</text>
+        <g transform="translate(288, 288)">
+          <rect x="0" y="0" width="26" height="20" rx="5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.1"/>
+          <text x="13" y="14" text-anchor="middle" class="f-mono" font-size="9.5" font-weight="700" fill="#1D4ED8">a₁</text>
+          <rect x="31" y="0" width="26" height="20" rx="5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.1"/>
+          <text x="44" y="14" text-anchor="middle" class="f-mono" font-size="9.5" font-weight="700" fill="#1D4ED8">a₂</text>
+          <rect x="62" y="0" width="26" height="20" rx="5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.1"/>
+          <text x="75" y="14" text-anchor="middle" class="f-mono" font-size="9.5" font-weight="700" fill="#1D4ED8">a₃</text>
+        </g>
+
+        <rect x="276" y="334" width="136" height="72" rx="12" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+        <use href="#ic-freeze" x="376" y="350"/>
+        <use href="#ic-train" x="396" y="350"/>
+        <text x="288" y="356" class="f-sans i18n" font-size="12" font-weight="800" fill="#0F172A" data-zh="视觉 ViT 塔" data-en="Vision ViT">Vision ViT</text>
+        <g transform="translate(288, 372)">
+          <rect x="0" y="0" width="26" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.1"/>
+          <text x="13" y="14" text-anchor="middle" class="f-mono" font-size="9.5" font-weight="700" fill="#B45309">v₁</text>
+          <rect x="31" y="0" width="26" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.1"/>
+          <text x="44" y="14" text-anchor="middle" class="f-mono" font-size="9.5" font-weight="700" fill="#B45309">v₂</text>
+          <rect x="62" y="0" width="26" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.1"/>
+          <text x="75" y="14" text-anchor="middle" class="f-mono" font-size="9.5" font-weight="700" fill="#B45309">v₃</text>
+        </g>
+
+        <!-- Interleaved Multimodal Token Strip (Center, x=428..488) -->
+        <rect x="428" y="250" width="60" height="160" rx="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.5"/>
+        <text x="458" y="269" text-anchor="middle" class="f-mono" font-size="9.2" font-weight="800" fill="#4338CA">TMRoPE</text>
+        <rect x="438" y="278" width="40" height="20" rx="5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+        <text x="458" y="292" text-anchor="middle" class="f-mono" font-size="9" font-weight="700" fill="#1D4ED8">[a₁]</text>
+        <rect x="438" y="303" width="40" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+        <text x="458" y="317" text-anchor="middle" class="f-mono" font-size="9" font-weight="700" fill="#B45309">[v₁]</text>
+        <rect x="438" y="328" width="40" height="20" rx="5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+        <text x="458" y="342" text-anchor="middle" class="f-mono" font-size="9" font-weight="700" fill="#1D4ED8">[a₂]</text>
+        <rect x="438" y="353" width="40" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+        <text x="458" y="367" text-anchor="middle" class="f-mono" font-size="9" font-weight="700" fill="#B45309">[v₂]</text>
+        <rect x="438" y="378" width="40" height="20" rx="5" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1"/>
+        <text x="458" y="392" text-anchor="middle" class="f-mono" font-size="9" font-weight="700" fill="#5B21B6">[Txt]</text>
+
+        <line x1="412" y1="286" x2="426" y2="286" stroke="#3B82F6" stroke-width="1.8"/>
+        <line x1="412" y1="372" x2="426" y2="362" stroke="#F59E0B" stroke-width="1.8"/>
+        <line x1="488" y1="330" x2="508" y2="330" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#a-indigo)"/>
+
+        <!-- Thinker 7B LLM Decoder + Clean LoRA Hourglass (x=510..666) -->
+        <rect x="510" y="250" width="154" height="160" rx="13" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.7"/>
+        <use href="#ic-freeze" x="628" y="267"/>
+        <use href="#ic-train" x="648" y="267"/>
+        <text x="522" y="272" class="f-sans" font-size="11.5" font-weight="800" fill="#1E1B4B">Thinker LLM</text>
+
+        <!-- Visual W_0 + LoRA Hourglass Side-by-Side -->
+        <rect x="522" y="286" width="62" height="72" rx="9" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.2"/>
+        <text x="553" y="319" text-anchor="middle" class="f-sans" font-size="11" font-weight="800" fill="#0369A1">NF4</text>
+        <text x="553" y="336" text-anchor="middle" class="f-sans i18n" font-size="10.2" font-weight="700" fill="#0284C7" data-zh="冻结基座" data-en="Base W₀">Base W₀</text>
+
+        <rect x="590" y="286" width="62" height="72" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
+        <!-- Iconic LoRA Hourglass Graphic -->
+        <polygon points="604,295 638,295 625,318 617,318" fill="#FB923C"/>
+        <polygon points="617,322 625,322 638,345 604,345" fill="#EA580C"/>
+        <text x="621" y="355" text-anchor="middle" class="f-mono" font-size="8.6" font-weight="800" fill="#9A3412">LoRA r=16</text>
+
+        <rect x="522" y="368" width="130" height="30" rx="7" fill="#EEF2FF"/>
+        <text x="587" y="387" text-anchor="middle" class="f-sans i18n" font-size="10.4" font-weight="700" fill="#3730A3" data-zh="跨语料掩码标签头" data-en="Masked Label Head">Masked Label Head</text>
+
+        <line x1="664" y1="330" x2="682" y2="330" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#a-indigo)"/>
+
+        <!-- Output Pill p_Q -->
+        <rect x="684" y="306" width="76" height="48" rx="12" fill="#4F46E5"/>
+        <text x="722" y="335" text-anchor="middle" class="f-mono" font-size="13.5" font-weight="800" fill="#FFFFFF">p_Q</text>
+      </g>
+
+      <!-- ── BOTTOM STREAM: V2 Visual Temporal Specialist (y=442..552) ── -->
+      <g filter="url(#cardSoft)">
+        <rect x="256" y="442" width="520" height="110" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.7"/>
+        <text x="276" y="467" class="f-sans i18n" font-size="12.5" font-weight="800" fill="#5B21B6" data-zh="视觉时序专家支路 (V2 / +V1)" data-en="Visual Specialist Stream (V2 / +V1)">Visual Specialist Stream (V2 / +V1)</text>
+
+        <!-- Frozen CLIP -->
+        <rect x="276" y="479" width="176" height="58" rx="11" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.4"/>
+        <use href="#ic-freeze" x="436" y="494"/>
+        <text x="290" y="503" class="f-sans" font-size="12.5" font-weight="800" fill="#0F172A">CLIP ViT-L/14</text>
+        <text x="290" y="522" class="f-sans i18n" font-size="10.8" font-weight="600" fill="#64748B" data-zh="逐帧视觉空间表征" data-en="Per-frame visual embeddings">Per-frame visual embeddings</text>
+
+        <line x1="452" y1="508" x2="476" y2="508" stroke="#7C3AED" stroke-width="2" marker-end="url(#a-violet)"/>
+
+        <!-- Trainable Frame Temporal Attention -->
+        <rect x="478" y="479" width="184" height="58" rx="11" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+        <use href="#ic-train" x="646" y="494"/>
+        <text x="492" y="502" class="f-sans i18n" font-size="12.2" font-weight="800" fill="#9A3412" data-zh="帧序列注意力池化头" data-en="Frame Attention Head">Frame Attention Head</text>
+        <!-- Clean 6-bar apex frame attention icon -->
+        <g transform="translate(494, 511)">
+          <rect x="0" y="10" width="18" height="7" rx="2" fill="#DDD6FE"/>
+          <rect x="23" y="7" width="18" height="10" rx="2" fill="#C4B5FD"/>
+          <rect x="46" y="1" width="18" height="16" rx="2" fill="#EA580C"/>
+          <rect x="69" y="3" width="18" height="14" rx="2" fill="#F97316"/>
+          <rect x="92" y="9" width="18" height="8" rx="2" fill="#C4B5FD"/>
+          <rect x="115" y="11" width="18" height="6" rx="2" fill="#DDD6FE"/>
+        </g>
+
+        <line x1="662" y1="508" x2="682" y2="508" stroke="#7C3AED" stroke-width="2" marker-end="url(#a-violet)"/>
+
+        <!-- Output Pill p_V -->
+        <rect x="684" y="488" width="76" height="40" rx="10" fill="#7C3AED"/>
+        <text x="722" y="513" text-anchor="middle" class="f-mono" font-size="13" font-weight="800" fill="#FFFFFF">p_V2</text>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- ZONE 3 (CENTER-RIGHT, x=814..1018): ROUTE MUX & CALIBRATION         -->
+      <!-- =================================================================== -->
+      <g filter="url(#cardSoft)">
+        <rect x="814" y="76" width="204" height="476" rx="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+        <use href="#ic-calib" x="996" y="98"/>
+        <text x="830" y="103" class="f-sans i18n" font-size="13.2" font-weight="800" fill="#1E3A8A" data-zh="路由与概率校准" data-en="Routing &amp; Calibration">Routing &amp; Calibration</text>
+
+        <!-- Card A: Clean 3-Route MUX (y=120..268) -->
+        <rect x="828" y="120" width="176" height="148" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+        <text x="916" y="143" text-anchor="middle" class="f-sans i18n" font-size="12" font-weight="800" fill="#1D4ED8" data-zh="缺失模态自适应路由" data-en="Adaptive Route MUX">Adaptive Route MUX</text>
+
+        <rect x="840" y="155" width="152" height="30" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+        <text x="916" y="174" text-anchor="middle" class="f-mono i18n" font-size="10.8" font-weight="800" fill="#1E3A8A" data-zh="H3 声画：Q + A3 + V2" data-en="H3 AV: Q + A3 + V2">H3 AV: Q + A3 + V2</text>
+
+        <rect x="840" y="192" width="152" height="28" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="916" y="210" text-anchor="middle" class="f-mono i18n" font-size="10.5" font-weight="700" fill="#0369A1" data-zh="H_A 纯音：Q_A + A3" data-en="H_A Audio: Q_A + A3">H_A Audio: Q_A + A3</text>
+
+        <rect x="840" y="227" width="152" height="28" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="916" y="245" text-anchor="middle" class="f-mono i18n" font-size="10.5" font-weight="700" fill="#6D28D9" data-zh="H_V 纯视：Q_V + V2 + V1" data-en="H_V Visual: Q_V+V2+V1">H_V Visual: Q_V+V2+V1</text>
+
+        <line x1="916" y1="268" x2="916" y2="290" stroke="#2563EB" stroke-width="2" marker-end="url(#a-blue)"/>
+
+        <!-- Card B: Log-Linear Calibration & Reliability Plot (y=292..536) -->
+        <rect x="828" y="292" width="176" height="244" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+        <text x="916" y="316" text-anchor="middle" class="f-sans i18n" font-size="12" font-weight="800" fill="#1E3A8A" data-zh="对数线性校准融合" data-en="Log-Linear Calibration">Log-Linear Calibration</text>
+
+        <!-- Clean Visual Weight Bars -->
+        <text x="842" y="340" class="f-mono" font-size="9.8" font-weight="700" fill="#334155">Q_mix</text>
+        <rect x="884" y="332" width="76" height="8" rx="4" fill="#E2E8F0"/>
+        <rect x="884" y="332" width="68" height="8" rx="4" fill="#4F46E5"/>
+        <text x="990" y="340" text-anchor="end" class="f-mono" font-size="9.5" font-weight="800" fill="#4338CA">.58</text>
+
+        <text x="842" y="359" class="f-mono" font-size="9.8" font-weight="700" fill="#334155">A3</text>
+        <rect x="884" y="351" width="76" height="8" rx="4" fill="#E2E8F0"/>
+        <rect x="884" y="351" width="47" height="8" rx="4" fill="#0284C7"/>
+        <text x="990" y="359" text-anchor="end" class="f-mono" font-size="9.5" font-weight="800" fill="#0369A1">.39</text>
+
+        <text x="842" y="378" class="f-mono" font-size="9.8" font-weight="700" fill="#334155">V2</text>
+        <rect x="884" y="370" width="76" height="8" rx="4" fill="#E2E8F0"/>
+        <rect x="884" y="370" width="36" height="8" rx="4" fill="#7C3AED"/>
+        <text x="990" y="378" text-anchor="end" class="f-mono" font-size="9.5" font-weight="800" fill="#6D28D9">.30</text>
+
+        <!-- Clean Reliability Curve Visual -->
+        <rect x="844" y="394" width="144" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="852" y1="482" x2="980" y2="402" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <path d="M 852 480 C 888 475, 932 463, 980 422" fill="none" stroke="#EF4444" stroke-width="2"/>
+        <path d="M 852 481 C 890 456, 936 429, 980 404" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+        <text x="854" y="416" class="f-mono" font-size="8.8" font-weight="800" fill="#1D4ED8">ECE 3.1%</text>
+        <text x="978" y="478" text-anchor="end" class="f-mono" font-size="8.5" font-weight="700" fill="#DC2626">16.5%</text>
+
+        <text x="916" y="514" text-anchor="middle" class="f-sans i18n" font-size="10.8" font-weight="800" fill="#0F766E" data-zh="校准误差降低 5.3 倍" data-en="5.3× Lower Calibration Error">5.3× Lower Calibration Error</text>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- ZONE 4 (RIGHT, x=1056..1244): SELECTIVE HEAD & VALENCE OUTPUT       -->
+      <!-- =================================================================== -->
+
+      <!-- Top Output: Selective Decision Head (y=76..356) -->
+      <g filter="url(#cardSoft)">
+        <rect x="1056" y="76" width="188" height="280" rx="20" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+        <text x="1150" y="104" text-anchor="middle" class="f-sans i18n" font-size="14" font-weight="800" fill="#881337" data-zh="选择性分类护栏" data-en="Selective Guardrail">Selective Guardrail</text>
+
+        <!-- Clean 2-pill rules -->
+        <rect x="1070" y="118" width="160" height="36" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.2"/>
+        <text x="1150" y="140" text-anchor="middle" class="f-sans i18n" font-size="11.2" font-weight="700" fill="#9F1239" data-zh="① OP-N 中性防误触偏置" data-en="① OP-N Neutral Offset">① OP-N Neutral Offset</text>
+
+        <rect x="1070" y="162" width="160" height="36" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.2"/>
+        <text x="1150" y="184" text-anchor="middle" class="f-sans i18n" font-size="11.2" font-weight="700" fill="#9F1239" data-zh="② R90 置信与多人脸门控" data-en="② R90 &amp; Multi-Face Gate">② R90 &amp; Multi-Face Gate</text>
+
+        <!-- Visual 7-Class Posterior + Abstain Badge -->
+        <rect x="1070" y="208" width="160" height="80" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.4"/>
+        <text x="1150" y="227" text-anchor="middle" class="f-sans i18n" font-size="11" font-weight="800" fill="#065F46" data-zh="✓ 7 类情绪判决 (69.4% F1)" data-en="✓ 7-Emotion Label (69.4%)">✓ 7-Emotion Label (69.4%)</text>
+        <line x1="1082" y1="248" x2="1218" y2="248" stroke="#E11D48" stroke-width="1" stroke-dasharray="3,2"/>
+        <g transform="translate(1084, 236)">
+          <rect x="0" y="28" width="14" height="10" rx="2.5" fill="#94A3B8"/>
+          <rect x="19" y="2" width="14" height="36" rx="2.5" fill="#10B981"/>
+          <rect x="38" y="31" width="14" height="7" rx="2.5" fill="#60A5FA"/>
+          <rect x="57" y="33" width="14" height="5" rx="2.5" fill="#F87171"/>
+          <rect x="76" y="32" width="14" height="6" rx="2.5" fill="#A78BFA"/>
+          <rect x="95" y="34" width="14" height="4" rx="2" fill="#84CC16"/>
+          <rect x="114" y="26" width="14" height="12" rx="2.5" fill="#FB923C"/>
+        </g>
+
+        <rect x="1070" y="296" width="160" height="44" rx="10" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.3"/>
+        <text x="1150" y="315" text-anchor="middle" class="f-sans i18n" font-size="11" font-weight="800" fill="#9F1239" data-zh="⊥ 不确定时安全拒识" data-en="⊥ Abstain if Uncertain">⊥ Abstain if Uncertain</text>
+        <text x="1150" y="331" text-anchor="middle" class="f-mono i18n" font-size="9.5" font-weight="700" fill="#BE123C" data-zh="多人脸盲发率 0.0%" data-en="0.0% Multi-Face Blind">0.0% Multi-Face Blind</text>
+      </g>
+
+      <!-- Bottom Output: Zero-Shot Valence Readout (y=372..552) -->
+      <g filter="url(#cardSoft)">
+        <rect x="1056" y="372" width="188" height="180" rx="20" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+        <text x="1150" y="400" text-anchor="middle" class="f-sans i18n" font-size="14" font-weight="800" fill="#115E59" data-zh="零样本连续效价" data-en="Zero-Shot Valence">Zero-Shot Valence</text>
+
+        <rect x="1070" y="414" width="160" height="78" rx="11" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+        <text x="1150" y="435" text-anchor="middle" class="f-sans i18n" font-size="10.8" font-weight="700" fill="#0F766E" data-zh="连续情感倾向 [-1, +1]" data-en="Signed Sentiment [-1, +1]">Signed Sentiment [-1, +1]</text>
+        <rect x="1084" y="449" width="132" height="11" rx="5.5" fill="url(#valenceBar)"/>
+        <line x1="1150" y1="446" x2="1150" y2="463" stroke="#334155" stroke-width="1.5"/>
+        <circle cx="1194" cy="454.5" r="6.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.8"/>
+        <text x="1084" y="479" class="f-mono" font-size="9.2" font-weight="700" fill="#DC2626">-1</text>
+        <text x="1150" y="479" text-anchor="middle" class="f-mono" font-size="9.2" font-weight="700" fill="#64748B">0</text>
+        <text x="1216" y="479" text-anchor="end" class="f-mono" font-size="9.2" font-weight="800" fill="#047857">+1 (r=.81)</text>
+
+        <rect x="1070" y="504" width="160" height="32" rx="9" fill="#115E59"/>
+        <text x="1150" y="524" text-anchor="middle" class="f-sans i18n" font-size="10.8" font-weight="800" fill="#FFFFFF" data-zh="⚡ 实时赋能 MundiLoop" data-en="⚡ Powers MundiLoop">⚡ Powers MundiLoop</text>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- CLEAN MINIMALIST FLOW ARROWS                                        -->
+      <!-- =================================================================== -->
+      <!-- Inputs -> 3 Streams -->
+      <line x1="216" y1="142" x2="254" y2="142" stroke="#0284C7" stroke-width="2.3" marker-end="url(#a-sky)"/>
+      <path d="M 235 142 L 235 286 L 274 286" fill="none" stroke="#0284C7" stroke-width="2" stroke-linejoin="round" marker-end="url(#a-sky)"/>
+
+      <line x1="216" y1="358" x2="274" y2="358" stroke="#F59E0B" stroke-width="2.3" marker-end="url(#a-indigo)"/>
+      <path d="M 235 358 L 235 508 L 254 508" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" marker-end="url(#a-violet)"/>
+
+      <path d="M 216 494 L 246 494 L 246 417 L 458 417 L 458 408" fill="none" stroke="#8B5CF6" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-indigo)"/>
+
+      <!-- 3 Streams -> Route MUX -->
+      <path d="M 760 142 L 796 142 L 796 170 L 826 170" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a-sky)"/>
+      <path d="M 760 330 L 796 330 L 796 206 L 826 206" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a-indigo)"/>
+      <path d="M 760 508 L 802 508 L 802 241 L 826 241" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a-violet)"/>
+
+      <!-- Calibration -> Dual Output Heads -->
+      <path d="M 1018 340 L 1038 340 L 1038 216 L 1054 216" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-rose)"/>
+      <path d="M 1038 340 L 1038 456 L 1054 456" fill="none" stroke="#0D9488" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a-teal)"/>
+
+      <!-- =================================================================== -->
+      <!-- BOTTOM KEYNOTE-STYLE 3-STAGE TRAINING & CALIBRATION BAR (y=578..714)-->
+      <!-- =================================================================== -->
+      <g id="curriculum-strip">
+        <rect x="36" y="578" width="1208" height="136" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+        <!-- Stage 1 -->
+        <rect x="54" y="596" width="366" height="100" rx="14" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/>
+        <use href="#ic-train" x="398" y="616"/>
+        <text x="72" y="621" class="f-sans i18n" font-size="13.2" font-weight="800" fill="#3730A3" data-zh="Stage 1 · 跨语料多路由 LoRA 微调" data-en="Stage 1 · Multi-Route Omni-LoRA">Stage 1 · Multi-Route Omni-LoRA</text>
+        <text x="72" y="644" class="f-sans i18n" font-size="11.4" font-weight="600" fill="#475569" data-zh="交替训练声画/纯音/纯视，掩码词表对齐双语料" data-en="Joint AV / Audio / Visual tuning with masked vocab">Joint AV / Audio / Visual tuning with masked vocab</text>
+        <rect x="72" y="658" width="224" height="26" rx="13" fill="#EEF2FF"/>
+        <text x="184" y="675" text-anchor="middle" class="f-mono i18n" font-size="10.6" font-weight="800" fill="#4338CA" data-zh="单主干 F1：33.6% → 60.8%" data-en="Single Backbone F1: 33.6% → 60.8%">Single Backbone F1: 33.6% → 60.8%</text>
+
+        <line x1="420" y1="646" x2="452" y2="646" stroke="#64748B" stroke-width="2" marker-end="url(#a-slate)"/>
+
+        <!-- Stage 2 -->
+        <rect x="456" y="596" width="366" height="100" rx="14" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.4"/>
+        <use href="#ic-train" x="800" y="616"/>
+        <text x="474" y="621" class="f-sans i18n" font-size="13.2" font-weight="800" fill="#9A3412" data-zh="Stage 2 · 冻结主干时序专家池化" data-en="Stage 2 · Temporal Specialist Heads">Stage 2 · Temporal Specialist Heads</text>
+        <text x="474" y="644" class="f-sans i18n" font-size="11.4" font-weight="600" fill="#475569" data-zh="HuBERT 与 CLIP 注意力头精准捕捉短促微线索" data-en="HuBERT &amp; CLIP attention heads capture brief cues">HuBERT &amp; CLIP attention heads capture brief cues</text>
+        <rect x="474" y="658" width="236" height="26" rx="13" fill="#FFF7ED"/>
+        <text x="592" y="675" text-anchor="middle" class="f-mono i18n" font-size="10.6" font-weight="800" fill="#C2410C" data-zh="Hard-3 少数类 F1 达 51.7%" data-en="Hard-3 Minority F1 → 51.7%">Hard-3 Minority F1 → 51.7%</text>
+
+        <line x1="822" y1="646" x2="854" y2="646" stroke="#64748B" stroke-width="2" marker-end="url(#a-slate)"/>
+
+        <!-- Stage 3 -->
+        <rect x="858" y="596" width="368" height="100" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+        <use href="#ic-calib" x="1204" y="616"/>
+        <text x="876" y="621" class="f-sans i18n" font-size="13.2" font-weight="800" fill="#1E40AF" data-zh="Stage 3 · 说话人隔离校准与门控" data-en="Stage 3 · Disjoint Calibration &amp; Gate">Stage 3 · Disjoint Calibration &amp; Gate</text>
+        <text x="876" y="644" class="f-sans i18n" font-size="11.4" font-weight="600" fill="#475569" data-zh="独立留出集拟合权重与拒识阈值，零重训部署" data-en="Held-out probability calibration &amp; R90 abstention">Held-out probability calibration &amp; R90 abstention</text>
+        <rect x="876" y="658" width="268" height="26" rx="13" fill="#DBEAFE"/>
+        <text x="1010" y="675" text-anchor="middle" class="f-mono i18n" font-size="10.6" font-weight="800" fill="#1D4ED8" data-zh="R90 F1 69.4% (+20.1pt 领先全模态)" data-en="R90 F1 69.4% (+20.1 pt vs Best Omni)">R90 F1 69.4% (+20.1 pt vs Best Omni)</text>
+      </g>
+    </svg>

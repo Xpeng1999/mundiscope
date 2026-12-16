@@ -1,27 +1,13 @@
 """Regenerate from archived experimental summaries."""
 from style import *
+import shutil
 X=D.parents[1]/'experiments'
+A=D.parents[2]/'assets'
 def load(q):return json.loads(q.read_text())
 def x(i,f):return load(next(X.glob(i+'*/results/'+f+'.json')))
 ev=lambda k:load(D/'evidence'/('E'+k+'.json'))
-fig(3)
-panel(.006,.949,'(a)   Representations and routing')
-for xx,t in zip([.005,.295,.694],['Input tensors','Adapted encoders','Available experts']):label(xx,.843,t,blue,bold=True)
-block(.005,.595,.205,.16,'Audio\n16 kHz mono')
-block(.005,.343,.205,.16,'Face track\n8 × 336 × 336')
-block(.294,.684,.327,.108,'A3   HuBERT-L · 4 layers + attn.')
-block(.294,.519,.327,.123,'Qwen2.5-Omni-7B\nQ mix  ·  NF4 + LoRA')
-block(.294,.359,.327,.119,'V2   CLIP ViT-L/14\ntemporal attention')
-block(.294,.223,.327,.092,'V1   facial expert')
-for a,b in [(.69,.74),(.642,.60),(.465,.556),(.427,.414),(.38,.265)]:arrow(.21,a,.294,b)
-block(.69,.30,.305,.487,'AV    Q-AV + A3 + V2\n\nA      Q-A + A3\n\nV      Q-V + V2 + V1',teal)
-for y in [.74,.578,.417,.268]:arrow(.621,y,.69,max(y,.33))
-arrow(.84,.3,.84,.186)
-panel(.005,.23,'(b)   Decision')
-for xx,ww,ss in [(.685,.31,'H3 / H-A / H-V\nlog-linear fusion'),(.353,.265,'Neutral offset\nOP-N'),(.005,.281,'R90 (speech) / R80 (V)\nLabel or abstention')]:
- block(xx,.017,ww,.166,ss,blue)
-arrow(.685,.10,.618,.10);arrow(.353,.1,.286,.1)
-save('fig1_architecture')
+for ext in ('pdf','svg','png'):
+ shutil.copyfile(A/('mundisense_selective_av_architecture_en_2026-12-16.'+ext),F/('fig1_architecture.'+ext))
 fig(2.53)
 panel(.004,.943,'(a)   Development and parameter estimation')
 block(.005,.382,.267,.219,'EmotionTalk development\n16,366 turns · 15 speakers')
